@@ -2,14 +2,20 @@ cidr,provider_id,vendor,asn,geo_country,source
 27.124.8.0/24,ctg-server,CTG Server,AS152194,KR,sapics/ip-location-db geolite2-country
 31.42.124.0/24,datacamp-limited,Datacamp Limited,AS212238,KR,sapics/ip-location-db geolite2-country
 31.56.49.0/24,datacamp-limited,Datacamp Limited,AS212238,KR,sapics/ip-location-db geolite2-country
+45.89.253.0/24,vultr,Vultr,AS20473,KR,sapics/ip-location-db geolite2-country
+45.93.44.0/24,vultr,Vultr,AS20473,KR,sapics/ip-location-db geolite2-country
+45.95.22.0/24,vultr,Vultr,AS20473,KR,sapics/ip-location-db geolite2-country
 45.133.194.0/24,estnoc,EstNOC OU,AS206804,KR,sapics/ip-location-db geolite2-country
 50.114.238.0/24,vultr,Vultr,AS20473,KR,sapics/ip-location-db geolite2-country
 64.176.224.0/19,vultr,Vultr,AS20473,KR,sapics/ip-location-db geolite2-country
 72.244.252.0/22,datacamp-limited,Datacamp Limited,AS212238,KR,sapics/ip-location-db geolite2-country
 79.110.55.0/24,m247,M247,AS9009,KR,sapics/ip-location-db geolite2-country
 84.233.167.0/24,datacamp-limited,Datacamp Limited,AS212238,KR,sapics/ip-location-db geolite2-country
+89.19.49.0/24,vultr,Vultr,AS20473,KR,sapics/ip-location-db geolite2-country
+92.118.162.0/24,vultr,Vultr,AS20473,KR,sapics/ip-location-db geolite2-country
 101.53.80.0/24,arisk,ARISK,AS395793,KR,sapics/ip-location-db geolite2-country
 101.53.93.0/24,arisk,ARISK,AS395793,KR,sapics/ip-location-db geolite2-country
+130.185.127.0/24,vultr,Vultr,AS20473,KR,sapics/ip-location-db geolite2-country
 141.98.213.0/24,estnoc,EstNOC OU,AS206804,KR,sapics/ip-location-db geolite2-country
 141.164.32.0/19,vultr,Vultr,AS20473,KR,sapics/ip-location-db geolite2-country
 151.241.66.0/24,vultr,Vultr,AS20473,KR,sapics/ip-location-db geolite2-country
@@ -18,9 +24,36 @@ cidr,provider_id,vendor,asn,geo_country,source
 158.247.192.0/18,vultr,Vultr,AS20473,KR,sapics/ip-location-db geolite2-country
 166.1.208.0/24,vultr,Vultr,AS20473,KR,sapics/ip-location-db geolite2-country
 173.244.58.128/25,datacamp-limited,Datacamp Limited,AS212238,KR,sapics/ip-location-db geolite2-country
+179.61.237.0/24,vultr,Vultr,AS20473,KR,sapics/ip-location-db geolite2-country
+181.41.212.0/24,vultr,Vultr,AS20473,KR,sapics/ip-location-db geolite2-country
+181.214.4.0/24,vultr,Vultr,AS20473,KR,sapics/ip-location-db geolite2-country
+181.214.7.0/24,vultr,Vultr,AS20473,KR,sapics/ip-location-db geolite2-country
+181.214.182.0/24,vultr,Vultr,AS20473,KR,sapics/ip-location-db geolite2-country
+181.214.212.0/23,vultr,Vultr,AS20473,KR,sapics/ip-location-db geolite2-country
+181.214.220.0/24,vultr,Vultr,AS20473,KR,sapics/ip-location-db geolite2-country
+181.214.254.0/24,vultr,Vultr,AS20473,KR,sapics/ip-location-db geolite2-country
+181.215.58.0/24,vultr,Vultr,AS20473,KR,sapics/ip-location-db geolite2-country
+181.215.95.0/24,vultr,Vultr,AS20473,KR,sapics/ip-location-db geolite2-country
+181.215.108.0/24,vultr,Vultr,AS20473,KR,sapics/ip-location-db geolite2-country
+181.215.147.0/24,vultr,Vultr,AS20473,KR,sapics/ip-location-db geolite2-country
+181.215.170.0/24,vultr,Vultr,AS20473,KR,sapics/ip-location-db geolite2-country
+181.215.184.0/24,vultr,Vultr,AS20473,KR,sapics/ip-location-db geolite2-country
+181.215.198.0/24,vultr,Vultr,AS20473,KR,sapics/ip-location-db geolite2-country
+181.215.206.0/23,vultr,Vultr,AS20473,KR,sapics/ip-location-db geolite2-country
+185.34.42.0/24,vultr,Vultr,AS20473,KR,sapics/ip-location-db geolite2-country
+185.158.105.0/24,vultr,Vultr,AS20473,KR,sapics/ip-location-db geolite2-country
 185.227.152.0/23,cloudie-limited,Cloudie Limited,AS55933,KR,sapics/ip-location-db geolite2-country
 185.227.154.0/24,cloudie-limited,Cloudie Limited,AS55933,KR,sapics/ip-location-db geolite2-country
 187.15.97.0/24,datacamp-limited,Datacamp Limited,AS212238,KR,sapics/ip-location-db geolite2-country
+191.96.61.0/24,vultr,Vultr,AS20473,KR,sapics/ip-location-db geolite2-country
+191.96.80.0/24,vultr,Vultr,AS20473,KR,sapics/ip-location-db geolite2-country
+191.96.153.0/24,vultr,Vultr,AS20473,KR,sapics/ip-location-db geolite2-country
+191.96.206.0/24,vultr,Vultr,AS20473,KR,sapics/ip-location-db geolite2-country
+191.96.231.0/24,vultr,Vultr,AS20473,KR,sapics/ip-location-db geolite2-country
+191.101.76.0/24,vultr,Vultr,AS20473,KR,sapics/ip-location-db geolite2-country
+191.101.89.0/24,vultr,Vultr,AS20473,KR,sapics/ip-location-db geolite2-country
+191.101.125.0/24,vultr,Vultr,AS20473,KR,sapics/ip-location-db geolite2-country
+191.101.186.0/24,vultr,Vultr,AS20473,KR,sapics/ip-location-db geolite2-country
 203.173.106.0/24,arisk,ARISK,AS395793,KR,sapics/ip-location-db geolite2-country
 213.177.237.0/24,datacamp-limited,Datacamp Limited,AS212238,KR,sapics/ip-location-db geolite2-country
 217.207.162.0/23,datacamp-limited,Datacamp Limited,AS212238,KR,sapics/ip-location-db geolite2-country
