@@ -259,6 +259,26 @@
     ]
   },
   {
+    "domain": "anubizhost.com",
+    "status": "discovered",
+    "sources": [
+      {
+        "id": "cryptohostradar",
+        "url": "https://cryptohostradar.com/providers"
+      }
+    ],
+    "directory_signals": [
+      "crypto",
+      "vps"
+    ],
+    "source_links": [
+      "https://anubizhost.com/"
+    ],
+    "labels": [
+      "Visit site"
+    ]
+  },
+  {
     "domain": "anycolo.net",
     "status": "discovered",
     "sources": [
@@ -331,6 +351,26 @@
     ],
     "source_links": [
       "https://appropinquation.com/"
+    ],
+    "labels": [
+      "Visit site"
+    ]
+  },
+  {
+    "domain": "askhost.io",
+    "status": "discovered",
+    "sources": [
+      {
+        "id": "cryptohostradar",
+        "url": "https://cryptohostradar.com/providers"
+      }
+    ],
+    "directory_signals": [
+      "crypto",
+      "vps"
+    ],
+    "source_links": [
+      "https://askhost.io/"
     ],
     "labels": [
       "Visit site"
@@ -939,6 +979,26 @@
     ]
   },
   {
+    "domain": "cuberdp.com",
+    "status": "discovered",
+    "sources": [
+      {
+        "id": "cryptohostradar",
+        "url": "https://cryptohostradar.com/providers"
+      }
+    ],
+    "directory_signals": [
+      "crypto",
+      "vps"
+    ],
+    "source_links": [
+      "https://cuberdp.com/"
+    ],
+    "labels": [
+      "Visit site"
+    ]
+  },
+  {
     "domain": "cyberghostvpn.com",
     "status": "discovered",
     "sources": [
@@ -1173,6 +1233,26 @@
     ],
     "source_links": [
       "https://evolution-host.com/"
+    ],
+    "labels": [
+      "Visit site"
+    ]
+  },
+  {
+    "domain": "exodushost.com",
+    "status": "discovered",
+    "sources": [
+      {
+        "id": "cryptohostradar",
+        "url": "https://cryptohostradar.com/providers"
+      }
+    ],
+    "directory_signals": [
+      "crypto",
+      "vps"
+    ],
+    "source_links": [
+      "https://exodushost.com/"
     ],
     "labels": [
       "Visit site"
@@ -2066,6 +2146,26 @@
     ]
   },
   {
+    "domain": "kvantis.org",
+    "status": "discovered",
+    "sources": [
+      {
+        "id": "cryptohostradar",
+        "url": "https://cryptohostradar.com/providers"
+      }
+    ],
+    "directory_signals": [
+      "crypto",
+      "vps"
+    ],
+    "source_links": [
+      "https://kvantis.org/"
+    ],
+    "labels": [
+      "Visit site"
+    ]
+  },
+  {
     "domain": "launchclash.com",
     "status": "discovered",
     "sources": [
@@ -2542,6 +2642,26 @@
     ]
   },
   {
+    "domain": "neckrez.tech",
+    "status": "discovered",
+    "sources": [
+      {
+        "id": "cryptohostradar",
+        "url": "https://cryptohostradar.com/providers"
+      }
+    ],
+    "directory_signals": [
+      "crypto",
+      "vps"
+    ],
+    "source_links": [
+      "https://neckrez.tech/"
+    ],
+    "labels": [
+      "Visit site"
+    ]
+  },
+  {
     "domain": "neomailbox.com",
     "status": "discovered",
     "sources": [
@@ -2683,6 +2803,26 @@
     ]
   },
   {
+    "domain": "northhost.eu",
+    "status": "discovered",
+    "sources": [
+      {
+        "id": "cryptohostradar",
+        "url": "https://cryptohostradar.com/providers"
+      }
+    ],
+    "directory_signals": [
+      "crypto",
+      "vps"
+    ],
+    "source_links": [
+      "https://northhost.eu/"
+    ],
+    "labels": [
+      "Visit site"
+    ]
+  },
+  {
     "domain": "nxgntools.com",
     "status": "discovered",
     "sources": [
@@ -2815,6 +2955,26 @@
     ],
     "source_links": [
       "https://packetra.com/"
+    ],
+    "labels": [
+      "Visit site"
+    ]
+  },
+  {
+    "domain": "phantomvps.com",
+    "status": "discovered",
+    "sources": [
+      {
+        "id": "cryptohostradar",
+        "url": "https://cryptohostradar.com/providers"
+      }
+    ],
+    "directory_signals": [
+      "crypto",
+      "vps"
+    ],
+    "source_links": [
+      "https://phantomvps.com/"
     ],
     "labels": [
       "Visit site"
@@ -3033,6 +3193,26 @@
     ],
     "source_links": [
       "https://protonvpn.com/"
+    ],
+    "labels": [
+      "Visit site"
+    ]
+  },
+  {
+    "domain": "proxycloud.deed.page",
+    "status": "discovered",
+    "sources": [
+      {
+        "id": "cryptohostradar",
+        "url": "https://cryptohostradar.com/providers"
+      }
+    ],
+    "directory_signals": [
+      "crypto",
+      "vps"
+    ],
+    "source_links": [
+      "https://proxycloud.deed.page/"
     ],
     "labels": [
       "Visit site"
@@ -4077,6 +4257,26 @@
     ],
     "source_links": [
       "https://torguard.net/"
+    ],
+    "labels": [
+      "Visit site"
+    ]
+  },
+  {
+    "domain": "tovahub.com",
+    "status": "discovered",
+    "sources": [
+      {
+        "id": "cryptohostradar",
+        "url": "https://cryptohostradar.com/providers"
+      }
+    ],
+    "directory_signals": [
+      "crypto",
+      "vps"
+    ],
+    "source_links": [
+      "https://tovahub.com/"
     ],
     "labels": [
       "Visit site"
