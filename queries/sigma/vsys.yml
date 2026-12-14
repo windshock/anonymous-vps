@@ -6,8 +6,8 @@ references:
     - https://github.com/windshock/anonymous-vps
     - https://github.com/windshock/anonymous-vps/blob/main/generated/detection/provider-ranges.csv
 author: windshock
-date: 2026-12-07
-modified: 2026-12-07
+date: 2026-12-14
+modified: 2026-12-14
 tags:
     - attack.command_and_control
     - attack.t1090
@@ -26,11 +26,16 @@ detection:
             - '176.119.30.0/24'
             - '176.97.114.0/24'
             - '176.97.124.0/24'
+            - '185.174.63.0/24'
             - '185.254.196.0/23'
             - '185.254.198.0/24'
             - '185.255.120.0/24'
+            - '185.34.42.0/24'
             - '185.66.88.0/22'
             - '188.95.89.0/24'
+            - '191.96.171.0/24'
+            - '191.96.173.0/24'
+            - '191.96.69.0/24'
             - '193.23.181.0/24'
             - '194.42.205.0/24'
             - '195.66.214.0/23'
