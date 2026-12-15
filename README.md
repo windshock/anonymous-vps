@@ -1,8 +1,17 @@
 # Anonymous VPS Intelligence
 
-A curated defensive repository for tracking anonymous or crypto-friendly VPS / hosting infrastructure that appears in public incident reporting.
+A curated defensive repository for tracking infrastructure attackers use as a source address:
+anonymous or crypto-friendly VPS / hosting that appears in public incident reporting, and public
+relay networks that let anyone send traffic from someone else's (often residential) IP.
 
-> **What's new (2026-08)**
+> **What's new (2026-12)**
+> - New **relay-egress context**: Globalping lets anyone send HTTP requests from ~5,700
+>   volunteer-hosted probes, many on home lines. `data/relay/globalping-egress.csv` records each
+>   probe's observed egress IP and is refreshed every 2 hours by GitHub Actions. Context only — a
+>   probe host is not the requester, so these IPs never enter detection outputs.
+> - Hand-maintained User-Agent rules for Globalping traffic in `queries/manual/`.
+>
+> **2026-08**
 > - Data model now keeps **four separate evidence layers** (provider inventory · ASN relationship · CIDR location context · incident/high-risk detection) — crypto payment alone qualifies a provider for inventory, never for detection.
 > - New **CIDR location-context** layer + isolated artifact `generated/context/kr-localized-cidrs.csv`, **DB-driven**: tracked-ASN ranges are intersected with the GeoLite2 country DB to extract KR-geolocated ranges objectively (no hand-picking). Deliberately kept out of every detection output.
 > - Provider identity corrected: **Datacamp Limited** (`datacamp.co.uk`, owns AS212238) is separated from the crypto-payment `coin-host` provider record; verified `coin-host` and `evoxt` added with no ASN.
@@ -17,7 +26,8 @@ The repository is intentionally detection-first:
 - `high-risk CIDR` is only promoted when range-level generalization is justified
 
 This repository does not label all VPS providers as malicious. It keeps **four
-separate evidence layers** so that one fact never silently implies another:
+separate evidence layers** so that one fact never silently implies another, plus a separate
+relay-egress context set (see [Relay Egress Context](#relay-egress-context-globalping)):
 
 1. **provider inventory** — crypto-friendly and/or privacy-focused hosting kept for
    context and hunting. Cryptocurrency payment support alone can qualify a provider
@@ -39,6 +49,10 @@ Source of truth:
 - `data/asns.yml`
 - `data/cidrs.yml`
 - `data/incidents/*.yml`
+
+Collected observations (refreshed by a scheduled workflow, not hand-edited):
+
+- `data/relay/globalping-egress.csv`
 
 Generated outputs:
 
@@ -138,7 +152,10 @@ Incident IOCs:
 - A single report does not justify `/24` promotion
 - `provider inventory` and `high-risk CIDR` are separate outputs
 - ASN is used for context and linking, not as the default detection unit
-- Automatic collection results are not auto-merged
+- Automatic provider discovery results (`generated/candidates/`) are not auto-merged into
+  source data; a person reviews them first
+- Relay-egress observations are refreshed automatically because they are context only and
+  never feed a detection output
 
 ## Queries
 
@@ -157,6 +174,14 @@ Conservative detection queries:
 - `queries/sigma/incident-iocs.yml`
 
 Per-provider Logpresso and Sigma files are still generated from `provider-ranges.csv` for hunting workflows.
+
+Hand-maintained rules (not generated, not IP-based):
+
+- `queries/manual/sigma/globalping-probe-useragent.yml`
+- `queries/manual/logpresso/globalping-probe-useragent.logpresso`
+
+These match the fixed Globalping probe User-Agent in web/WAF logs. A match means the request was
+relayed through Globalping; the requester is unknown and the source IP is not an IOC.
 
 ## Data Sources
 
@@ -178,6 +203,15 @@ ASN → IP 대역 변환과 **ASN 소유자 검증**에 사용됩니다.
 
 `generate_location_context.py`가 추적 ASN 대역과 이 국가 DB를 교차하여
 KR로 지오로케이션되는 대역을 자동 추출합니다(수작업 선별 없음).
+
+### Globalping 프로브 출발지 — 측정으로 수집
+
+- API: https://api.globalping.io/v1 (`GET /probes`, `POST /measurements`)
+- File: `data/relay/globalping-egress.csv`
+- 방법: 프로브 목록에는 IP가 없으므로, 각 프로브에서 `https://1.1.1.1/cdn-cgi/trace`로 HTTP 측정을 보내
+  응답의 `ip=` 값을 기록합니다.
+- Update: 2시간마다 (`globalping-egress.yml`). 익명 한도는 IP당 시간당 250 프로브라 실행 한 번에 한도 한 번
+  분량만 씁니다. 7일 지난 그룹을 다시 측정하고, 30일간 관측되지 않은 행은 지웁니다.
 
 ### 공급자 목록 — 수동 연구
 
@@ -221,6 +255,21 @@ python3 scripts/pipeline.py --skip-fetch --vendor BitLaunch
 
 # Validate source data only
 python3 scripts/validate_data.py
+```
+
+Scheduled workflows (`.github/workflows/`):
+
+| Workflow | Schedule | Does |
+|---|---|---|
+| `update-asn.yml` | weekly, Mon 00:17 UTC | fetch sapics DBs, run `pipeline.py --skip-fetch`, commit generated data |
+| `discover-providers.yml` | weekly, Wed 02:15 UTC | collect provider candidates into `generated/candidates/` (reviewed by a person) |
+| `globalping-egress.yml` | every 2 hours | rolling refresh of `data/relay/globalping-egress.csv` |
+
+The relay-egress collector is separate from `pipeline.py`:
+
+```bash
+python3 scripts/collect_globalping_egress.py --dry-run        # show due groups
+python3 scripts/collect_globalping_egress.py --country KR     # refresh KR probes now
 ```
 
 Pipeline stages:
