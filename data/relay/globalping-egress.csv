@@ -1,0 +1,40 @@
+ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,source
+146.56.108.50,AS31898,Oracle,KR,Chuncheon,datacenter,Aoang,2026-12-15T22:34:58Z,2Mu5uxXxWmMcnSC3h00021gz4,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+146.56.98.113,AS31898,Oracle,KR,Chuncheon,datacenter,Aoang,2026-12-15T22:34:58Z,2Mu5uxXxWmMcnSC3h00021gz4,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+168.107.24.102,AS31898,Oracle,KR,Chuncheon,datacenter,,2026-12-15T22:34:58Z,2Mu5uxXxWmMcnSC3h00021gz4,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+168.107.43.87,AS31898,Oracle,KR,Chuncheon,datacenter,,2026-12-15T22:34:58Z,2Mu5uxXxWmMcnSC3h00021gz4,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+168.107.46.210,AS31898,Oracle,KR,Chuncheon,datacenter,,2026-12-15T22:34:58Z,2Mu5uxXxWmMcnSC3h00021gz4,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+168.107.48.191,AS31898,Oracle,KR,Chuncheon,datacenter,,2026-12-15T22:34:58Z,2Mu5uxXxWmMcnSC3h00021gz4,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+118.221.140.153,AS9318,SK Broadband Co,KR,Gwacheon,eyeball,,2026-12-15T22:34:58Z,2Mu5uxXxWmMcnSC3h00021gz4,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+221.138.189.156,AS9318,SK Broadband Co,KR,Namyangju,eyeball,jaegwon,2026-12-15T22:34:58Z,2Mu5uxXxWmMcnSC3h00021gz4,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+43.155.214.36,AS132203,"Tencent Building, Kejizhongyi Avenue",KR,Seoul,datacenter,,2026-12-15T22:34:58Z,2Mu5uxXxWmMcnSC3h00021gz4,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+31.57.50.252,AS135120,PROJECT ELIV,KR,Seoul,eyeball,PROJECT-ELIV,2026-12-15T22:34:58Z,2Mu5uxXxWmMcnSC3h00021gz4,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+152.32.243.192,AS135377,UCLOUD INFORMATION TECHNOLOGY (HK),KR,Seoul,datacenter,whereisxiaobaobei,2026-12-15T22:34:58Z,2Mu5uxXxWmMcnSC3h00021gz4,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+151.245.106.190,AS155029,HostHatch Korea,KR,Seoul,datacenter,alexnjh,2026-12-15T22:34:58Z,2Mu5uxXxWmMcnSC3h00021gz4,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+151.245.106.20,AS155029,HostHatch Korea,KR,Seoul,datacenter,zGato,2026-12-15T22:34:58Z,2Mu5uxXxWmMcnSC3h00021gz4,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+85.155.176.215,AS155029,HostHatch Korea,KR,Seoul,datacenter,herr-nandez,2026-12-15T22:34:58Z,2Mu5uxXxWmMcnSC3h00021gz4,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+85.155.176.254,AS155029,HostHatch Korea,KR,Seoul,datacenter,JohnFilch123,2026-12-15T22:34:58Z,2Mu5uxXxWmMcnSC3h00021gz4,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+43.202.3.171,AS16509,Amazon.com,KR,Seoul,datacenter,jimaek,2026-12-15T22:34:58Z,2Mu5uxXxWmMcnSC3h00021gz4,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+115.178.34.23,AS17857,SK Broadband Co,KR,Seoul,datacenter,,2026-12-15T22:34:58Z,2Mu5uxXxWmMcnSC3h00021gz4,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+103.114.127.17,AS18321,KRAFTON,KR,Seoul,datacenter,,2026-12-15T22:34:58Z,2Mu5uxXxWmMcnSC3h00021gz4,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+158.247.221.215,AS20473,The Constant Company,KR,Seoul,datacenter,splitice,2026-12-15T22:34:58Z,2Mu5uxXxWmMcnSC3h00021gz4,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+158.247.240.216,AS20473,The Constant Company,KR,Seoul,datacenter,jimaek,2026-12-15T22:34:58Z,2Mu5uxXxWmMcnSC3h00021gz4,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+2.59.252.51,AS215343,Minjae Kim,KR,Seoul,datacenter,,2026-12-15T22:34:58Z,2Mu5uxXxWmMcnSC3h00021gz4,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+140.238.15.236,AS31898,Oracle,KR,Seoul,datacenter,Aoang,2026-12-15T22:34:58Z,2Mu5uxXxWmMcnSC3h00021gz4,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+140.238.4.8,AS31898,Oracle,KR,Seoul,datacenter,,2026-12-15T22:34:58Z,2Mu5uxXxWmMcnSC3h00021gz4,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+140.238.7.2,AS31898,Oracle,KR,Seoul,datacenter,,2026-12-15T22:34:58Z,2Mu5uxXxWmMcnSC3h00021gz4,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+193.123.233.68,AS31898,Oracle,KR,Seoul,datacenter,,2026-12-15T22:34:58Z,2Mu5uxXxWmMcnSC3h00021gz4,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+193.123.254.174,AS31898,Oracle,KR,Seoul,datacenter,Aoang,2026-12-15T22:34:58Z,2Mu5uxXxWmMcnSC3h00021gz4,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+34.22.98.157,AS396982,Google,KR,Seoul,datacenter,jimaek,2026-12-15T22:34:58Z,2Mu5uxXxWmMcnSC3h00021gz4,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+101.53.77.13,AS401450,Pluxcon Network USA,KR,Seoul,eyeball,gbzret4d,2026-12-15T22:34:58Z,2Mu5uxXxWmMcnSC3h00021gz4,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+121.141.126.21,AS4766,Korea Telecom,KR,Seoul,eyeball,Royna2544,2026-12-15T22:34:58Z,2Mu5uxXxWmMcnSC3h00021gz4,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+125.147.95.137,AS4766,Korea Telecom,KR,Seoul,eyeball,,2026-12-15T22:34:58Z,2Mu5uxXxWmMcnSC3h00021gz4,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+14.38.204.28,AS4766,Korea Telecom,KR,Seoul,eyeball,,2026-12-15T22:34:58Z,2Mu5uxXxWmMcnSC3h00021gz4,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+220.120.65.245,AS4766,Korea Telecom,KR,Seoul,eyeball,kappa-aka,2026-12-15T22:34:58Z,2Mu5uxXxWmMcnSC3h00021gz4,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+20.214.210.42,AS8075,Microsoft,KR,Seoul,datacenter,,2026-12-15T22:34:58Z,2Mu5uxXxWmMcnSC3h00021gz4,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+40.82.137.40,AS8075,Microsoft,KR,Seoul,datacenter,,2026-12-15T22:34:58Z,2Mu5uxXxWmMcnSC3h00021gz4,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+1.201.176.100,AS9286,KINX,KR,Seoul,datacenter,,2026-12-15T22:34:58Z,2Mu5uxXxWmMcnSC3h00021gz4,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+218.236.76.26,AS9318,SK Broadband Co,KR,Seoul,eyeball,,2026-12-15T22:34:58Z,2Mu5uxXxWmMcnSC3h00021gz4,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+211.234.195.145,AS9644,SK Telecom,KR,Seoul,eyeball,soop-probe,2026-12-15T22:34:58Z,2Mu5uxXxWmMcnSC3h00021gz4,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+124.50.164.13,AS17858,LG POWERCOMM,KR,Suwon,eyeball,,2026-12-15T22:34:58Z,2Mu5uxXxWmMcnSC3h00021gz4,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+110.70.55.51,AS4766,Korea Telecom,KR,Suwon,eyeball,soop-probe,2026-12-15T22:34:58Z,2Mu5uxXxWmMcnSC3h00021gz4,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace

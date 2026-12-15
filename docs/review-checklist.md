@@ -13,6 +13,8 @@
 - `high-risk CIDR` for generalized detection
 - `location context` (`generated/context/kr-localized-cidrs.csv`) for DB-derived
   geolocation hunting context — generated, not hand-edited
+- `relay egress context` (`data/relay/globalping-egress.csv`) for observed relay-host IPs —
+  collected, context only; is any relay IP being copied into an incident, CIDR, or rule?
 - For a `provider_verified` record, does each service / payment / location claim have
   claim-specific official evidence?
 - Is ASN ownership being inferred from resale? (Not allowed without ownership evidence.)

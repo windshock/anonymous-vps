@@ -100,6 +100,17 @@ Do not edit these directly:
 - Hunting context only — kept out of every detection output. Geolocation is not proof
   of physical server location.
 
+## Relay Egress Context (collected, manual)
+
+- `scripts/collect_globalping_egress.py` observes Globalping probe egress IPs into
+  `data/relay/globalping-egress.csv` (`--country KR`, `--resume`, `--dry-run`;
+  `GLOBALPING_TOKEN` for a higher limit). Anonymous limit is 250 probes per hour, so it is a
+  manual step, not part of `pipeline.py` or the weekly workflow.
+- Context only: a probe host is not the requester. Never copy these IPs into incidents,
+  CIDRs, or detection outputs. `tests/test_collect_globalping_egress.py` enforces this.
+- Hand-maintained User-Agent rules live in `queries/manual/` (generators do not touch them).
+- Background: `docs/relay/globalping.md`.
+
 ## Evidence Rules (contributors)
 
 - Use **claim-specific official evidence** for each declared service / payment /

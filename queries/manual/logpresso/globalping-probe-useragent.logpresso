@@ -1,0 +1,6 @@
+## globalping-probe-useragent — HTTP requests relayed through the Globalping probe network
+## source: docs/relay/globalping.md (hand-maintained, not generated)
+## note: the source IP is a volunteer probe host, not the requester; do not treat it as an IOC.
+## adjust the field name (user_agent) to the web/WAF log schema in use.
+
+user_agent == "globalping probe*"

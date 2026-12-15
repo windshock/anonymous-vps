@@ -1,0 +1,35 @@
+title: HTTP Request From Globalping Probe
+id: 533ef88b-f575-50f3-ac18-788636988895
+status: experimental
+description: |
+    Detects inbound HTTP requests sent through the Globalping public measurement network.
+    Anyone can ask Globalping to send GET / HEAD / OPTIONS requests from volunteer-hosted
+    probes, many of them on residential lines, so the source IP belongs to the probe host,
+    not to the requester. The probe User-Agent is fixed by the probe code. Treat a match
+    as relayed traffic: the requester is unknown, and the source IP is not an attacker IOC.
+references:
+    - https://github.com/windshock/anonymous-vps/blob/main/docs/relay/globalping.md
+    - https://github.com/jsdelivr/globalping-probe/blob/master/src/command/handlers/http/undici.ts
+    - https://github.com/jsdelivr/globalping/issues/957
+author: windshock
+date: 2026-12-16
+tags:
+    - attack.reconnaissance
+    - attack.t1595
+    - attack.t1090.002
+logsource:
+    category: webserver
+detection:
+    selection:
+        cs-user-agent|startswith: 'globalping probe'
+    condition: selection
+falsepositives:
+    - Uptime and latency checks you or your vendors run through Globalping
+    - Public "check from many locations" tools built on the Globalping API
+fields:
+    - c-ip
+    - cs-method
+    - cs-uri-stem
+    - cs-uri-query
+    - cs-user-agent
+level: low

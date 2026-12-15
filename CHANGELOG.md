@@ -3,6 +3,19 @@
 All notable changes to the Anonymous VPS Intelligence dataset and tooling.
 Format loosely follows [Keep a Changelog](https://keepachangelog.com/).
 
+## [Unreleased] — 2026-12-16
+
+### Added
+- **Relay egress context: Globalping.** Globalping lets anyone send GET / HEAD / OPTIONS
+  requests from volunteer-hosted probes, many on residential lines, so requesters can borrow
+  those IPs as egress. New `scripts/collect_globalping_egress.py` observes each probe's egress
+  IP through `https://1.1.1.1/cdn-cgi/trace` into `data/relay/globalping-egress.csv`
+  (first run: 39 of 40 KR probes, 2026-12-16). Context only; kept out of every detection output.
+- Hand-maintained User-Agent rules in `queries/manual/` (Sigma + Logpresso) for
+  `globalping probe (...)`.
+- `docs/relay/globalping.md`: how the network works, HTTP limits, the 7-day result retention,
+  a known abuse-report case, and the planned HTTP misuse controls (jsdelivr/globalping#957).
+
 ## [Unreleased] — 2026-08-26
 
 ### Fixed

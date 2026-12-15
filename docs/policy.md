@@ -43,6 +43,14 @@ Incident IOC:
 
 - keep exact `/32` when public reporting gives a specific IP
 
+Relay egress context:
+
+- `data/relay/globalping-egress.csv` holds observed egress IPs of public measurement
+  networks (Globalping) that anyone can use as a residential source address
+- a relay host is not the requester; relay-egress rows are context only and never
+  enter incident IOCs, CIDRs, or detection outputs
+- residential relay IPs are dynamic; each row carries `observed_at`
+
 ## Exclusion
 
 - one IOC does not justify ASN-wide or provider-wide labeling

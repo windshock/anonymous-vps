@@ -85,6 +85,26 @@ Context / hunting input:
     deliberately kept out of `high-risk-cidrs.csv`, the incident IOC set, and every Sigma /
     Logpresso detection rule. Geolocating to KR never promotes a block to high-risk detection.
 
+## Relay Egress Context (Globalping)
+
+Public measurement networks let anyone borrow residential egress IPs. Globalping
+(jsDelivr) sends GET / HEAD / OPTIONS requests from ~5,700 volunteer-hosted probes, many
+on home lines, and anyone can request them anonymously. This sits beside the four
+evidence layers as a separate **relay-egress context** set:
+
+- `data/relay/globalping-egress.csv` — observed probe egress IPs
+  (`ip, asn, network, country, city, network_type, adopted_by, observed_at, measurement_id, source`),
+  collected by `scripts/collect_globalping_egress.py` (manual run; not part of the pipeline
+  or the weekly workflow, because the API charges one point per probe).
+- `queries/manual/sigma/globalping-probe-useragent.yml` and
+  `queries/manual/logpresso/globalping-probe-useragent.logpresso` — hand-maintained rules on the
+  fixed probe User-Agent `globalping probe (...)`.
+- **The probe host is not the requester.** Relay-egress IPs are never IOCs: they stay out of
+  `high-risk-cidrs.csv`, the incident IOC set, and every generated Sigma / Logpresso rule.
+  Residential IPs are dynamic; trust a row only near its `observed_at`.
+
+Details and source-code evidence: [docs/relay/globalping.md](docs/relay/globalping.md).
+
 ## Status Model
 
 Providers:
