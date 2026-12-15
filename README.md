@@ -94,8 +94,9 @@ evidence layers as a separate **relay-egress context** set:
 
 - `data/relay/globalping-egress.csv` — observed probe egress IPs
   (`ip, asn, network, country, city, network_type, adopted_by, observed_at, measurement_id, source`),
-  collected by `scripts/collect_globalping_egress.py` (manual run; not part of the pipeline
-  or the weekly workflow, because the API charges one point per probe).
+  refreshed by `scripts/collect_globalping_egress.py` every 2 hours through
+  `.github/workflows/globalping-egress.yml` (rolling refresh, one rate-limit window per run;
+  rows older than 7 days are re-measured, rows unseen for 30 days are dropped).
 - `queries/manual/sigma/globalping-probe-useragent.yml` and
   `queries/manual/logpresso/globalping-probe-useragent.logpresso` — hand-maintained rules on the
   fixed probe User-Agent `globalping probe (...)`.

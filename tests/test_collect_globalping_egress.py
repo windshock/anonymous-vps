@@ -90,15 +90,33 @@ def test_rows_from_measurement_skips_failed_results():
     ]
 
 
-def test_merge_rows_replaces_only_collected_countries():
-    existing = [_row("1.1.1.10", "KR"), _row("2.2.2.20", "JP")]
-    fresh = [_row("1.1.1.11", "KR")]
-    merged = gp.merge_rows(existing, fresh, {"KR"})
+def test_merge_rows_replaces_refreshed_groups_and_prunes():
+    existing = [
+        _row("1.1.1.10", "KR", observed_at="2026-12-01T00:00:00Z"),  # same group, IP rotated
+        _row("2.2.2.20", "JP", city="Tokyo", asn="AS2516", observed_at="2026-12-10T00:00:00Z"),
+        _row("3.3.3.30", "DE", city="Berlin", asn="AS3320", observed_at="2026-10-01T00:00:00Z"),  # gone
+    ]
+    fresh = [_row("1.1.1.11", "KR", observed_at="2026-12-16T00:00:00Z")]
+    merged = gp.merge_rows(existing, fresh, prune_before="2026-11-16T00:00:00Z")
     assert {r["ip"] for r in merged} == {"1.1.1.11", "2.2.2.20"}
-    # partial / resumed runs keep everything
-    assert {r["ip"] for r in gp.merge_rows(existing, fresh, set())} == {"1.1.1.10", "1.1.1.11", "2.2.2.20"}
-    # a complete global run replaces everything
-    assert {r["ip"] for r in gp.merge_rows(existing, fresh, None)} == {"1.1.1.11"}
+    assert {r["ip"] for r in gp.merge_rows(existing, [], "")} == {"1.1.1.10", "2.2.2.20", "3.3.3.30"}
+
+
+def test_due_groups_orders_residential_unseen_then_oldest():
+    kt, oci, jp, de = ("KR", "Seoul", 4766), ("KR", "Seoul", 31898), ("JP", "Tokyo", 2516), ("DE", "Berlin", 3320)
+    groups = Counter({kt: 2, oci: 1, jp: 1, de: 1})
+    existing = [
+        _row("1.1.1.10", "KR", observed_at="2026-12-15T00:00:00Z"),  # kt: 1 fresh of 2 -> due
+        _row("9.9.9.90", "KR", asn="AS31898", observed_at="2026-12-15T00:00:00Z"),  # oci fresh -> not due
+        _row("2.2.2.20", "JP", city="Tokyo", asn="AS2516", observed_at="2026-12-01T00:00:00Z"),  # stale -> due
+    ]
+    due = gp.due_groups(groups, existing, stale_before="2026-12-09T00:00:00Z", eyeball={kt, jp})
+    assert due == [(jp, 1), (kt, 2), (de, 1)]
+
+
+def test_batch_locations_keeps_priority_order():
+    batches = gp.batch_locations([(("JP", "Tokyo", 2516), 1), (("AZ", "Baku", 1), 1)])
+    assert [loc["country"] for loc in batches[0]] == ["JP", "AZ"]
 
 
 def test_committed_csv_has_expected_header():

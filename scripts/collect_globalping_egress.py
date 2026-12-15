@@ -16,8 +16,13 @@ kept out of every detection output (Sigma / Logpresso / high-risk CIDRs).
 
 Rate limits: the API deducts one point per probe. Anonymous callers get 250 per
 hour; set GLOBALPING_TOKEN for an account limit plus credits. The script stops
-when the limit is reached and keeps everything collected so far; rerun later to
-continue (already-observed groups are skipped with --resume).
+when the limit is reached and keeps everything collected so far.
+
+Each run is a rolling refresh, so it can run on a schedule: it measures probe
+groups that have no rows yet or whose rows are older than --stale-after days,
+residential groups and never-seen groups first. Fresh results replace the
+previous rows of their group (dynamic IPs do not pile up), and rows older than
+--prune-after days (probes that went away) are dropped.
 """
 
 from __future__ import annotations
@@ -31,7 +36,7 @@ import time
 import urllib.error
 import urllib.request
 from collections import Counter
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from data_model import ROOT
@@ -105,12 +110,39 @@ def plan_groups(probes: list[dict], countries: set[str] | None, eyeball_only: bo
     return groups
 
 
-def batch_locations(groups: Counter, cap: int = MAX_PROBES_PER_MEASUREMENT) -> list[list[dict]]:
-    """Pack group filters into measurements whose limits sum to at most `cap`."""
+def eyeball_groups(probes: list[dict]) -> set[tuple[str, str, int]]:
+    return {group_key(p["location"]) for p in probes if network_type(p.get("tags", [])) == "eyeball"}
+
+
+def row_group(row: dict) -> tuple[str, str, int]:
+    return (row["country"], row["city"], int(row["asn"].lstrip("AS")))
+
+
+def due_groups(groups: Counter, existing: list[dict], stale_before: str,
+               eyeball: set[tuple[str, str, int]]) -> list[tuple[tuple[str, str, int], int]]:
+    """Groups that need measuring, in priority order.
+
+    A group is due when it has fewer fresh rows than online probes. Residential
+    groups come first, then never-seen groups, then the oldest observations.
+    """
+    fresh: Counter = Counter()
+    newest: dict[tuple[str, str, int], str] = {}
+    for row in existing:
+        key = row_group(row)
+        if row["observed_at"] >= stale_before:
+            fresh[key] += 1
+        newest[key] = max(newest.get(key, ""), row["observed_at"])
+    due = [(key, count) for key, count in groups.items() if fresh[key] < count]
+    return sorted(due, key=lambda item: (item[0] not in eyeball, newest.get(item[0], ""), item[0]))
+
+
+def batch_locations(groups, cap: int = MAX_PROBES_PER_MEASUREMENT) -> list[list[dict]]:
+    """Pack group filters, in the given order, into measurements whose limits sum to at most `cap`."""
+    items = sorted(groups.items()) if isinstance(groups, Counter) else list(groups)
     batches: list[list[dict]] = []
     current: list[dict] = []
     used = 0
-    for (country, city, asn), count in sorted(groups.items()):
+    for (country, city, asn), count in items:
         remaining = count
         while remaining > 0:
             take = min(remaining, cap)
@@ -183,12 +215,10 @@ def load_existing(path: Path) -> list[dict[str, str]]:
         return list(csv.DictReader(handle))
 
 
-def merge_rows(existing: list[dict], fresh: list[dict], replaced_countries: set[str] | None) -> list[dict]:
-    """Fresh observations replace stale rows for the collected countries (or all)."""
-    if replaced_countries is None:
-        kept = []
-    else:
-        kept = [r for r in existing if r["country"] not in replaced_countries]
+def merge_rows(existing: list[dict], fresh: list[dict], prune_before: str = "") -> list[dict]:
+    """Fresh rows replace their group's previous rows; rows older than prune_before are dropped."""
+    refreshed = {row_group(r) for r in fresh}
+    kept = [r for r in existing if row_group(r) not in refreshed and r["observed_at"] >= prune_before]
     by_ip = {r["ip"]: r for r in kept}
     for row in fresh:
         by_ip[row["ip"]] = row
@@ -203,13 +233,19 @@ def write_rows(path: Path, rows: list[dict]) -> None:
         writer.writerows(rows)
 
 
+def _utc(delta_days: float) -> str:
+    return (datetime.now(timezone.utc) - timedelta(days=delta_days)).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Observe Globalping probe egress IPs (relay-egress context)")
     parser.add_argument("--country", action="append", metavar="CC",
                         help="Only probes in this ISO country (repeatable). Default: all countries")
     parser.add_argument("--eyeball-only", action="store_true", help="Only residential (eyeball-network) probes")
-    parser.add_argument("--resume", action="store_true",
-                        help="Skip groups whose probe count is already covered by existing rows")
+    parser.add_argument("--stale-after", type=float, default=7, metavar="DAYS",
+                        help="Re-measure groups whose rows are older than this (default: 7)")
+    parser.add_argument("--prune-after", type=float, default=30, metavar="DAYS",
+                        help="Drop rows not re-observed for this long (default: 30)")
     parser.add_argument("--dry-run", action="store_true", help="Print the measurement plan without running it")
     args = parser.parse_args()
 
@@ -217,21 +253,18 @@ def main() -> None:
     countries = {c.upper() for c in args.country} if args.country else None
 
     probes = _request("GET", f"{API}/probes", None)
-    groups = plan_groups(probes, countries, args.eyeball_only)
     existing = load_existing(OUT_FILE)
-    if args.resume:
-        seen = Counter((r["country"], r["city"], int(r["asn"].lstrip("AS"))) for r in existing)
-        groups = Counter({k: v for k, v in groups.items() if seen[k] < v})
-    batches = batch_locations(groups)
-    total = sum(groups.values())
-    print(f"🛰  {len(probes)} probes online; {total} selected in {len(groups)} groups -> {len(batches)} measurements"
-          f" ({'token' if token else 'anonymous'})", flush=True)
+    due = due_groups(plan_groups(probes, countries, args.eyeball_only), existing,
+                     _utc(args.stale_after), eyeball_groups(probes))
+    batches = batch_locations(due)
+    print(f"🛰  {len(probes)} probes online; {sum(c for _, c in due)} due in {len(due)} groups"
+          f" -> {len(batches)} measurements ({'token' if token else 'anonymous'})", flush=True)
     if args.dry_run:
         for batch in batches:
             print(json.dumps(batch, ensure_ascii=False))
         return
 
-    observed_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    observed_at = _utc(0)
     fresh: list[dict] = []
     stopped = False
     for i, batch in enumerate(batches, 1):
@@ -245,9 +278,7 @@ def main() -> None:
         fresh.extend(rows)
         print(f"   [{i}/{len(batches)}] {measurement['id']}: {len(rows)} egress IPs", flush=True)
 
-    # A partial run must not drop rows it did not get to re-observe.
-    replaced = set() if (args.resume or stopped) else countries
-    rows = merge_rows(existing, fresh, replaced)
+    rows = merge_rows(existing, fresh, _utc(args.prune_after))
     write_rows(OUT_FILE, rows)
     print(f"✅ {len(fresh)} observed this run; {len(rows)} rows -> {OUT_FILE}", flush=True)
     if stopped:

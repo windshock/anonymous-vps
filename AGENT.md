@@ -103,9 +103,10 @@ Do not edit these directly:
 ## Relay Egress Context (collected, manual)
 
 - `scripts/collect_globalping_egress.py` observes Globalping probe egress IPs into
-  `data/relay/globalping-egress.csv` (`--country KR`, `--resume`, `--dry-run`;
-  `GLOBALPING_TOKEN` for a higher limit). Anonymous limit is 250 probes per hour, so it is a
-  manual step, not part of `pipeline.py` or the weekly workflow.
+  `data/relay/globalping-egress.csv` (`--country KR`, `--eyeball-only`, `--stale-after`,
+  `--prune-after`, `--dry-run`; `GLOBALPING_TOKEN` for a higher limit). It is a rolling refresh
+  run every 2 hours by `.github/workflows/globalping-egress.yml`, not part of `pipeline.py`:
+  the anonymous limit is 250 probes per hour per IP. Do not parallelize jobs to multiply it.
 - Context only: a probe host is not the requester. Never copy these IPs into incidents,
   CIDRs, or detection outputs. `tests/test_collect_globalping_egress.py` enforces this.
 - Hand-maintained User-Agent rules live in `queries/manual/` (generators do not touch them).

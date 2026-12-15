@@ -11,6 +11,9 @@ Format loosely follows [Keep a Changelog](https://keepachangelog.com/).
   those IPs as egress. New `scripts/collect_globalping_egress.py` observes each probe's egress
   IP through `https://1.1.1.1/cdn-cgi/trace` into `data/relay/globalping-egress.csv`
   (first run: 39 of 40 KR probes, 2026-12-16). Context only; kept out of every detection output.
+- `.github/workflows/globalping-egress.yml`: rolling refresh every 2 hours (one rate-limit
+  window per run). Due groups (missing or older than 7 days) are measured residential-first;
+  fresh results replace their group's rows, rows unseen for 30 days are dropped.
 - Hand-maintained User-Agent rules in `queries/manual/` (Sigma + Logpresso) for
   `globalping probe (...)`.
 - `docs/relay/globalping.md`: how the network works, HTTP limits, the 7-day result retention,

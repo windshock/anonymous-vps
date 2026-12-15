@@ -12,7 +12,8 @@ Globalping(jsDelivr 운영, <https://globalping.io>)의 공개 네트워크 측�
 
 | 경로 | 내용 |
 |---|---|
-| `scripts/collect_globalping_egress.py` | 프로브별 출발지 IP 수집기 (수동 실행, 파이프라인·주간 워크플로에 넣지 않음) |
+| `scripts/collect_globalping_egress.py` | 프로브별 출발지 IP 수집기 (순환 갱신) |
+| `.github/workflows/globalping-egress.yml` | 2시간마다 수집기를 실행하고 바뀐 CSV를 main에 커밋 |
 | `data/relay/globalping-egress.csv` | 수집 결과. relay-egress 맥락 전용이며 탐지 산출물에 들어가지 않는다 |
 | `queries/manual/sigma/globalping-probe-useragent.yml` | User-Agent 기반 Sigma 룰 (수동 관리) |
 | `queries/manual/logpresso/globalping-probe-useragent.logpresso` | 같은 내용의 Logpresso 쿼리 (수동 관리) |
@@ -24,14 +25,17 @@ Globalping(jsDelivr 운영, <https://globalping.io>)의 공개 네트워크 측�
 ```sh
 python3 scripts/collect_globalping_egress.py --country KR --dry-run   # 계획만 출력
 python3 scripts/collect_globalping_egress.py --country KR             # 한국 프로브 수집
-GLOBALPING_TOKEN=... python3 scripts/collect_globalping_egress.py --resume   # 전체, 이어서
+GLOBALPING_TOKEN=... python3 scripts/collect_globalping_egress.py         # 전체 중 갱신할 그룹
 ```
 
-- API는 **프로브 1개당 1점**을 차감한다. 익명 호출은 시간당 250점이라 전체 5,700여 개를 수집하려면 약
-  23시간이 걸린다. 한도에 걸리면 그때까지 모은 결과를 저장하고 종료 코드 2로 끝난다. 나중에 `--resume`으로
-  이어서 수집한다.
-- 한 번에 끝난 국가 단위 수집은 그 국가의 이전 행을 새 관측으로 교체한다. 중단되거나 `--resume`으로 실행한
-  경우에는 기존 행을 지우지 않는다.
+- 실행할 때마다 **갱신이 필요한 그룹만** 측정한다. 행이 없거나 `--stale-after`(기본 7일)보다 오래된 그룹이
+  대상이다. 가정 회선 그룹을 먼저, 그다음 한 번도 수집하지 않은 그룹, 그다음 오래된 그룹 순으로 측정한다.
+- 새로 수집한 그룹은 그 그룹의 이전 행을 교체한다(바뀐 유동 IP가 쌓이지 않게). `--prune-after`(기본 30일)
+  동안 다시 관측되지 않은 행은 지운다.
+- API는 **프로브 1개당 1점**을 차감한다. 익명 호출은 IP당 시간당 250점이다. 한도에 걸리면 그때까지 모은
+  결과를 저장하고 종료 코드 2로 끝난다. GitHub Actions가 2시간마다 한 번씩 실행하므로 전체 5,700여 개를
+  처음 채우는 데 약 2일이 걸린다. 러너마다 IP가 다르다고 job을 병렬로 늘려 한도를 늘리지 않는다
+  (서비스 rate limit 우회). 빠르게 하려면 저장소 secret `GLOBALPING_TOKEN`을 설정한다.
 - 가정 회선은 유동 IP이므로 `observed_at`이 오래된 행은 현재 프로브라고 볼 수 없다.
 
 ## 1. 프로브는 누가, 어디서 돌리나
