@@ -64,6 +64,14 @@ GLOBALPING_TOKEN=... python3 scripts/collect_globalping_egress.py         # 전�
   - `host`, `path`, `query`, 임의 `headers`, `port`, `resolver`를 지정할 수 있다.
   - 응답 본문은 10,000자까지만 수집한다(`undici.ts`의 `DOWNLOAD_LIMIT`). 응답 헤더도 10,000자에서 자른다.
   - User-Agent는 `globalping probe (https://github.com/jsdelivr/globalping)`로 고정된다(`undici.ts:410`).
+    요청자가 `headers`에 User-Agent를 넣어도 바뀌지 않는다. 프로브는 요청자 헤더를 먼저 넣은 뒤 `user-agent`,
+    `host`, `connection`을 덮어쓴다(`undici.ts`의 `dispatch` 호출). 2026-12-16에 실제 측정으로도 확인했다
+    (`2gPqeYqAn0YluvOSC00021h06`: `User-Agent: Mozilla/5.0 test`를 요청 → httpbin에는 `globalping probe`로 도착,
+    함께 넣은 `X-Test: hello`는 그대로 도착).
+  - **User-Agent 외의 헤더는 요청자 마음대로 넣을 수 있다**(최대 128개, 값 8KB). API와 프로브 어디에도
+    `X-Forwarded-For`·`X-Real-IP` 같은 전달 헤더를 거르는 코드가 없다. 공개 echo 서비스(httpbin,
+    postman-echo)는 자기 프록시에서 이 헤더를 지워서 실제 도착 여부는 확인하지 못했다. 대상 앱이
+    전달 헤더를 신뢰하면 앱 로그의 클라이언트 IP가 요청자가 지정한 값으로 찍힐 수 있다.
 - 차단 장치:
   - 사설 IP는 대상으로 지정할 수 없다.
   - 악성 도메인·IP 목록을 대상에서 막는다(`src/lib/malware/`). 같은 목록에 있는 IP는 API 접근 자체도 막는다
@@ -149,6 +157,10 @@ curl -s -X POST https://api.globalping.io/v1/measurements -H 'content-type: appl
   - 그 결과로 프로브 운영자가 abuse 신고와 IP 평판 하락을 떠안는다.
 
 ### 방어 측 대응
+- User-Agent 룰의 한계: 정상 프로브는 이 문자열을 바꿀 수 없다. 하지만 (1) Globalping과 무관한 누구나 이
+  문자열을 흉내 낼 수 있고, (2) 코드를 고친 프로브(운영 규칙 위반)는 다른 값을 보낼 수 있다. 또 ping·traceroute·
+  DNS·mtr 측정에는 User-Agent 자체가 없다. 그래서 User-Agent와 출발지 IP(`data/relay/globalping-egress.csv`)를
+  함께 본다. 둘 다 맞으면 Globalping 경유일 가능성이 높고, 문자열만 맞고 IP가 프로브가 아니면 흉내 낸 것을 의심한다.
 - 웹서버나 WAF에서 User-Agent `globalping probe`로 식별하고, 필요하면 차단하거나 rate-limit을 건다.
   고정 문자열이라 위조된 것이 아니라면 신뢰할 수 있는 식별자다. 룰은 `queries/manual/`에 있다.
 - 출발지 IP가 `data/relay/globalping-egress.csv`에 있으면 "Globalping 프로브를 거친 요청일 수 있다"는
