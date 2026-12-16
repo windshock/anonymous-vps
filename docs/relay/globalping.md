@@ -143,6 +143,10 @@ curl -s -X POST https://api.globalping.io/v1/measurements -H 'content-type: appl
     로그인한 사용자만** 쓰게 한다(시행일은 미리 공지 예정).
   - 차단된 요청을 계정별로 추적한다.
 
+- **jsdelivr/globalping#971**(2026-12-16, windshock 제안): 대상 운영자가 요청을 추적할 수 있게 해 달라는 제안이다.
+  HTTP 측정 요청마다 `X-Globalping-Measurement-Id` 헤더를 넣고, 도메인 소유자가 DNS TXT로 HTTP 측정을
+  거부할 수 있게 하고, abuse 신고 절차를 문서화해 달라는 내용이다.
+
 ### 판단
 - "공격자가 Globalping을 많이 쓴다"는 공개된 통계나 보고서는 찾지 못했다. 일반적인 가정용 프록시(residential
   proxy) 악용 보고서들도 Globalping을 언급하지 않는다.
