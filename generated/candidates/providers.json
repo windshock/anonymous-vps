@@ -1486,6 +1486,26 @@
     ]
   },
   {
+    "domain": "hip.hosting",
+    "status": "discovered",
+    "sources": [
+      {
+        "id": "cryptohostradar",
+        "url": "https://cryptohostradar.com/providers"
+      }
+    ],
+    "directory_signals": [
+      "crypto",
+      "vps"
+    ],
+    "source_links": [
+      "https://hip.hosting/"
+    ],
+    "labels": [
+      "Visit site"
+    ]
+  },
+  {
     "domain": "host-world.com",
     "status": "discovered",
     "sources": [
@@ -4775,6 +4795,26 @@
     ],
     "source_links": [
       "https://windscribe.com/"
+    ],
+    "labels": [
+      "Visit site"
+    ]
+  },
+  {
+    "domain": "x-zoneservers.com",
+    "status": "discovered",
+    "sources": [
+      {
+        "id": "cryptohostradar",
+        "url": "https://cryptohostradar.com/providers"
+      }
+    ],
+    "directory_signals": [
+      "crypto",
+      "vps"
+    ],
+    "source_links": [
+      "https://x-zoneservers.com/"
     ],
     "labels": [
       "Visit site"
