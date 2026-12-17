@@ -72,6 +72,11 @@ GLOBALPING_TOKEN=... python3 scripts/collect_globalping_egress.py         # 전�
     `X-Forwarded-For`·`X-Real-IP` 같은 전달 헤더를 거르는 코드가 없다. 공개 echo 서비스(httpbin,
     postman-echo)는 자기 프록시에서 이 헤더를 지워서 실제 도착 여부는 확인하지 못했다. 대상 앱이
     전달 헤더를 신뢰하면 앱 로그의 클라이언트 IP가 요청자가 지정한 값으로 찍힐 수 있다.
+  - `target`과 `request.host`를 따로 줄 수 있다(`httpSchema`가 IP·도메인을 둘 다 허용). 즉 실제 접속 대상은
+    IP로, `Host` 헤더는 임의 도메인으로 보낼 수 있다. 가상호스팅 라우팅을 요청자가 고르는 셈이고, 대상의
+    도메인 기반 opt-out(아래 5절 #971)을 피하는 경로가 된다.
+  - 2026-12-16부터 프로브의 HTTP 요청에는 **측정 ID 헤더가 붙는다**(`globalping-probe` PR #444, 머지됨).
+    요청자가 끌 수 없으며, 요청받은 서버는 이 헤더로 해당 요청을 특정 측정으로 역추적할 수 있다(5절 #971).
 - 차단 장치:
   - 사설 IP는 대상으로 지정할 수 없다.
   - 악성 도메인·IP 목록을 대상에서 막는다(`src/lib/malware/`). 같은 목록에 있는 IP는 API 접근 자체도 막는다
@@ -122,7 +127,7 @@ curl -s -X POST https://api.globalping.io/v1/measurements -H 'content-type: appl
 |---|---|
 | 일반 사용자 | 자기가 만든 측정 ID의 결과만 볼 수 있다. 남의 측정 이력은 볼 수 없다. |
 | 프로브 운영자 | 프로브 로그에 `http request <측정ID> received.`가 찍힌다(`globalping-probe/src/probe.ts:184`, 대상 URL은 없음). 7일 안에 그 ID로 API를 조회하면 대상과 결과를 볼 수 있다. 요청자의 신원은 나오지 않는다. |
-| 요청을 받은 서버 | 접근 로그에 프로브 IP와 고정 User-Agent `globalping probe (...)`가 남는다. |
+| 요청을 받은 서버 | 접근 로그에 프로브 IP와 고정 User-Agent `globalping probe (...)`가 남는다. 2026-12-16부터는 측정 ID 헤더도 함께 온다(`globalping-probe` PR #444). 그 ID를 7일 안에 API로 조회하면 자신에게 온 측정의 대상·결과를 확인할 수 있다. |
 | jsDelivr(운영사) | 요청자의 IP·계정과 측정을 연결하는 정보는 운영사만 가진 것으로 보인다(소스로 확인하지 않음). |
 
 확인하지 못한 것: 로그인 사용자의 대시보드에 자기 측정 이력이 나오는지, 운영사 내부 로그의 보관 기간.
@@ -143,9 +148,21 @@ curl -s -X POST https://api.globalping.io/v1/measurements -H 'content-type: appl
     로그인한 사용자만** 쓰게 한다(시행일은 미리 공지 예정).
   - 차단된 요청을 계정별로 추적한다.
 
-- **jsdelivr/globalping#971**(2026-12-16, windshock 제안): 대상 운영자가 요청을 추적할 수 있게 해 달라는 제안이다.
-  HTTP 측정 요청마다 `X-Globalping-Measurement-Id` 헤더를 넣고, 도메인 소유자가 DNS TXT로 HTTP 측정을
-  거부할 수 있게 하고, abuse 신고 절차를 문서화해 달라는 내용이다.
+- **jsdelivr/globalping#971**(2026-12-16, windshock 제안 → 같은 날 **CLOSED**): 대상 운영자가 요청을 추적할 수
+  있게 해 달라는 제안이다. HTTP 측정 요청마다 측정 ID 헤더를 넣고, 도메인 소유자가 DNS TXT로 HTTP 측정을
+  거부할 수 있게 하고, abuse 신고 절차를 문서화해 달라는 내용이었다. 메인테이너(MartinKolarik) 회신으로
+  세 항목이 모두 처리됐다.
+  - **측정 ID 헤더: 채택·구현됨.** `jsdelivr/globalping-probe` **PR #444 "feat: add the measurement ID header to
+    HTTP requests"**가 2026-12-16에 머지됐다. 이제 프로브의 HTTP 요청에 측정 ID 헤더가 붙어, 요청받은 서버가
+    접근 로그에서 그 요청을 특정 측정으로 역추적할 수 있다(7일 안에 그 ID로 API 조회). 4절의 "요청을 받은
+    서버" 행이 프로브 IP·고정 User-Agent에 더해 이 헤더까지 보게 된다.
+  - **DNS TXT opt-out: 반려.** "User-Agent로 막는 편이 더 쉽다"며 TXT 메커니즘 대신 User-Agent 차단 방법을
+    문서화하기로 했다. 이슈에 달린 보강 코멘트(abdullah-jfreaks)가 TXT opt-out의 허점을 정확히 짚었다. HTTP
+    측정은 `target`을 IP로 두고 `request.host`에 임의 도메인을 넣을 수 있어서(`httpSchema`가 둘 다 허용),
+    API가 `target`의 TXT만 검사하면 opt-out한 도메인을 `request.host`에 실어 그 origin의 IP로 보내면 그대로
+    통과한다. 게다가 IP로만 접근되는 origin은 TXT를 걸 도메인 자체가 없다. 이는 2절의 "User-Agent 외 헤더
+    (Host 포함)는 요청자가 지정할 수 있다"와 같은 뿌리다.
+  - **abuse 신고 절차: 문서화 예정.**
 
 ### 판단
 - "공격자가 Globalping을 많이 쓴다"는 공개된 통계나 보고서는 찾지 못했다. 일반적인 가정용 프록시(residential
@@ -177,6 +194,8 @@ curl -s -X POST https://api.globalping.io/v1/measurements -H 'content-type: appl
 
 - <https://github.com/jsdelivr/globalping>, <https://github.com/jsdelivr/globalping-probe> (README와 소스)
 - <https://github.com/jsdelivr/globalping/issues/957>
+- <https://github.com/jsdelivr/globalping/issues/971> (traceability 제안, CLOSED)
+- <https://github.com/jsdelivr/globalping-probe/pull/444> (측정 ID 헤더, 머지됨)
 - <https://aoang.x2ox.com/2026/abuse-report-globalping/>
 - <https://blog.globalping.io/how-secure-is-running-globalping-probes/>
 - <https://arxiv.org/html/2411.00124v3> (Globalping 논문)
