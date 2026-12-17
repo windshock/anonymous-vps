@@ -38,8 +38,17 @@ jobs:
         env:
           GLOBALPING_TOKEN: ${{ secrets.GLOBALPING_TOKEN }}
         run: |
-          # exit code 2 = rate limit reached; partial results are already written
-          python3 scripts/collect_globalping_egress.py || [ $? -eq 2 ]
+          # exit 0 = ok; 2 = rate limit (partial results written); 3 = API forbade
+          # this runner's egress IP (transient on shared CI IPs — next run differs).
+          # Tolerate 2 and 3 so a blocked-IP run does not fail the workflow.
+          python3 scripts/collect_globalping_egress.py || {
+            code=$?
+            if [ "$code" -eq 3 ]; then
+              echo "::warning::Globalping forbade this runner's egress IP; skipped this run."
+            elif [ "$code" -ne 2 ]; then
+              exit "$code"
+            fi
+          }
 
       - name: Commit and push if changed
         run: |

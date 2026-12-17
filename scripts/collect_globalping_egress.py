@@ -61,6 +61,12 @@ class RateLimited(Exception):
     pass
 
 
+class Forbidden(Exception):
+    """API refused this IP (HTTP 403 access_forbidden). On shared CI runners the
+    egress IP is sometimes on Globalping's block list; this is transient and the
+    next run usually lands on a clean IP."""
+
+
 def _request(method: str, url: str, token: str | None, body: dict | None = None) -> dict:
     headers = {"User-Agent": USER_AGENT, "Accept": "application/json"}
     data = None
@@ -76,6 +82,8 @@ def _request(method: str, url: str, token: str | None, body: dict | None = None)
     except urllib.error.HTTPError as exc:
         if exc.code == 429:
             raise RateLimited(exc.read().decode(errors="replace")) from exc
+        if exc.code == 403:
+            raise Forbidden(exc.read().decode(errors="replace")) from exc
         raise SystemExit(f"❌ {method} {url}: HTTP {exc.code} {exc.read().decode(errors='replace')}") from exc
 
 
@@ -252,7 +260,12 @@ def main() -> None:
     token = os.environ.get("GLOBALPING_TOKEN") or None
     countries = {c.upper() for c in args.country} if args.country else None
 
-    probes = _request("GET", f"{API}/probes", None)
+    try:
+        probes = _request("GET", f"{API}/probes", None)
+    except Forbidden as exc:
+        print(f"⚠  API forbade this egress IP, nothing collected (transient on shared "
+              f"runners; retry gets a different IP): {exc}", flush=True)
+        sys.exit(3)
     existing = load_existing(OUT_FILE)
     due = due_groups(plan_groups(probes, countries, args.eyeball_only), existing,
                      _utc(args.stale_after), eyeball_groups(probes))
@@ -266,13 +279,18 @@ def main() -> None:
 
     observed_at = _utc(0)
     fresh: list[dict] = []
-    stopped = False
+    stop_code = 0
     for i, batch in enumerate(batches, 1):
         try:
             measurement = run_measurement(batch, token)
         except RateLimited as exc:
             print(f"⏸  Rate limit reached after {i - 1}/{len(batches)} measurements: {exc}", flush=True)
-            stopped = True
+            stop_code = 2
+            break
+        except Forbidden as exc:
+            print(f"⚠  API forbade this egress IP after {i - 1}/{len(batches)} measurements "
+                  f"(transient on shared runners): {exc}", flush=True)
+            stop_code = 3
             break
         rows = rows_from_measurement(measurement, observed_at)
         fresh.extend(rows)
@@ -281,8 +299,8 @@ def main() -> None:
     rows = merge_rows(existing, fresh, _utc(args.prune_after))
     write_rows(OUT_FILE, rows)
     print(f"✅ {len(fresh)} observed this run; {len(rows)} rows -> {OUT_FILE}", flush=True)
-    if stopped:
-        sys.exit(2)
+    if stop_code:
+        sys.exit(stop_code)
 
 
 if __name__ == "__main__":
