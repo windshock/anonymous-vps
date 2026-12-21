@@ -6,8 +6,8 @@ references:
     - https://github.com/windshock/anonymous-vps
     - https://github.com/windshock/anonymous-vps/blob/main/generated/detection/provider-ranges.csv
 author: windshock
-date: 2026-12-14
-modified: 2026-12-14
+date: 2026-12-21
+modified: 2026-12-21
 tags:
     - attack.command_and_control
     - attack.t1090
@@ -19,7 +19,8 @@ detection:
     selection_cidrs:
         dst_ip|cidr:
             - '103.104.198.0/24'
-            - '103.109.107.0/24'
+            - '103.109.106.0/23'
+            - '103.115.48.0/24'
             - '103.151.5.0/24'
             - '103.153.128.0/23'
             - '103.21.136.0/23'
@@ -34,7 +35,6 @@ detection:
             - '24.233.14.0/23'
             - '24.233.31.0/24'
             - '43.254.217.0/24'
-            - '45.125.12.0/23'
             - '45.125.16.0/22'
             - '45.128.221.0/24'
             - '45.153.129.0/24'

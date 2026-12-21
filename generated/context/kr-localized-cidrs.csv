@@ -39,7 +39,6 @@ cidr,provider_id,vendor,asn,geo_country,source
 144.225.84.0/24,datacamp-limited,Datacamp Limited,AS212238,KR,sapics/ip-location-db geolite2-country
 144.225.244.0/23,datacamp-limited,Datacamp Limited,AS212238,KR,sapics/ip-location-db geolite2-country
 151.241.66.0/24,vultr,Vultr,AS20473,KR,sapics/ip-location-db geolite2-country
-154.16.236.0/24,datacamp-limited,Datacamp Limited,AS212238,KR,sapics/ip-location-db geolite2-country
 157.254.195.0/24,vultr,Vultr,AS20473,KR,sapics/ip-location-db geolite2-country
 158.247.192.0/18,vultr,Vultr,AS20473,KR,sapics/ip-location-db geolite2-country
 166.0.31.0/24,datacamp-limited,Datacamp Limited,AS212238,KR,sapics/ip-location-db geolite2-country
