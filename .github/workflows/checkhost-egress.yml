@@ -1,0 +1,54 @@
+name: Check-Host Egress Refresh
+
+# Daily snapshot of data/relay/checkhost-egress.csv from the public Check-Host node
+# directory (https://check-host.net/nodes/hosts). The node list is small and stable
+# and the IPs are published directly, so one GET per day is enough. Relay-egress
+# context only — a node operator is not the requester; these IPs never become IOCs.
+
+on:
+  schedule:
+    - cron: '23 3 * * *'   # daily at 03:23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: anonymous-vps-data-refresh
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout latest main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Collect Check-Host nodes
+        run: python3 scripts/collect_checkhost_egress.py
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/relay/checkhost-egress.csv
+
+          if git diff --cached --quiet; then
+            echo "No Check-Host node changes."
+            exit 0
+          fi
+
+          ROWS=$(($(wc -l < data/relay/checkhost-egress.csv) - 1))
+          git commit -m "chore: refresh checkhost egress ($ROWS rows)"
+          git pull --rebase origin main
+          git push origin HEAD:main

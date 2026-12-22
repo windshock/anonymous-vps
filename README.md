@@ -53,6 +53,7 @@ Source of truth:
 Collected observations (refreshed by a scheduled workflow, not hand-edited):
 
 - `data/relay/globalping-egress.csv`
+- `data/relay/checkhost-egress.csv`
 
 Generated outputs:
 
@@ -91,7 +92,8 @@ stable interface — treat it as an API:
 
 - **Consumed artifacts:** `generated/detection/provider-ranges.csv`,
   `generated/detection/high-risk-cidrs.csv`, `generated/detection/incident-iocs.csv`,
-  `data/relay/globalping-egress.csv`.
+  `data/relay/globalping-egress.csv`, `data/relay/checkhost-egress.csv`,
+  `queries/manual/relay-ua-signatures.csv`.
 - **Stability:** columns are **append-only** (new columns are added at the end; existing column
   names and meanings do not change). Breaking changes are announced before they land. Parse by
   **header name**, not column position, with an RFC 4180 CSV reader — several fields (`org`,
@@ -99,19 +101,29 @@ stable interface — treat it as an API:
   empty body gracefully.
 - **Refresh cadence (UTC):** detection CSVs weekly (Mon 00:17, `update-asn.yml`; provider
   discovery feeds in Wed 02:15, `discover-providers.yml`); `globalping-egress.csv` every 2 hours
-  (`globalping-egress.yml`). All committed to `main` by Actions.
+  (`globalping-egress.yml`); `checkhost-egress.csv` daily (03:23, `checkhost-egress.yml`);
+  `relay-ua-signatures.csv` is hand-maintained (changes on commit, no schedule). All committed to
+  `main` by Actions.
 - **Scope boundary (charter).** This repo owns **anonymous / crypto-friendly VPS ranges** and the
-  **Globalping relay-egress** set only. Mainstream-cloud public ranges (AWS, Oracle, Alibaba,
-  GCP, Azure, Cloudflare) and any paid-feed-derived data (e.g. residential-proxy / always-on-exit
-  scores) are **intentionally out of scope** — this is a public repository, so license-restricted
-  feeds must not land here. Consumers source those layers themselves and combine downstream.
+  **public relay-egress** sets (Globalping, Check-Host, and relay User-Agent signatures) only.
+  Mainstream-cloud public ranges (AWS, Oracle, Alibaba, GCP, Azure, Cloudflare) and any
+  paid-feed-derived data (e.g. residential-proxy / always-on-exit scores) are **intentionally out
+  of scope** — this is a public repository, so license-restricted feeds must not land here.
+  Consumers source those layers themselves and combine downstream.
 - **Meaning of a match, for actor classification:**
   - `provider-ranges.csv` → the egress IP is in an anonymous/crypto-friendly **hosting/VPS** range
     (datacenter egress). It is not a claim that the host is a VPN, nor a malicious verdict on its
     own. Filter to `status=provider_verified` for higher precision (`candidate` is lower-confidence).
-  - `globalping-egress.csv` → the IP is a **relay/measurement egress**, not the requester. `network_type`
-    (`eyeball`/`datacenter`) describes the probe host's link, **not** the actor — an `eyeball` match
-    must not be read as "the requester is on a home line." Context only; never block on it.
+  - `globalping-egress.csv` / `checkhost-egress.csv` → the IP is a **relay/measurement egress**, not
+    the requester. `network_type` (`eyeball`/`datacenter`) describes the relay host's link, **not**
+    the actor — an `eyeball` match must not be read as "the requester is on a home line." Context
+    only; never block on it. (Check-Host nodes are server-hosted, so their `network_type` is
+    `datacenter`, and `network`/`measurement_id` are empty.)
+  - `relay-ua-signatures.csv` → the request arrived through a public server-side URL fetcher
+    identified by its User-Agent (`ua_pattern`, `service`, `notes`, `confidence`). Use with the
+    `confidence` column; `low` entries (e.g. generic `libwww-perl`) need corroboration. Benign
+    link-preview / headless-render crawlers (e.g. `facebookexternalhit`, `HeadlessChrome`) are
+    deliberately **excluded** to avoid false positives.
   - `incident-iocs.csv` → an exact `/32` from public incident reporting; keep it at `/32` and do not
     generalize to its CIDR.
 
@@ -130,22 +142,33 @@ stable interface — treat it as an API:
     deliberately kept out of `high-risk-cidrs.csv`, the incident IOC set, and every Sigma /
     Logpresso detection rule. Geolocating to KR never promotes a block to high-risk detection.
 
-## Relay Egress Context (Globalping)
+## Relay Egress Context (Globalping, Check-Host, relay User-Agents)
 
-Public measurement networks let anyone borrow residential egress IPs. Globalping
-(jsDelivr) sends GET / HEAD / OPTIONS requests from ~5,700 volunteer-hosted probes, many
-on home lines, and anyone can request them anonymously. This sits beside the four
-evidence layers as a separate **relay-egress context** set:
+Public relay networks let anyone send traffic from someone else's IP. This sits beside the four
+evidence layers as a separate **relay-egress context** set, in three forms:
 
-- `data/relay/globalping-egress.csv` — observed probe egress IPs
-  (`ip, asn, network, country, city, network_type, adopted_by, observed_at, measurement_id, source`),
-  refreshed by `scripts/collect_globalping_egress.py` every 2 hours through
-  `.github/workflows/globalping-egress.yml` (rolling refresh, one rate-limit window per run;
-  rows older than 7 days are re-measured, rows unseen for 30 days are dropped).
-- `queries/manual/sigma/globalping-probe-useragent.yml` and
-  `queries/manual/logpresso/globalping-probe-useragent.logpresso` — hand-maintained rules on the
-  fixed probe User-Agent `globalping probe (...)`.
-- **The probe host is not the requester.** Relay-egress IPs are never IOCs: they stay out of
+- **Node services with enumerable egress IPs:**
+  - `data/relay/globalping-egress.csv` — Globalping (jsDelivr) probe egress IPs. Globalping sends
+    GET / HEAD / OPTIONS from ~5,700 volunteer-hosted probes, many on home lines, and the probe list
+    hides IPs, so `scripts/collect_globalping_egress.py` observes them by measurement. Schema
+    `ip, asn, network, country, city, network_type, adopted_by, observed_at, measurement_id, source`;
+    refreshed every 2 hours by `.github/workflows/globalping-egress.yml` (rolling, one rate-limit
+    window per run; rows older than 7 days re-measured, unseen for 30 days dropped).
+  - `data/relay/checkhost-egress.csv` — Check-Host (`check-host.net`) node egress IPs. Check-Host
+    publishes each node's IP in its directory, so `scripts/collect_checkhost_egress.py` just reads
+    `https://check-host.net/nodes/hosts` (no measurement). Same schema as above (`network` and
+    `measurement_id` empty, `network_type` `datacenter`, `adopted_by` holds the node hostname);
+    refreshed daily by `.github/workflows/checkhost-egress.yml` (unchanged nodes keep their
+    `observed_at`, nodes unseen for 30 days dropped).
+- **Patchers identified only by User-Agent (no IP list):**
+  - `queries/manual/relay-ua-signatures.csv` (`ua_pattern, service, notes, confidence`) —
+    hand-maintained signatures for public server-side URL fetchers (Globalping, W3C Validator,
+    SEOCheckBot, …). Benign link-preview / headless-render crawlers are deliberately excluded to
+    avoid false positives; weigh the `confidence` column.
+  - `queries/manual/sigma/globalping-probe-useragent.yml` and
+    `queries/manual/logpresso/globalping-probe-useragent.logpresso` — rules on the fixed probe
+    User-Agent `globalping probe (...)`.
+- **The relay host is not the requester.** Relay-egress IPs are never IOCs: they stay out of
   `high-risk-cidrs.csv`, the incident IOC set, and every generated Sigma / Logpresso rule.
   Residential IPs are dynamic; trust a row only near its `observed_at`.
 
@@ -295,10 +318,12 @@ Scheduled workflows (`.github/workflows/`):
 | `update-asn.yml` | weekly, Mon 00:17 UTC | fetch sapics DBs, run `pipeline.py --skip-fetch`, commit generated data |
 | `discover-providers.yml` | weekly, Wed 02:15 UTC | collect provider candidates into `generated/candidates/` (reviewed by a person) |
 | `globalping-egress.yml` | every 2 hours | rolling refresh of `data/relay/globalping-egress.csv` |
+| `checkhost-egress.yml` | daily, 03:23 UTC | snapshot of `data/relay/checkhost-egress.csv` from the Check-Host node directory |
 
-The relay-egress collector is separate from `pipeline.py`:
+The relay-egress collectors are separate from `pipeline.py`:
 
 ```bash
+python3 scripts/collect_checkhost_egress.py --dry-run         # show the Check-Host node snapshot
 python3 scripts/collect_globalping_egress.py --dry-run        # show due groups
 python3 scripts/collect_globalping_egress.py --country KR     # refresh KR probes now
 ```

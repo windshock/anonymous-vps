@@ -1,0 +1,6 @@
+ua_pattern,service,notes,confidence
+globalping probe,Globalping (jsDelivr),"Fixed probe User-Agent for the public measurement network; see queries/manual/sigma|logpresso/globalping-probe-useragent. Egress IPs in data/relay/globalping-egress.csv. Probe host is not the requester.",high
+W3C_Validator,W3C Markup Validator (validator.w3.org),"Server-side fetches a user-supplied URL for markup validation, so the request egresses from W3C infrastructure on behalf of an anonymous requester.",high
+SEOCheckBot,SEOCheck (seocheck.co.kr),"Server-side fetches a user-supplied URL for SEO analysis; relay egress on behalf of the requester.",medium
+EondSiteSpeed,Eond site-speed tester,"Server-side fetches a user-supplied URL for page-speed testing; relay egress on behalf of the requester.",medium
+libwww-perl,LWP (generic Perl HTTP client),"Generic scripted HTTP client, not a specific relay service; common in automated fetching and scanning. Low specificity — corroborate with other signals before acting.",low
