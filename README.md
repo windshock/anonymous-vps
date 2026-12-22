@@ -84,6 +84,37 @@ Context / hunting input:
   - useful for hunting and enrichment
   - not a malicious-infrastructure verdict by itself
 
+## Downstream Data Contract
+
+Other projects consume these artifacts directly from GitHub `main` (raw). The following is a
+stable interface — treat it as an API:
+
+- **Consumed artifacts:** `generated/detection/provider-ranges.csv`,
+  `generated/detection/high-risk-cidrs.csv`, `generated/detection/incident-iocs.csv`,
+  `data/relay/globalping-egress.csv`.
+- **Stability:** columns are **append-only** (new columns are added at the end; existing column
+  names and meanings do not change). Breaking changes are announced before they land. Parse by
+  **header name**, not column position, with an RFC 4180 CSV reader — several fields (`org`,
+  `network`) contain quoted commas. `high-risk-cidrs.csv` can be header-only (0 rows); handle an
+  empty body gracefully.
+- **Refresh cadence (UTC):** detection CSVs weekly (Mon 00:17, `update-asn.yml`; provider
+  discovery feeds in Wed 02:15, `discover-providers.yml`); `globalping-egress.csv` every 2 hours
+  (`globalping-egress.yml`). All committed to `main` by Actions.
+- **Scope boundary (charter).** This repo owns **anonymous / crypto-friendly VPS ranges** and the
+  **Globalping relay-egress** set only. Mainstream-cloud public ranges (AWS, Oracle, Alibaba,
+  GCP, Azure, Cloudflare) and any paid-feed-derived data (e.g. residential-proxy / always-on-exit
+  scores) are **intentionally out of scope** — this is a public repository, so license-restricted
+  feeds must not land here. Consumers source those layers themselves and combine downstream.
+- **Meaning of a match, for actor classification:**
+  - `provider-ranges.csv` → the egress IP is in an anonymous/crypto-friendly **hosting/VPS** range
+    (datacenter egress). It is not a claim that the host is a VPN, nor a malicious verdict on its
+    own. Filter to `status=provider_verified` for higher precision (`candidate` is lower-confidence).
+  - `globalping-egress.csv` → the IP is a **relay/measurement egress**, not the requester. `network_type`
+    (`eyeball`/`datacenter`) describes the probe host's link, **not** the actor — an `eyeball` match
+    must not be read as "the requester is on a home line." Context only; never block on it.
+  - `incident-iocs.csv` → an exact `/32` from public incident reporting; keep it at `/32` and do not
+    generalize to its CIDR.
+
 ## Location Context
 
 - `generated/context/kr-localized-cidrs.csv`
