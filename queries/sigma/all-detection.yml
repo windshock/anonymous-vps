@@ -7,8 +7,8 @@ references:
     - https://github.com/windshock/anonymous-vps/blob/main/generated/detection/high-risk-cidrs.csv
     - https://github.com/windshock/anonymous-vps/blob/main/generated/detection/incident-iocs.csv
 author: windshock
-date: 2026-12-21
-modified: 2026-12-21
+date: 2026-12-23
+modified: 2026-12-23
 tags:
     - attack.command_and_control
     - attack.t1090
@@ -19,8 +19,13 @@ logsource:
 detection:
     selection_iocs:
         dst_ip:
+            - '141.164.34.105'
+            - '141.164.37.134'
+            - '141.164.54.56'
             - '142.11.206.73'
+            - '158.247.233.85'
             - '45.148.10.212'
+            - '64.176.224.126'
             - '83.142.209.11'
     condition: selection_iocs
 falsepositives:
