@@ -3199,6 +3199,26 @@
     ]
   },
   {
+    "domain": "prohoster.info",
+    "status": "discovered",
+    "sources": [
+      {
+        "id": "cryptohostradar",
+        "url": "https://cryptohostradar.com/providers"
+      }
+    ],
+    "directory_signals": [
+      "crypto",
+      "vps"
+    ],
+    "source_links": [
+      "https://prohoster.info/"
+    ],
+    "labels": [
+      "Visit site"
+    ]
+  },
+  {
     "domain": "protonvpn.com",
     "status": "discovered",
     "sources": [
