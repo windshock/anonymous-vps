@@ -1,6 +1,6 @@
 {
-  "incident_id": "gifticon-actor-campaign-2026-12",
-  "name": "Gifticon-targeted actor campaign (2026-12)",
+  "incident_id": "vps-actor-campaign-2026-12",
+  "name": "Coordinated anonymous-VPS actor campaign (2026-12)",
   "summary": "First-party SOC observation: anonymous-VPS (Vultr) campaign testing auth API and app paths.",
   "references": [
     {
@@ -16,7 +16,7 @@
       "status": "ioc_only",
       "asn": "AS20473",
       "provider_id": "vultr",
-      "notes": "Part of the gifticon-targeted campaign 2026-12-07..20, testing the NBTB auth API and app paths; confirmed in first-party logs. Keep at /32."
+      "notes": "Part of the campaign 2026-12-07..20, testing the target's auth API and app paths; confirmed in first-party logs. Keep at /32."
     },
     {
       "value": "141.164.34.105",
@@ -24,7 +24,7 @@
       "status": "ioc_only",
       "asn": "AS20473",
       "provider_id": "vultr",
-      "notes": "Same campaign as 141.164.37.134 (gifticon-targeted, 2026-12-07..20). Keep at /32."
+      "notes": "Same campaign as 141.164.37.134 (2026-12-07..20). Keep at /32."
     },
     {
       "value": "64.176.224.126",
@@ -32,7 +32,7 @@
       "status": "ioc_only",
       "asn": "AS20473",
       "provider_id": "vultr",
-      "notes": "Same campaign as 141.164.37.134 (gifticon-targeted, 2026-12-07..20). Keep at /32."
+      "notes": "Same campaign as 141.164.37.134 (2026-12-07..20). Keep at /32."
     }
   ]
 }

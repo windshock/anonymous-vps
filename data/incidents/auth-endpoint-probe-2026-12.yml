@@ -1,6 +1,6 @@
 {
-  "incident_id": "nbtb-auth-probe-2026-12",
-  "name": "NBTB auth-endpoint probing (2026-12)",
+  "incident_id": "auth-endpoint-probe-2026-12",
+  "name": "Auth-endpoint probing from anonymous VPS (2026-12)",
   "summary": "First-party SOC observation: anonymous-VPS (Vultr) egress probing authentication and account endpoints.",
   "references": [
     {
