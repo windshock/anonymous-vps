@@ -1,4 +1,9 @@
 ioc,type,incident_id,incident_name,provider_id,vendor,asn,status,notes
 142.11.206.73,ipv4,axios-supply-chain-2026,Axios npm supply-chain compromise (2026),hostwinds,Hostwinds,AS54290,ioc_only,Resolved C2 IP reported publicly; keep the Hostwinds /18 out of generalized CIDR detection.
+141.164.34.105,ipv4,gifticon-actor-campaign-2026-12,Gifticon-targeted actor campaign (2026-12),vultr,Vultr,AS20473,ioc_only,"Same campaign as 141.164.37.134 (gifticon-targeted, 2026-12-07..20). Keep at /32."
+141.164.37.134,ipv4,gifticon-actor-campaign-2026-12,Gifticon-targeted actor campaign (2026-12),vultr,Vultr,AS20473,ioc_only,"Part of the gifticon-targeted campaign 2026-12-07..20, testing the NBTB auth API and app paths; confirmed in first-party logs. Keep at /32."
+64.176.224.126,ipv4,gifticon-actor-campaign-2026-12,Gifticon-targeted actor campaign (2026-12),vultr,Vultr,AS20473,ioc_only,"Same campaign as 141.164.37.134 (gifticon-targeted, 2026-12-07..20). Keep at /32."
+141.164.54.56,ipv4,nbtb-auth-probe-2026-12,NBTB auth-endpoint probing (2026-12),vultr,Vultr,AS20473,ioc_only,"Same time and method (curl/7.88.1 against /login, /admin, /mypage), concurrent with 158.247.233.85. Keep at /32."
+158.247.233.85,ipv4,nbtb-auth-probe-2026-12,NBTB auth-endpoint probing (2026-12),vultr,Vultr,AS20473,ioc_only,"Repeated /login then /admin and /mypage enumeration, curl/7.88.1, 2026-12-22 ~03:50 KST; confirmed in first-party access logs. Keep at /32."
 45.148.10.212,ipv4,teampcp,TeamPCP,,,AS48090,ioc_only,Explicit IOC in the TeamPCP report; retain as exact IP only.
 83.142.209.11,ipv4,teampcp,TeamPCP,,,AS205759,ioc_only,Explicit IOC in the TeamPCP report; do not generalize beyond /32 yet.

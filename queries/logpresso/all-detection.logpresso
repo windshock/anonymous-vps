@@ -1,5 +1,5 @@
 ## all-detection — conservative anonymous VPS detection set
 ## source: generated/detection/high-risk-cidrs.csv + generated/detection/incident-iocs.csv
-## indicators: 3
+## indicators: 8
 
-dst_ip == "142.11.206.73" or dst_ip == "45.148.10.212" or dst_ip == "83.142.209.11"
+dst_ip == "141.164.34.105" or dst_ip == "141.164.37.134" or dst_ip == "141.164.54.56" or dst_ip == "142.11.206.73" or dst_ip == "158.247.233.85" or dst_ip == "45.148.10.212" or dst_ip == "64.176.224.126" or dst_ip == "83.142.209.11"

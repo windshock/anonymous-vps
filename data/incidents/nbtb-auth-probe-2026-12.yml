@@ -1,0 +1,30 @@
+{
+  "incident_id": "nbtb-auth-probe-2026-12",
+  "name": "NBTB auth-endpoint probing (2026-12)",
+  "summary": "First-party SOC observation: anonymous-VPS (Vultr) egress probing authentication and account endpoints.",
+  "references": [
+    {
+      "source": "ML-X SOC first-party detection",
+      "provenance": "first-party",
+      "observed": "2026-12-22"
+    }
+  ],
+  "iocs": [
+    {
+      "value": "158.247.233.85",
+      "type": "ipv4",
+      "status": "ioc_only",
+      "asn": "AS20473",
+      "provider_id": "vultr",
+      "notes": "Repeated /login then /admin and /mypage enumeration, curl/7.88.1, 2026-12-22 ~03:50 KST; confirmed in first-party access logs. Keep at /32."
+    },
+    {
+      "value": "141.164.54.56",
+      "type": "ipv4",
+      "status": "ioc_only",
+      "asn": "AS20473",
+      "provider_id": "vultr",
+      "notes": "Same time and method (curl/7.88.1 against /login, /admin, /mypage), concurrent with 158.247.233.85. Keep at /32."
+    }
+  ]
+}

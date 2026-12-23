@@ -1,0 +1,38 @@
+{
+  "incident_id": "gifticon-actor-campaign-2026-12",
+  "name": "Gifticon-targeted actor campaign (2026-12)",
+  "summary": "First-party SOC observation: anonymous-VPS (Vultr) campaign testing auth API and app paths.",
+  "references": [
+    {
+      "source": "ML-X SOC first-party detection",
+      "provenance": "first-party",
+      "observed": "2026-12-07/2026-12-20"
+    }
+  ],
+  "iocs": [
+    {
+      "value": "141.164.37.134",
+      "type": "ipv4",
+      "status": "ioc_only",
+      "asn": "AS20473",
+      "provider_id": "vultr",
+      "notes": "Part of the gifticon-targeted campaign 2026-12-07..20, testing the NBTB auth API and app paths; confirmed in first-party logs. Keep at /32."
+    },
+    {
+      "value": "141.164.34.105",
+      "type": "ipv4",
+      "status": "ioc_only",
+      "asn": "AS20473",
+      "provider_id": "vultr",
+      "notes": "Same campaign as 141.164.37.134 (gifticon-targeted, 2026-12-07..20). Keep at /32."
+    },
+    {
+      "value": "64.176.224.126",
+      "type": "ipv4",
+      "status": "ioc_only",
+      "asn": "AS20473",
+      "provider_id": "vultr",
+      "notes": "Same campaign as 141.164.37.134 (gifticon-targeted, 2026-12-07..20). Keep at /32."
+    }
+  ]
+}

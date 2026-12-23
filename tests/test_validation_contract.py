@@ -85,3 +85,39 @@ def test_generic_crypto_candidate_stays_silent(make_provider):
     errors, warnings = validate_providers([provider])
     assert not any("generic" in e for e in errors)
     assert not any("generic" in w for w in warnings)
+
+
+# --------------------------------------------------------------------------- #
+# reference provenance: external needs a URL; first-party needs an observed window
+# --------------------------------------------------------------------------- #
+def test_external_reference_still_requires_url():
+    from validation_common import validate_references
+
+    errors: list[str] = []
+    validate_references([{"source": "Some report"}], "incident:x", errors)
+    assert any("requires a valid url" in e for e in errors)
+
+
+def test_first_party_reference_passes_without_url():
+    from validation_common import validate_references
+
+    errors: list[str] = []
+    validate_references(
+        [{"source": "ML-X SOC first-party detection", "provenance": "first-party",
+          "observed": "2026-12-22"}],
+        "incident:x", errors,
+    )
+    assert errors == [], errors
+
+
+def test_first_party_reference_needs_observed_window():
+    from validation_common import validate_references
+
+    errors: list[str] = []
+    validate_references(
+        [{"source": "ML-X SOC first-party detection", "provenance": "first-party"}],
+        "incident:x", errors,
+    )
+    assert any("observed" in e for e in errors)
+    # the exemption must not fall back to demanding a URL for first-party refs
+    assert not any("requires a valid url" in e for e in errors)

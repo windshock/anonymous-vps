@@ -69,6 +69,14 @@ def validate_references(references: list, subject: str, errors: list[str]) -> No
             continue
         if not item.get("source"):
             errors.append(f"{subject}: references[{idx}] missing 'source'")
+        if item.get("provenance") == "first-party":
+            # First-party observations (e.g. a SOC's own logs) have no public URL
+            # by design; an observation window stands in for one. This exemption is
+            # scoped to first-party references only — external references below still
+            # require a verifiable https URL. The marker must not carry internal paths.
+            if not item.get("observed"):
+                errors.append(f"{subject}: references[{idx}] first-party reference needs an 'observed' window")
+            continue
         if not is_http_url(item.get("url", "")):
             errors.append(f"{subject}: references[{idx}] requires a valid url")
 
