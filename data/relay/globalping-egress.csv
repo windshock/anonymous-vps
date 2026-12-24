@@ -126,6 +126,7 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 207.211.145.205,AS31898,Oracle,AU,Melbourne,datacenter,AdenMGB,2026-12-19T23:30:29Z,2GGUDbRe55FE076cx00021iUt,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 207.211.151.199,AS31898,Oracle,AU,Melbourne,datacenter,bonez56,2026-12-19T23:30:29Z,2GGUDbRe55FE076cx00021iUt,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 103.181.44.29,AS38008,Aperture Science,AU,Melbourne,datacenter,,2026-12-19T23:30:29Z,2GGUDbRe55FE076cx00021iUt,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+202.144.169.159,AS38195,Superloop,AU,Melbourne,eyeball,jamesjohnson466,2026-12-24T23:14:41Z,2PJwfBKrK9YpZM3wb00021kMk,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 34.129.164.163,AS396982,Google,AU,Melbourne,datacenter,jimaek,2026-12-19T23:30:29Z,2GGUDbRe55FE076cx00021iUt,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 121.200.24.5,AS4764,Aussie Fibre,AU,Melbourne,eyeball,jimaek,2026-12-23T02:54:59Z,2e6bWH0Z449ZjwP1L00021jfr,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 157.211.17.238,AS4764,Aussie Fibre,AU,Melbourne,eyeball,jimaek,2026-12-23T02:54:59Z,2e6bWH0Z449ZjwP1L00021jfr,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
@@ -137,7 +138,6 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 1.42.195.98,AS4804,Microplex,AU,Perth,eyeball,obsoletelabs,2026-12-23T02:54:59Z,2e6bWH0Z449ZjwP1L00021jfr,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 1.141.157.75,AS1221,Telstra,AU,Sydney,eyeball,,2026-12-23T02:54:59Z,2e6bWH0Z449ZjwP1L00021jfr,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 43.224.181.57,AS133159,Mammoth Media,AU,Sydney,datacenter,dgb-ben,2026-12-19T23:30:29Z,2nwacu42GWVU976Ll00021iUt,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-202.144.169.159,AS133612,Vodafone,AU,Sydney,eyeball,jamesjohnson466,2026-12-24T17:26:45Z,2UZWcr0HNgBXlOmZF00021kH8,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 103.75.119.199,AS136258,BrainStorm Network,AU,Sydney,datacenter,gbzret4d,2026-12-19T23:30:29Z,2nwacu42GWVU976Ll00021iUt,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 103.72.63.19,AS136557,Host Universal,AU,Sydney,datacenter,zGato,2026-12-19T23:30:29Z,2nwacu42GWVU976Ll00021iUt,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 206.245.167.5,AS136557,Host Universal,AU,Sydney,datacenter,MikeAEVM,2026-12-19T23:30:29Z,2nwacu42GWVU976Ll00021iUt,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
@@ -345,6 +345,7 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 200.141.23.171,AS47583,Hostinger Operations,BR,Campinas,datacenter,,2026-12-20T05:38:31Z,2w6zCGoQVQV7UIH7F00021iap,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 72.61.30.144,AS47583,Hostinger Operations,BR,Campinas,datacenter,,2026-12-20T05:38:31Z,2w6zCGoQVQV7UIH7F00021iap,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 177.92.48.242,AS14868,LIGGA SERVICOS EM TELECOM,BR,Campo Mourao,eyeball,gkzcorpsolutions,2026-12-23T02:54:59Z,2wWabJjNDAb0oDjlb00021jfr,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+191.250.124.47,AS18881,Telefonica,BR,Campo Mourao,eyeball,gkzcorpsolutions,2026-12-24T23:14:41Z,2PJwfBKrK9YpZM3wb00021kMk,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 181.77.110.109,AS26615,TIM,BR,Campo Mourao,eyeball,gkzcorpsolutions,2026-12-23T02:54:59Z,2wWabJjNDAb0oDjlb00021jfr,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 187.56.229.140,AS27699,Telefonica,BR,Campo Mourao,eyeball,gkzcorpsolutions,2026-12-23T02:54:59Z,2wWabJjNDAb0oDjlb00021jfr,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 187.94.70.23,AS53077,ALOLTECH TELECOM,BR,Conselheiro Lafaiete,eyeball,,2026-12-23T02:54:59Z,2wWabJjNDAb0oDjlb00021jfr,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
@@ -388,7 +389,7 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 179.222.238.90,AS28573,Claro NXT Telecomunicacoes,BR,Joinville,eyeball,,2026-12-17T18:03:25Z,2Mv04Q9uphdtPb8O300021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 191.6.251.1,AS263302,TORPEDOLINK TELECOM,BR,Juiz de Fora,eyeball,vianocsolucoes,2026-12-23T02:54:59Z,2wWabJjNDAb0oDjlb00021jfr,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 179.222.164.5,AS28573,Claro NXT Telecomunicacoes,BR,Jundiai,eyeball,,2026-12-23T02:54:59Z,2wWabJjNDAb0oDjlb00021jfr,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-177.76.178.10,AS26599,Telefonica,BR,Londrina,eyeball,,2026-12-15T22:52:13Z,2MgdPUrKNhBqtw4Qi00021gzM,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+179.228.77.26,AS26599,Telefonica,BR,Londrina,eyeball,,2026-12-24T23:14:41Z,2YvR1rWPJKqe2QAVu00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 177.94.142.215,AS27699,Telefonica,BR,Londrina,eyeball,,2026-12-23T19:17:55Z,2sXKtneKUQrVB8EFU00021jvi,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 170.82.255.249,AS266460,NetGo Telecomunicacoes do Brasil,BR,Macaiba,eyeball,vianocsolucoes,2026-12-23T02:54:59Z,2wWabJjNDAb0oDjlb00021jfr,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 187.65.115.10,AS28573,Claro NXT Telecomunicacoes,BR,Maceio,eyeball,,2026-12-23T02:54:59Z,2wWabJjNDAb0oDjlb00021jfr,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
@@ -427,8 +428,10 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 186.233.118.175,AS266181,GOLDEN LINK,BR,Rio de Janeiro,eyeball,,2026-12-23T02:54:59Z,2CwS9pczP9AFVLWAw00021jfr,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 187.126.110.146,AS7738,V tal,BR,Rio de Janeiro,eyeball,,2026-12-23T02:54:59Z,2CwS9pczP9AFVLWAw00021jfr,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 131.255.122.75,AS264479,Turbozone Internet,BR,Salvador,eyeball,,2026-12-23T02:54:59Z,2CwS9pczP9AFVLWAw00021jfr,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+138.94.78.210,AS263649,BrPhonia Provedor Ip,BR,Santa Rosa,eyeball,null31,2026-12-24T23:14:41Z,2PJwfBKrK9YpZM3wb00021kMk,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 209.14.141.212,AS262967,OPTIDATA,BR,Santana de Parnaiba,eyeball,gustavo-p-carvalho,2026-12-23T02:54:59Z,2CwS9pczP9AFVLWAw00021jfr,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 168.205.32.65,AS265350,CSINET Telecom,BR,Sao Carlos,eyeball,leonirlopes,2026-12-23T02:54:59Z,2CwS9pczP9AFVLWAw00021jfr,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+177.170.79.172,AS26599,Telefonica,BR,Sao Carlos,eyeball,tiagotriques,2026-12-24T23:14:41Z,2PJwfBKrK9YpZM3wb00021kMk,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 201.26.62.177,AS27699,Telefonica,BR,Sao Carlos,eyeball,tiagotriques,2026-12-23T02:54:59Z,2CwS9pczP9AFVLWAw00021jfr,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 177.67.4.214,AS28220,ALARES INTERNET,BR,Sao Jose do Rio Pardo,eyeball,alares-infra,2026-12-23T02:54:59Z,2CwS9pczP9AFVLWAw00021jfr,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 152.254.164.143,AS27699,Telefonica,BR,Sao Jose do Rio Preto,eyeball,,2026-12-24T00:47:58Z,2lWxTxlqoSJIJuimO00021k12,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
@@ -497,7 +500,6 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 138.122.60.126,AS61573,IP Telecom,BR,Teresina,eyeball,jeffpcbr,2026-12-18T20:48:00Z,209dFbs1Cl0IfaaQJ00021i52,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 187.31.106.34,AS268188,ATIVA TELECOM,BR,Teresopolis,eyeball,vanderlpp,2026-12-23T02:54:59Z,2CwS9pczP9AFVLWAw00021jfr,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 177.70.128.8,AS28270,AS-Videomar,BR,Tres Coracoes,eyeball,alares-infra,2026-12-23T02:54:59Z,2CwS9pczP9AFVLWAw00021jfr,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-138.94.78.210,AS263649,BrPhonia Provedor Ip,BR,Tres de Maio,eyeball,null31,2026-12-23T02:54:59Z,2CwS9pczP9AFVLWAw00021jfr,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 170.150.220.255,AS265050,S.O.S. TELECOM,BR,Tucuma,eyeball,,2026-12-23T19:17:55Z,2l2cOdkdplxdKSeJp00021jvh,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 138.204.52.7,AS263902,Jose Rildo Da Silva,BR,Uba,eyeball,,2026-12-23T19:17:55Z,2l2cOdkdplxdKSeJp00021jvh,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 44.30.235.11,AS209338,Mauro Paes Correa,BR,Urussanga,eyeball,maurognx,2026-12-23T02:54:59Z,2AtPwXkuTVytiZruo00021jfq,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
@@ -1271,6 +1273,7 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 46.182.137.43,AS41998,NetCom BW,DE,Stuttgart,eyeball,,2026-12-16T11:56:30Z,2LTjRnvVwc7s8SzNO00021hC0,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 141.70.5.125,AS553,BelWue-Koordination,DE,Stuttgart,eyeball,,2026-12-23T19:17:55Z,2sXKtneKUQrVB8EFU00021jvi,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 79.253.26.200,AS3320,Deutsche Telekom,DE,Trostberg an der Alz,eyeball,,2026-12-23T19:17:55Z,2sXKtneKUQrVB8EFU00021jvi,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+83.242.57.159,AS41998,NetCom BW,DE,Ulm,eyeball,,2026-12-24T23:14:41Z,2PJwfBKrK9YpZM3wb00021kMk,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 78.94.107.54,AS3209,Vodafone,DE,Viernheim,eyeball,,2026-12-23T19:17:55Z,2sXKtneKUQrVB8EFU00021jvi,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 109.41.48.208,AS3209,Vodafone,DE,Werne,eyeball,Pingger,2026-12-23T19:17:55Z,23TIHiMiEMDJyRbFO00021jvi,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 156.67.164.186,AS60294,Deutsche Glasfaser Wholesale,DE,Wesel,eyeball,heiko3001,2026-12-23T19:17:55Z,23TIHiMiEMDJyRbFO00021jvi,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
@@ -1503,6 +1506,7 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 46.101.52.140,AS14061,DigitalOcean,GB,London,datacenter,,2026-12-24T00:47:58Z,2lkICP7Gp5ARli1TH00021k12,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 103.7.207.137,AS201838,Community Fibre,GB,London,eyeball,,2026-12-24T00:47:58Z,25MnHIvxXojI4IFRW00021k12,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 38.126.83.212,AS204731,FIBRENEST,GB,London,eyeball,joshua-am,2026-12-24T00:47:58Z,25MnHIvxXojI4IFRW00021k12,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+94.197.96.247,AS206067,Hutchison 3G UK,GB,London,eyeball,,2026-12-24T23:14:41Z,2PJwfBKrK9YpZM3wb00021kMk,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 185.86.10.253,AS207645,F & W Networks,GB,London,eyeball,,2026-12-24T17:26:45Z,2UZWcr0HNgBXlOmZF00021kH8,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 154.61.63.84,AS212655,YouFibre,GB,London,eyeball,jimaek,2026-12-24T00:47:58Z,25MnHIvxXojI4IFRW00021k12,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 31.222.221.226,AS215066,Aquiss,GB,London,eyeball,,2026-12-23T11:50:02Z,22invTkYN8vRflFHP00021joU,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
@@ -1537,6 +1541,7 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 31.94.14.199,AS2856,British Telecommunications,GB,Luton,eyeball,,2026-12-17T22:28:37Z,2f4QeQvi0vnHwsuOb00021hjQ,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 185.253.126.17,AS215066,Aquiss,GB,Macclesfield,eyeball,CourgetteMan,2026-12-24T00:47:58Z,25MnHIvxXojI4IFRW00021k12,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 82.68.3.0,AS13037,Zen Internet,GB,Manchester,eyeball,M1XZG,2026-12-24T00:47:58Z,25MnHIvxXojI4IFRW00021k12,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+212.139.16.119,AS13285,Telecomms Remainco,GB,Manchester,eyeball,jimaek,2026-12-24T23:14:41Z,2PJwfBKrK9YpZM3wb00021kMk,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 63.135.75.140,AS51809,BRSK,GB,Manchester,eyeball,,2026-12-24T00:47:58Z,25MnHIvxXojI4IFRW00021k12,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 151.228.236.189,AS5607,Sky,GB,Manchester,eyeball,TrilB-Dev,2026-12-24T00:47:58Z,25MnHIvxXojI4IFRW00021k12,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 82.68.34.137,AS13037,Zen Internet,GB,Mansfield,eyeball,EpicnessTwo,2026-12-24T00:47:58Z,25MnHIvxXojI4IFRW00021k12,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
@@ -1737,7 +1742,7 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 103.176.65.65,AS147246,World Fibernet,IN,Delhi,eyeball,itsbhanusharma,2026-12-24T09:21:19Z,2xwvrAUR7jcwbDblO00021k9J,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 223.190.83.230,AS24560,"Bharti Airtel Ltd., Telemedia Services",IN,Delhi,eyeball,,2026-12-24T09:21:19Z,2xwvrAUR7jcwbDblO00021k9J,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 103.78.167.210,AS135801,C32 Broadband,IN,Erode,eyeball,FatGrizzly,2026-12-24T09:21:19Z,2xwvrAUR7jcwbDblO00021k9J,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-103.161.231.227,AS153252,ELXIRE,IN,Faridabad,eyeball,ravicant,2026-12-17T18:03:25Z,2Mv04Q9uphdtPb8O300021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+103.161.231.192,AS153252,ELXIRE,IN,Faridabad,eyeball,ravicant,2026-12-24T23:14:41Z,27xwmH9GCTUib63FS00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 117.238.124.108,AS9829,National Internet Backbone,IN,Guwahati,eyeball,barelycodes,2026-12-17T03:08:56Z,2g92ipfLlxH6bZDDs00021hQj,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 40.192.59.39,AS16509,Amazon.com,IN,Hyderabad,eyeball,jimaek,2026-12-24T09:21:19Z,2xwvrAUR7jcwbDblO00021k9J,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 196.12.50.5,AS7633,Software Technology Parks of India - Bangalore,IN,Hyderabad,eyeball,upadhyaysu,2026-12-24T09:21:19Z,2xwvrAUR7jcwbDblO00021k9J,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
@@ -1767,14 +1772,15 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 117.250.113.141,AS9829,National Internet Backbone,IN,Shillong,eyeball,upadhyaysu,2026-12-24T09:21:19Z,2Qi7CgYTx93nxnUSZ00021k9K,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 49.47.154.132,AS55836,Reliance Jio Infocomm,IN,Siliguri,eyeball,,2026-12-17T03:08:56Z,2TPxL8AYZSVutV6HI00021hQj,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 49.36.105.218,AS55836,Reliance Jio Infocomm,IN,Thane,eyeball,fyaz6194,2026-12-24T09:21:19Z,2Qi7CgYTx93nxnUSZ00021k9K,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-78.154.60.140,AS206065,Tose'h Fanavari Ertebabat Pasargad Arian,IR,Tehran,eyeball,,2026-12-17T03:08:56Z,2TPxL8AYZSVutV6HI00021hQj,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+188.213.198.50,AS202468,AbrArvan CDN and IaaS,IR,Tehran,eyeball,hatamiarash7,2026-12-24T23:14:41Z,2YvR1rWPJKqe2QAVu00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+46.34.172.208,AS206065,Tose'h Fanavari Ertebabat Pasargad Arian,IR,Tehran,eyeball,,2026-12-24T23:14:41Z,2YvR1rWPJKqe2QAVu00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 185.126.14.190,AS34918,Pishgaman Toseeh Ertebatat,IR,Tehran,eyeball,PatrickstarWritesCode,2026-12-17T03:08:56Z,2TPxL8AYZSVutV6HI00021hQj,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 2.188.243.118,AS42337,Respina Networks & Beyond,IR,Tehran,eyeball,,2026-12-17T03:08:56Z,2TPxL8AYZSVutV6HI00021hQj,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-79.127.50.222,AS43754,Asiatech Data Transmission,IR,Tehran,eyeball,,2026-12-17T03:08:56Z,2TPxL8AYZSVutV6HI00021hQj,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-185.141.106.169,AS48715,Sefroyek Pardaz Engineering,IR,Tehran,eyeball,zGato,2026-12-17T03:08:56Z,2TPxL8AYZSVutV6HI00021hQj,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+79.127.50.222,AS43754,Asiatech Data Transmission,IR,Tehran,eyeball,,2026-12-24T23:14:41Z,2YvR1rWPJKqe2QAVu00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+185.141.106.169,AS48715,Sefroyek Pardaz Engineering,IR,Tehran,eyeball,zGato,2026-12-24T23:14:41Z,2YvR1rWPJKqe2QAVu00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 5.202.167.185,AS49100,Pishgaman Toseeh Ertebatat,IR,Tehran,eyeball,,2026-12-17T03:08:56Z,2TPxL8AYZSVutV6HI00021hQj,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 94.24.86.54,AS57218,Rightel Communication Service Company PJS,IR,Tehran,eyeball,,2026-12-18T01:46:04Z,2jH1VHwTH8MtPCL8n00021hmc,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-85.185.46.183,AS58224,Iran Telecommunication Company,IR,Tehran,eyeball,,2026-12-17T03:08:56Z,2TPxL8AYZSVutV6HI00021hQj,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+85.185.46.183,AS58224,Iran Telecommunication Company,IR,Tehran,eyeball,,2026-12-24T23:14:41Z,2YvR1rWPJKqe2QAVu00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 89.160.148.187,AS12969,Vodafone,IS,Reykjavik,eyeball,,2026-12-24T09:21:19Z,2Qi7CgYTx93nxnUSZ00021k9K,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 37.103.50.251,AS1267,WIND TRE,IT,Bologna,eyeball,,2026-12-24T09:21:19Z,2Qi7CgYTx93nxnUSZ00021k9K,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 88.147.102.163,AS35612,EOLO,IT,Brescia,eyeball,catetcosrelease,2026-12-24T09:21:19Z,2Qi7CgYTx93nxnUSZ00021k9K,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
@@ -1895,11 +1901,10 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 213.155.13.200,AS49791,Newserverlife,KZ,Almaty,datacenter,,2026-12-19T14:37:59Z,2k4oPpgP508MXIFGH00021iMI,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 45.43.159.98,AS49791,Newserverlife,KZ,Almaty,datacenter,gWasik,2026-12-19T14:37:59Z,2k4oPpgP508MXIFGH00021iMI,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 91.224.74.101,AS49791,Newserverlife,KZ,Almaty,eyeball,nbabich-dev,2026-12-19T14:37:59Z,2k4oPpgP508MXIFGH00021iMI,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-37.150.0.38,AS9198,Kazakhtelecom,KZ,Almaty,eyeball,,2026-12-17T03:08:56Z,2FPoGt176OGEVeBNs00021hQj,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+37.150.3.50,AS9198,Kazakhtelecom,KZ,Almaty,eyeball,,2026-12-24T23:14:41Z,2YvR1rWPJKqe2QAVu00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 178.88.167.44,AS9198,Kazakhtelecom,KZ,Astana,eyeball,zGato,2026-12-24T17:26:45Z,2QKP6ddkybyOAABBO00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 185.217.189.185,AS60757,Optinet,KZ,Karagandy,eyeball,,2026-12-24T17:26:45Z,2QKP6ddkybyOAABBO00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 37.99.69.5,AS21299,Kar-Tel,KZ,Oral,eyeball,midnightblvd,2026-12-24T17:26:45Z,2QKP6ddkybyOAABBO00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-37.150.3.50,AS9198,Kazakhtelecom,KZ,Shu,eyeball,,2026-12-18T20:48:00Z,2CkgZ6BHJLLexMHRf00021i52,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 103.228.101.164,AS17804,Lao Data Center (LaoDC),LA,Vientiane,eyeball,olokelo,2026-12-24T17:26:45Z,2QKP6ddkybyOAABBO00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 103.228.101.175,AS17804,Lao Data Center (LaoDC),LA,Vientiane,eyeball,,2026-12-24T17:26:45Z,2QKP6ddkybyOAABBO00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 103.228.101.176,AS17804,Lao Data Center (LaoDC),LA,Vientiane,eyeball,hh-0,2026-12-24T17:26:45Z,2QKP6ddkybyOAABBO00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
@@ -1941,7 +1946,7 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 141.8.118.221,AS12709,Melita,MT,San Pawl il-Bahar,eyeball,mzaharenkov,2026-12-24T17:26:45Z,2aGg9Lr2OPkCbKWyX00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 77.25.151.112,AS33874,EPIC Communications,MT,San Pawl il-Bahar,eyeball,,2026-12-24T17:26:45Z,2aGg9Lr2OPkCbKWyX00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 141.8.47.18,AS12709,Melita,MT,Valletta,eyeball,jeanpauldarmanin1,2026-12-17T22:28:37Z,2KjVGGoE1B1SoFU4Z00021hjQ,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-216.183.223.202,AS55944,Ooredoo,MV,Male,eyeball,CustomIcon,2026-12-17T18:03:25Z,2f2gaaeFAsTMDXiei00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+216.183.223.202,AS55944,Ooredoo,MV,Male,eyeball,CustomIcon,2026-12-24T23:14:41Z,27xwmH9GCTUib63FS00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 124.195.201.70,AS7642,DHIVEHI RAAJJEYGE GULHUN,MV,Male,eyeball,,2026-12-24T17:26:45Z,2aGg9Lr2OPkCbKWyX00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 177.239.82.35,AS28509,Cablemas Telecomunicaciones,MX,Cuauhtemoc,eyeball,worm91,2026-12-24T17:26:45Z,2aGg9Lr2OPkCbKWyX00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 187.190.190.223,AS17072,TOTAL PLAY TELECOMUNICACIONES,MX,Mexico City,eyeball,uribecastagne,2026-12-24T17:26:45Z,2aGg9Lr2OPkCbKWyX00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
@@ -2012,15 +2017,15 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 185.214.10.104,AS202602,Greencloud,NL,Amsterdam,datacenter,JohnFilch123,2026-12-18T20:48:00Z,2CkgZ6BHJLLexMHRf00021i52,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 213.170.133.50,AS202602,Greencloud,NL,Amsterdam,datacenter,Decicus,2026-12-18T20:48:00Z,2CkgZ6BHJLLexMHRf00021i52,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 91.223.119.52,AS202602,Greencloud,NL,Amsterdam,datacenter,zinnderella,2026-12-18T20:48:00Z,2CkgZ6BHJLLexMHRf00021i52,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-208.68.181.181,AS204539,AXIC Axivora Connect,NL,Amsterdam,eyeball,FengLing02,2026-12-17T11:15:25Z,2kdWMlzBXcbsQJsDO00021hYZ,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-193.36.132.124,AS206075,Hollander & Jacobsen,NL,Amsterdam,eyeball,su-haris,2026-12-17T11:15:25Z,2kdWMlzBXcbsQJsDO00021hYZ,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-31.41.249.107,AS206075,Hollander & Jacobsen,NL,Amsterdam,datacenter,Decicus,2026-12-17T11:15:25Z,2kdWMlzBXcbsQJsDO00021hYZ,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-31.41.249.226,AS206075,Hollander & Jacobsen,NL,Amsterdam,datacenter,kukuhpe,2026-12-17T11:15:25Z,2kdWMlzBXcbsQJsDO00021hYZ,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-185.132.53.199,AS211507,Julian Achter,NL,Amsterdam,datacenter,forest479,2026-12-17T11:15:25Z,2kdWMlzBXcbsQJsDO00021hYZ,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-45.141.117.231,AS211507,Julian Achter,NL,Amsterdam,datacenter,SleepyPeko,2026-12-17T11:15:25Z,2kdWMlzBXcbsQJsDO00021hYZ,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-45.141.119.162,AS211507,Julian Achter,NL,Amsterdam,datacenter,su-haris,2026-12-17T11:15:25Z,2kdWMlzBXcbsQJsDO00021hYZ,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-45.141.119.50,AS211507,Julian Achter,NL,Amsterdam,datacenter,Lambro-codes,2026-12-17T11:15:25Z,2kdWMlzBXcbsQJsDO00021hYZ,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-45.67.138.67,AS211507,Julian Achter,NL,Amsterdam,eyeball,gbzret4d,2026-12-17T11:15:25Z,2kdWMlzBXcbsQJsDO00021hYZ,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+208.68.181.181,AS204539,AXIC Axivora Connect,NL,Amsterdam,eyeball,FengLing02,2026-12-24T23:14:41Z,2YvR1rWPJKqe2QAVu00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+193.36.132.124,AS206075,Hollander & Jacobsen,NL,Amsterdam,eyeball,su-haris,2026-12-24T23:14:41Z,2YvR1rWPJKqe2QAVu00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+31.41.249.107,AS206075,Hollander & Jacobsen,NL,Amsterdam,datacenter,Decicus,2026-12-24T23:14:41Z,2YvR1rWPJKqe2QAVu00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+31.41.249.226,AS206075,Hollander & Jacobsen,NL,Amsterdam,datacenter,kukuhpe,2026-12-24T23:14:41Z,2YvR1rWPJKqe2QAVu00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+185.132.53.199,AS211507,Julian Achter,NL,Amsterdam,datacenter,forest479,2026-12-24T23:14:41Z,27xwmH9GCTUib63FS00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+45.141.117.231,AS211507,Julian Achter,NL,Amsterdam,datacenter,SleepyPeko,2026-12-24T23:14:41Z,27xwmH9GCTUib63FS00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+45.141.119.162,AS211507,Julian Achter,NL,Amsterdam,datacenter,su-haris,2026-12-24T23:14:41Z,27xwmH9GCTUib63FS00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+45.141.119.50,AS211507,Julian Achter,NL,Amsterdam,datacenter,Lambro-codes,2026-12-24T23:14:41Z,27xwmH9GCTUib63FS00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+45.67.138.67,AS211507,Julian Achter,NL,Amsterdam,eyeball,gbzret4d,2026-12-24T23:14:41Z,27xwmH9GCTUib63FS00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 143.20.64.228,AS214481,Wojciech Czapkowicz,NL,Amsterdam,datacenter,sipe,2026-12-19T14:37:59Z,2k4oPpgP508MXIFGH00021iMI,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 191.96.11.139,AS214481,Wojciech Czapkowicz,NL,Amsterdam,datacenter,gbzret4d,2026-12-19T14:37:59Z,2k4oPpgP508MXIFGH00021iMI,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 191.96.11.38,AS214481,Wojciech Czapkowicz,NL,Amsterdam,datacenter,zGato,2026-12-19T14:37:59Z,2k4oPpgP508MXIFGH00021iMI,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
@@ -2040,8 +2045,8 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 62.84.172.49,AS214677,DELUXHOST,NL,Amsterdam,datacenter,,2026-12-22T21:40:44Z,2WkmReot9PtrybaP900021jan,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 87.229.95.183,AS214677,DELUXHOST,NL,Amsterdam,datacenter,su-haris,2026-12-22T21:40:44Z,2WkmReot9PtrybaP900021jan,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 95.135.208.175,AS214677,DELUXHOST,NL,Amsterdam,datacenter,su-haris,2026-12-22T21:40:44Z,2WkmReot9PtrybaP900021jan,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-45.154.33.4,AS214783,DedicatedNodes,NL,Amsterdam,eyeball,dedicatednodes,2026-12-17T11:15:25Z,2kdWMlzBXcbsQJsDO00021hYZ,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-45.154.33.5,AS214783,DedicatedNodes,NL,Amsterdam,eyeball,dedicatednodes,2026-12-17T11:15:25Z,2kdWMlzBXcbsQJsDO00021hYZ,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+45.154.33.4,AS214783,DedicatedNodes,NL,Amsterdam,eyeball,dedicatednodes,2026-12-24T23:14:41Z,27xwmH9GCTUib63FS00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+45.154.33.5,AS214783,DedicatedNodes,NL,Amsterdam,eyeball,dedicatednodes,2026-12-24T23:14:41Z,27xwmH9GCTUib63FS00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 134.98.153.28,AS31898,Oracle,NL,Amsterdam,datacenter,,2026-12-24T17:26:45Z,2v7VVC4maQNVVQNF900021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 134.98.157.112,AS31898,Oracle,NL,Amsterdam,eyeball,,2026-12-24T17:26:45Z,2v7VVC4maQNVVQNF900021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 141.144.197.71,AS31898,Oracle,NL,Amsterdam,datacenter,,2026-12-24T17:26:45Z,2v7VVC4maQNVVQNF900021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
@@ -2078,11 +2083,10 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 109.61.84.216,AS60068,Datacamp,NL,Amsterdam,eyeball,nocwedos,2026-12-17T11:15:25Z,2axWC7hdELS4iSZCS00021hYZ,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 185.229.190.231,AS60068,Datacamp,NL,Amsterdam,datacenter,ormeilu,2026-12-17T11:15:25Z,2axWC7hdELS4iSZCS00021hYZ,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 185.229.190.88,AS60068,Datacamp,NL,Amsterdam,eyeball,gbzret4d,2026-12-17T11:15:25Z,2axWC7hdELS4iSZCS00021hYZ,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-185.183.98.43,AS60117,Host Sailor,NL,Amsterdam,datacenter,yanranxiaoxi,2026-12-17T11:15:25Z,2axWC7hdELS4iSZCS00021hYZ,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-185.198.58.209,AS60117,Host Sailor,NL,Amsterdam,datacenter,mhhakim,2026-12-17T11:15:25Z,2axWC7hdELS4iSZCS00021hYZ,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-185.244.149.16,AS60117,Host Sailor,NL,Amsterdam,eyeball,whodafak,2026-12-17T11:15:25Z,2axWC7hdELS4iSZCS00021hYZ,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-185.244.149.205,AS60117,Host Sailor,NL,Amsterdam,datacenter,JohnFilch123,2026-12-17T11:15:25Z,2axWC7hdELS4iSZCS00021hYZ,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-194.36.188.117,AS60117,Host Sailor,NL,Amsterdam,eyeball,zGato,2026-12-17T11:15:25Z,2axWC7hdELS4iSZCS00021hYZ,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+185.183.98.43,AS60117,Host Sailor,NL,Amsterdam,datacenter,yanranxiaoxi,2026-12-24T23:14:41Z,2YvR1rWPJKqe2QAVu00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+185.198.58.209,AS60117,Host Sailor,NL,Amsterdam,datacenter,mhhakim,2026-12-24T23:14:41Z,2YvR1rWPJKqe2QAVu00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+185.244.149.16,AS60117,Host Sailor,NL,Amsterdam,eyeball,whodafak,2026-12-24T23:14:41Z,2YvR1rWPJKqe2QAVu00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+194.36.188.117,AS60117,Host Sailor,NL,Amsterdam,eyeball,zGato,2026-12-24T23:14:41Z,2YvR1rWPJKqe2QAVu00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 109.70.73.213,AS60781,LeaseWeb,NL,Amsterdam,datacenter,Matin-B,2026-12-22T07:01:39Z,2tKfbzKQLIew22qO700021jMc,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 109.70.73.216,AS60781,LeaseWeb,NL,Amsterdam,datacenter,Matin-B,2026-12-22T07:01:39Z,2tKfbzKQLIew22qO700021jMc,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 144.225.43.106,AS60781,LeaseWeb,NL,Amsterdam,datacenter,zGato,2026-12-22T07:01:39Z,2tKfbzKQLIew22qO700021jMc,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
@@ -2098,159 +2102,157 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 95.211.241.186,AS60781,LeaseWeb,NL,Amsterdam,datacenter,,2026-12-22T07:01:39Z,2tKfbzKQLIew22qO700021jMc,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 95.211.62.137,AS60781,LeaseWeb,NL,Amsterdam,eyeball,K0rvius,2026-12-22T07:01:39Z,2tKfbzKQLIew22qO700021jMc,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 95.211.64.134,AS60781,LeaseWeb,NL,Amsterdam,datacenter,k1pfel,2026-12-22T07:01:39Z,2tKfbzKQLIew22qO700021jMc,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-140.235.115.31,AS64289,Macarne.com,NL,Amsterdam,eyeball,bastiaanbrink,2026-12-17T11:15:25Z,2kdWMlzBXcbsQJsDO00021hYZ,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-178.231.21.134,AS31615,Odido,NL,Apeldoorn,eyeball,Ernst2020,2026-12-17T11:15:25Z,2kdWMlzBXcbsQJsDO00021hYZ,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+140.235.115.31,AS64289,Macarne.com,NL,Amsterdam,eyeball,bastiaanbrink,2026-12-24T23:14:41Z,2YvR1rWPJKqe2QAVu00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+178.229.30.240,AS31615,Odido,NL,Apeldoorn,eyeball,Ernst2020,2026-12-24T23:14:41Z,27xwmH9GCTUib63FS00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 109.37.154.172,AS33915,Vodafone Libertel,NL,Apeldoorn,eyeball,Ernst2020,2026-12-20T12:51:46Z,2TYcYrh3HipPIKF9D00021ihn,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-141.224.199.137,AS15435,DELTA Fiber,NL,Arnhem,eyeball,Ernst2020;Ernst2020-1,2026-12-17T11:15:25Z,2kdWMlzBXcbsQJsDO00021hYZ,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-80.57.28.86,AS33915,Vodafone Libertel,NL,Arnhem,eyeball,aroundmyroom;aroundmyroom-DeMaten;aroundmyroom-Ziggo,2026-12-17T11:15:25Z,2kdWMlzBXcbsQJsDO00021hYZ,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-86.94.39.4,AS1136,KPN,NL,Assen,eyeball,,2026-12-17T18:03:25Z,2f2gaaeFAsTMDXiei00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-83.247.50.175,AS12414,Solcon Internetdiensten,NL,Assen,eyeball,bastiaanbrink,2026-12-17T18:03:25Z,2f2gaaeFAsTMDXiei00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+141.224.199.137,AS15435,DELTA Fiber,NL,Arnhem,eyeball,Ernst2020;Ernst2020-1,2026-12-24T23:14:41Z,27xwmH9GCTUib63FS00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+80.57.28.86,AS33915,Vodafone Libertel,NL,Arnhem,eyeball,aroundmyroom;aroundmyroom-DeMaten;aroundmyroom-Ziggo,2026-12-24T23:14:41Z,27xwmH9GCTUib63FS00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+86.94.39.4,AS1136,KPN,NL,Assen,eyeball,,2026-12-24T23:14:41Z,27xwmH9GCTUib63FS00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+83.247.50.175,AS12414,Solcon Internetdiensten,NL,Assen,eyeball,bastiaanbrink,2026-12-24T23:14:41Z,27xwmH9GCTUib63FS00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 178.231.244.204,AS31615,Odido,NL,Assen,eyeball,Ernst2020,2026-12-18T20:48:00Z,2CkgZ6BHJLLexMHRf00021i52,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-86.94.89.178,AS1136,KPN,NL,Brummen,eyeball,,2026-12-17T18:03:25Z,2f2gaaeFAsTMDXiei00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-77.161.223.175,AS1136,KPN,NL,Deventer,eyeball,bnav777,2026-12-17T18:03:25Z,2f2gaaeFAsTMDXiei00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-87.209.113.36,AS50266,Odido,NL,Doetinchem,eyeball,,2026-12-17T18:03:25Z,2f2gaaeFAsTMDXiei00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-81.172.198.189,AS15435,DELTA Fiber,NL,Driebergen-Rijsenburg,eyeball,Roetzen,2026-12-17T18:03:25Z,2f2gaaeFAsTMDXiei00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-83.80.243.160,AS33915,Vodafone Libertel,NL,Driebergen-Rijsenburg,eyeball,Roetzen;Roetzen-PA0MMV-01,2026-12-17T18:03:25Z,2f2gaaeFAsTMDXiei00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-84.86.120.18,AS1136,KPN,NL,Dronten,eyeball,,2026-12-23T02:54:59Z,2AtPwXkuTVytiZruo00021jfq,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-81.172.166.205,AS15435,DELTA Fiber,NL,Duiven,eyeball,GJurriens,2026-12-17T18:03:25Z,2f2gaaeFAsTMDXiei00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-31.21.242.237,AS50266,Odido,NL,Duiven,eyeball,,2026-12-17T18:03:25Z,2f2gaaeFAsTMDXiei00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+86.94.89.178,AS1136,KPN,NL,Brummen,eyeball,,2026-12-24T23:14:41Z,27xwmH9GCTUib63FS00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+77.161.223.175,AS1136,KPN,NL,Deventer,eyeball,bnav777,2026-12-24T23:14:41Z,27xwmH9GCTUib63FS00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+87.209.113.36,AS50266,Odido,NL,Doetinchem,eyeball,,2026-12-24T23:14:41Z,27xwmH9GCTUib63FS00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+81.172.198.189,AS15435,DELTA Fiber,NL,Driebergen-Rijsenburg,eyeball,Roetzen,2026-12-24T23:14:41Z,27xwmH9GCTUib63FS00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+83.80.243.160,AS33915,Vodafone Libertel,NL,Driebergen-Rijsenburg,eyeball,Roetzen;Roetzen-PA0MMV-01,2026-12-24T23:14:41Z,27xwmH9GCTUib63FS00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+81.172.166.205,AS15435,DELTA Fiber,NL,Duiven,eyeball,GJurriens,2026-12-24T23:14:41Z,27xwmH9GCTUib63FS00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+31.21.242.237,AS50266,Odido,NL,Duiven,eyeball,,2026-12-24T23:14:41Z,27xwmH9GCTUib63FS00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 188.215.229.169,AS202602,Greencloud,NL,Eindhoven,eyeball,kukuhpe,2026-12-19T14:37:59Z,2Y5RKbxEw6lJrGes600021iMI,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 188.215.229.239,AS202602,Greencloud,NL,Eindhoven,datacenter,,2026-12-19T14:37:59Z,2Y5RKbxEw6lJrGes600021iMI,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-194.145.194.120,AS206238,Freedom Internet,NL,Eindhoven,eyeball,,2026-12-17T18:03:25Z,2f2gaaeFAsTMDXiei00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-85.144.29.112,AS50266,Odido,NL,Eindhoven,eyeball,,2026-12-17T18:03:25Z,2f2gaaeFAsTMDXiei00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-77.161.229.13,AS1136,KPN,NL,Emmen,eyeball,,2026-12-17T18:03:25Z,2f2gaaeFAsTMDXiei00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-77.164.34.193,AS1136,KPN,NL,Enschede,eyeball,Thijn,2026-12-17T18:03:25Z,2f2gaaeFAsTMDXiei00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-144.178.215.125,AS39686,Eurofiber,NL,Enschede,eyeball,Thijn,2026-12-17T18:03:25Z,2f2gaaeFAsTMDXiei00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-62.45.191.144,AS15435,DELTA Fiber,NL,Gemert,eyeball,,2026-12-17T18:03:25Z,2f2gaaeFAsTMDXiei00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-81.205.254.120,AS1136,KPN,NL,Gorredijk,eyeball,,2026-12-17T18:03:25Z,2f2gaaeFAsTMDXiei00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-185.229.54.53,AS201290,BlackGATE,NL,Gouda,eyeball,evharten-gda-ouders,2026-12-17T18:03:25Z,2f2gaaeFAsTMDXiei00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-192.145.57.12,AS201290,BlackGATE,NL,Gouda,eyeball,,2026-12-17T18:03:25Z,2f2gaaeFAsTMDXiei00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-192.145.57.177,AS201290,BlackGATE,NL,Goudswaard,eyeball,,2026-12-17T18:03:25Z,2f2gaaeFAsTMDXiei00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+194.145.194.120,AS206238,Freedom Internet,NL,Eindhoven,eyeball,,2026-12-24T23:14:41Z,27xwmH9GCTUib63FS00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+85.144.29.112,AS50266,Odido,NL,Eindhoven,eyeball,,2026-12-24T23:14:41Z,27xwmH9GCTUib63FS00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+77.161.229.13,AS1136,KPN,NL,Emmen,eyeball,,2026-12-24T23:14:41Z,27xwmH9GCTUib63FS00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+77.164.34.193,AS1136,KPN,NL,Enschede,eyeball,Thijn,2026-12-24T23:14:41Z,27xwmH9GCTUib63FS00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+144.178.215.125,AS39686,Eurofiber,NL,Enschede,eyeball,Thijn,2026-12-24T23:14:41Z,27xwmH9GCTUib63FS00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+62.45.191.144,AS15435,DELTA Fiber,NL,Gemert,eyeball,,2026-12-24T23:14:41Z,27xwmH9GCTUib63FS00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+81.205.254.120,AS1136,KPN,NL,Gorredijk,eyeball,,2026-12-24T23:14:41Z,27xwmH9GCTUib63FS00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+185.229.54.53,AS201290,BlackGATE,NL,Gouda,eyeball,evharten-gda-ouders,2026-12-24T23:14:41Z,27xwmH9GCTUib63FS00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+192.145.57.12,AS201290,BlackGATE,NL,Gouda,eyeball,,2026-12-24T23:14:41Z,27xwmH9GCTUib63FS00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+192.145.57.177,AS201290,BlackGATE,NL,Goudswaard,eyeball,,2026-12-24T23:14:41Z,27xwmH9GCTUib63FS00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 178.231.53.103,AS31615,Odido,NL,Groningen,eyeball,Ernst2020,2026-12-21T06:18:13Z,2gXGQchAjDgebH6tG00021iyg,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 109.37.150.18,AS33915,Vodafone Libertel,NL,Groningen,eyeball,Ernst2020,2026-12-19T08:33:56Z,2ZrSaAeLR9xKf0UOA00021iGP,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-143.179.141.211,AS50266,Odido,NL,Groningen,eyeball,,2026-12-17T18:03:25Z,2f2gaaeFAsTMDXiei00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+143.179.141.211,AS50266,Odido,NL,Groningen,eyeball,,2026-12-24T23:14:41Z,27xwmH9GCTUib63FS00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 188.91.135.102,AS50266,Odido,NL,Haarlem,eyeball,,2026-12-24T09:21:19Z,2K77HePtGwtGGld8G00021k9J,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-46.231.17.62,AS201290,BlackGATE,NL,Hague,eyeball,mike015,2026-12-17T18:03:25Z,2f2gaaeFAsTMDXiei00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-81.172.203.182,AS15435,DELTA Fiber,NL,Hardenberg,eyeball,,2026-12-17T18:03:25Z,2f2gaaeFAsTMDXiei00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-185.229.54.161,AS201290,BlackGATE,NL,Heerjansdam,eyeball,xbloks,2026-12-17T18:03:25Z,2f2gaaeFAsTMDXiei00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-77.171.151.91,AS1136,KPN,NL,Hengelo,eyeball,,2026-12-17T18:03:25Z,2f2gaaeFAsTMDXiei00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-88.159.61.194,AS1136,KPN,NL,Hengelo,eyeball,,2026-12-17T18:03:25Z,2f2gaaeFAsTMDXiei00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-141.224.215.99,AS15435,DELTA Fiber,NL,Hindeloopen,eyeball,,2026-12-17T18:03:25Z,2f2gaaeFAsTMDXiei00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-141.224.234.166,AS15435,DELTA Fiber,NL,IJsselstein,eyeball,Range013,2026-12-17T18:03:25Z,2f2gaaeFAsTMDXiei00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-87.210.59.84,AS50266,Odido,NL,Ingen,eyeball,duderuud,2026-12-17T18:03:25Z,2f2gaaeFAsTMDXiei00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+46.231.17.62,AS201290,BlackGATE,NL,Hague,eyeball,mike015,2026-12-24T23:14:41Z,27xwmH9GCTUib63FS00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+81.172.203.182,AS15435,DELTA Fiber,NL,Hardenberg,eyeball,,2026-12-24T23:14:41Z,27xwmH9GCTUib63FS00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+185.229.54.161,AS201290,BlackGATE,NL,Heerjansdam,eyeball,xbloks,2026-12-24T23:14:41Z,27xwmH9GCTUib63FS00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+77.171.151.91,AS1136,KPN,NL,Hengelo,eyeball,,2026-12-24T23:14:41Z,27xwmH9GCTUib63FS00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+88.159.61.194,AS1136,KPN,NL,Hengelo,eyeball,,2026-12-24T23:14:41Z,27xwmH9GCTUib63FS00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+141.224.215.99,AS15435,DELTA Fiber,NL,Hindeloopen,eyeball,,2026-12-24T23:14:41Z,27xwmH9GCTUib63FS00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+141.224.234.166,AS15435,DELTA Fiber,NL,IJsselstein,eyeball,Range013,2026-12-24T23:14:41Z,27xwmH9GCTUib63FS00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+87.210.59.84,AS50266,Odido,NL,Ingen,eyeball,duderuud,2026-12-24T23:14:41Z,27xwmH9GCTUib63FS00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 178.229.169.1,AS31615,Odido,NL,Leeuwarden,eyeball,Ernst2020,2026-12-19T08:33:56Z,2qaHSr0YnNnTq8C1J00021iGQ,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+84.86.120.18,AS1136,KPN,NL,Lelystad,eyeball,,2026-12-24T23:14:41Z,2YvR1rWPJKqe2QAVu00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 87.208.99.181,AS50266,Odido,NL,Lochem,eyeball,ddezee,2026-12-20T23:50:17Z,2IGmYiedLTwFDEJgM00021isQ,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-80.114.121.88,AS33915,Vodafone Libertel,NL,Meppel,eyeball,,2026-12-17T18:03:25Z,2f2gaaeFAsTMDXiei00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-45.159.140.22,AS212635,AS212635 Network,NL,Middelburg,eyeball,,2026-12-17T18:03:25Z,2f2gaaeFAsTMDXiei00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-31.21.86.99,AS50266,Odido,NL,Middelburg,eyeball,J0HAN85,2026-12-17T18:03:25Z,2f2gaaeFAsTMDXiei00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-31.21.89.26,AS50266,Odido,NL,Middelburg,eyeball,,2026-12-17T18:03:25Z,2f2gaaeFAsTMDXiei00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-194.39.43.77,AS201290,BlackGATE,NL,Moordrecht,eyeball,evharten-mdr,2026-12-17T18:03:25Z,2f2gaaeFAsTMDXiei00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-185.229.54.30,AS201290,BlackGATE,NL,Nieuw-Beijerland,eyeball,knielen,2026-12-17T18:03:25Z,2f2gaaeFAsTMDXiei00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-77.172.60.27,AS1136,KPN,NL,Nijmegen,eyeball,,2026-12-17T18:03:25Z,2f2gaaeFAsTMDXiei00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-185.229.53.27,AS201290,BlackGATE,NL,Nijmegen,eyeball,vandermey,2026-12-17T18:03:25Z,2f2gaaeFAsTMDXiei00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-87.209.105.128,AS50266,Odido,NL,Nijmegen,eyeball,,2026-12-17T18:03:25Z,2f2gaaeFAsTMDXiei00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-192.145.56.34,AS201290,BlackGATE,NL,Numansdorp,eyeball,Tim81,2026-12-17T18:03:25Z,2f2gaaeFAsTMDXiei00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-31.21.179.152,AS50266,Odido,NL,Oegstgeest,eyeball,HA-Blob-probe01,2026-12-17T18:03:25Z,2f2gaaeFAsTMDXiei00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-185.229.53.176,AS201290,BlackGATE,NL,Oss,eyeball,,2026-12-17T18:03:25Z,2f2gaaeFAsTMDXiei00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-192.145.57.66,AS201290,BlackGATE,NL,Ottersum,eyeball,,2026-12-17T18:03:25Z,2f2gaaeFAsTMDXiei00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-141.224.224.126,AS15435,DELTA Fiber,NL,Poortugaal,eyeball,claskfosmic-docker,2026-12-17T18:03:25Z,2f2gaaeFAsTMDXiei00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-81.172.163.84,AS15435,DELTA Fiber,NL,Raamsdonksveer,eyeball,,2026-12-17T18:03:25Z,2f2gaaeFAsTMDXiei00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-217.105.154.149,AS33915,Vodafone Libertel,NL,Raamsdonksveer,eyeball,keanoserver,2026-12-17T18:03:25Z,2zknxOO79YgaNktKO00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-45.153.255.122,AS201290,BlackGATE,NL,Reek,eyeball,RobbyTown,2026-12-17T18:03:25Z,2zknxOO79YgaNktKO00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-188.91.104.93,AS50266,Odido,NL,Roermond,eyeball,Joassens,2026-12-17T18:03:25Z,2zknxOO79YgaNktKO00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-83.87.234.49,AS33915,Vodafone Libertel,NL,Roosendaal,eyeball,,2026-12-17T18:03:25Z,2zknxOO79YgaNktKO00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-87.210.220.21,AS50266,Odido,NL,Roosendaal,eyeball,,2026-12-17T18:03:25Z,2zknxOO79YgaNktKO00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-86.88.22.126,AS1136,KPN,NL,Rotterdam,eyeball,,2026-12-17T18:03:25Z,2zknxOO79YgaNktKO00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-82.139.89.53,AS12414,Solcon Internetdiensten,NL,Rotterdam,eyeball,,2026-12-17T18:03:25Z,2zknxOO79YgaNktKO00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-149.143.67.35,AS15435,DELTA Fiber,NL,Rotterdam,eyeball,schenkict-1,2026-12-17T18:03:25Z,2zknxOO79YgaNktKO00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-149.143.90.108,AS15435,DELTA Fiber,NL,Rotterdam,eyeball,,2026-12-17T18:03:25Z,2zknxOO79YgaNktKO00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-149.143.90.200,AS15435,DELTA Fiber,NL,Rotterdam,eyeball,DutchessNicole,2026-12-17T18:03:25Z,2zknxOO79YgaNktKO00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+80.114.121.88,AS33915,Vodafone Libertel,NL,Meppel,eyeball,,2026-12-24T23:14:41Z,27xwmH9GCTUib63FS00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+45.159.140.22,AS212635,AS212635 Network,NL,Middelburg,eyeball,,2026-12-24T23:14:41Z,27xwmH9GCTUib63FS00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+31.21.86.99,AS50266,Odido,NL,Middelburg,eyeball,J0HAN85,2026-12-24T23:14:41Z,27xwmH9GCTUib63FS00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+31.21.89.26,AS50266,Odido,NL,Middelburg,eyeball,,2026-12-24T23:14:41Z,27xwmH9GCTUib63FS00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+194.39.43.77,AS201290,BlackGATE,NL,Moordrecht,eyeball,evharten-mdr,2026-12-24T23:14:41Z,27xwmH9GCTUib63FS00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+185.229.54.30,AS201290,BlackGATE,NL,Nieuw-Beijerland,eyeball,knielen,2026-12-24T23:14:41Z,27xwmH9GCTUib63FS00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+77.172.60.27,AS1136,KPN,NL,Nijmegen,eyeball,,2026-12-24T23:14:41Z,27xwmH9GCTUib63FS00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+185.229.53.27,AS201290,BlackGATE,NL,Nijmegen,eyeball,vandermey,2026-12-24T23:14:41Z,27xwmH9GCTUib63FS00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+87.209.105.128,AS50266,Odido,NL,Nijmegen,eyeball,,2026-12-24T23:14:41Z,27xwmH9GCTUib63FS00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+192.145.56.34,AS201290,BlackGATE,NL,Numansdorp,eyeball,Tim81,2026-12-24T23:14:41Z,27xwmH9GCTUib63FS00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+31.21.179.152,AS50266,Odido,NL,Oegstgeest,eyeball,HA-Blob-probe01,2026-12-24T23:14:41Z,2UOAzIqrAbNvOlAIR00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+185.229.53.176,AS201290,BlackGATE,NL,Oss,eyeball,,2026-12-24T23:14:41Z,2UOAzIqrAbNvOlAIR00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+192.145.57.66,AS201290,BlackGATE,NL,Ottersum,eyeball,,2026-12-24T23:14:41Z,2UOAzIqrAbNvOlAIR00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+141.224.224.126,AS15435,DELTA Fiber,NL,Poortugaal,eyeball,claskfosmic-docker,2026-12-24T23:14:41Z,2UOAzIqrAbNvOlAIR00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+81.172.163.84,AS15435,DELTA Fiber,NL,Raamsdonksveer,eyeball,,2026-12-24T23:14:41Z,2UOAzIqrAbNvOlAIR00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+217.105.154.149,AS33915,Vodafone Libertel,NL,Raamsdonksveer,eyeball,keanoserver,2026-12-24T23:14:41Z,2UOAzIqrAbNvOlAIR00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+45.153.255.122,AS201290,BlackGATE,NL,Reek,eyeball,RobbyTown,2026-12-24T23:14:41Z,2UOAzIqrAbNvOlAIR00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+188.91.104.93,AS50266,Odido,NL,Roermond,eyeball,Joassens,2026-12-24T23:14:41Z,2UOAzIqrAbNvOlAIR00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+83.87.234.49,AS33915,Vodafone Libertel,NL,Roosendaal,eyeball,,2026-12-24T23:14:41Z,2UOAzIqrAbNvOlAIR00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+87.210.220.21,AS50266,Odido,NL,Roosendaal,eyeball,,2026-12-24T23:14:41Z,2UOAzIqrAbNvOlAIR00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+86.88.22.126,AS1136,KPN,NL,Rotterdam,eyeball,,2026-12-24T23:14:41Z,2UOAzIqrAbNvOlAIR00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+82.139.89.53,AS12414,Solcon Internetdiensten,NL,Rotterdam,eyeball,,2026-12-24T23:14:41Z,2UOAzIqrAbNvOlAIR00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+149.143.67.35,AS15435,DELTA Fiber,NL,Rotterdam,eyeball,schenkict-1,2026-12-24T23:14:41Z,2UOAzIqrAbNvOlAIR00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+149.143.90.108,AS15435,DELTA Fiber,NL,Rotterdam,eyeball,,2026-12-24T23:14:41Z,2UOAzIqrAbNvOlAIR00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+149.143.90.200,AS15435,DELTA Fiber,NL,Rotterdam,eyeball,DutchessNicole,2026-12-24T23:14:41Z,2UOAzIqrAbNvOlAIR00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 192.145.56.173,AS201290,BlackGATE,NL,Rotterdam,eyeball,,2026-12-23T19:17:55Z,2bAqaAwj5rRSMIx6D00021jvi,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 178.228.15.65,AS31615,Odido,NL,Rotterdam,eyeball,Ernst2020,2026-12-20T12:51:46Z,2TYcYrh3HipPIKF9D00021ihn,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 37.251.176.227,AS33915,Vodafone Libertel,NL,Rotterdam,eyeball,J0HAN85,2026-12-24T00:47:58Z,2Lx7gu3gHwnlxhjVx00021k11,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 213.124.135.2,AS50266,Odido,NL,Rotterdam,eyeball,,2026-12-22T07:01:39Z,22JAyuBG5bkX31ACz00021jMb,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 80.113.194.11,AS39686,Eurofiber,NL,Schiedam,eyeball,J0HAN85,2026-12-24T09:21:19Z,2K77HePtGwtGGld8G00021k9J,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-62.45.240.243,AS15435,DELTA Fiber,NL,Sommelsdijk,eyeball,,2026-12-17T18:03:25Z,2zknxOO79YgaNktKO00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-45.153.255.217,AS201290,BlackGATE,NL,Strijen,eyeball,,2026-12-17T18:03:25Z,2zknxOO79YgaNktKO00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+62.45.240.243,AS15435,DELTA Fiber,NL,Sommelsdijk,eyeball,,2026-12-24T23:14:41Z,2UOAzIqrAbNvOlAIR00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+45.153.255.217,AS201290,BlackGATE,NL,Strijen,eyeball,,2026-12-24T23:14:41Z,2UOAzIqrAbNvOlAIR00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 95.99.34.127,AS50266,Odido,NL,Tholen,eyeball,JonathanBout,2026-12-17T22:28:37Z,2KjVGGoE1B1SoFU4Z00021hjQ,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-84.83.84.146,AS1136,KPN,NL,Tiel,eyeball,,2026-12-17T18:03:25Z,2zknxOO79YgaNktKO00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-31.187.224.216,AS50266,Odido,NL,Tilburg,eyeball,keanoserver,2026-12-17T18:03:25Z,2zknxOO79YgaNktKO00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+84.83.84.146,AS1136,KPN,NL,Tiel,eyeball,,2026-12-24T23:14:41Z,2UOAzIqrAbNvOlAIR00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+31.187.224.216,AS50266,Odido,NL,Tilburg,eyeball,keanoserver,2026-12-24T23:14:41Z,2UOAzIqrAbNvOlAIR00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 188.142.29.56,AS1136,KPN,NL,Uden,eyeball,,2026-12-17T18:03:25Z,2zknxOO79YgaNktKO00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-62.45.93.103,AS15435,DELTA Fiber,NL,Uithoorn,eyeball,,2026-12-17T18:03:25Z,2zknxOO79YgaNktKO00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-77.167.192.7,AS1136,KPN,NL,Utrecht,eyeball,Ernst2020,2026-12-17T18:03:25Z,2zknxOO79YgaNktKO00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-82.170.148.33,AS1136,KPN,NL,Utrecht,eyeball,,2026-12-17T18:03:25Z,2zknxOO79YgaNktKO00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-178.239.18.41,AS206238,Freedom Internet,NL,Utrecht,eyeball,,2026-12-17T18:03:25Z,2zknxOO79YgaNktKO00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+62.45.93.103,AS15435,DELTA Fiber,NL,Uithoorn,eyeball,,2026-12-24T23:14:41Z,2UOAzIqrAbNvOlAIR00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+77.167.192.7,AS1136,KPN,NL,Utrecht,eyeball,Ernst2020,2026-12-24T23:14:41Z,2UOAzIqrAbNvOlAIR00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+178.239.18.41,AS206238,Freedom Internet,NL,Utrecht,eyeball,,2026-12-24T23:14:41Z,2UOAzIqrAbNvOlAIR00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 109.37.130.48,AS33915,Vodafone Libertel,NL,Utrecht,eyeball,Ernst2020,2026-12-17T18:03:25Z,2zknxOO79YgaNktKO00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-31.20.238.29,AS50266,Odido,NL,Utrecht,eyeball,Range013,2026-12-17T18:03:25Z,2zknxOO79YgaNktKO00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-188.90.60.248,AS50266,Odido,NL,Venlo,eyeball,VoorzitterBosma,2026-12-17T18:03:25Z,2zknxOO79YgaNktKO00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+31.20.238.29,AS50266,Odido,NL,Utrecht,eyeball,Range013,2026-12-24T23:14:41Z,2UOAzIqrAbNvOlAIR00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+188.90.60.248,AS50266,Odido,NL,Venlo,eyeball,VoorzitterBosma,2026-12-24T23:14:41Z,2UOAzIqrAbNvOlAIR00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 178.224.181.60,AS50266,Odido,NL,Venray,eyeball,Jonwel2,2026-12-24T17:26:45Z,20vQ2HE0AouvvZshs00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-94.157.208.9,AS50266,Odido,NL,Vriezenveen,eyeball,,2026-12-17T18:03:25Z,2zknxOO79YgaNktKO00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-80.61.127.124,AS1136,KPN,NL,Zandvoort,eyeball,,2026-12-17T18:03:25Z,2zknxOO79YgaNktKO00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-87.195.94.227,AS12414,Solcon Internetdiensten,NL,Zelhem,eyeball,Staticznld-FTTH;Staticznld-Fiber;Staticznld-Solcon,2026-12-17T18:03:25Z,2zknxOO79YgaNktKO00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-192.145.59.160,AS201290,BlackGATE,NL,Zevenbergen,eyeball,,2026-12-17T18:03:25Z,2zknxOO79YgaNktKO00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-81.172.247.166,AS15435,DELTA Fiber,NL,Zutphen,eyeball,Escovan-netpal;PCPal-nl,2026-12-17T18:03:25Z,2zknxOO79YgaNktKO00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-213.124.76.142,AS33915,Vodafone Libertel,NL,Zwolle,eyeball,,2026-12-17T18:03:25Z,2zknxOO79YgaNktKO00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-5.132.28.50,AS50266,Odido,NL,Zwolle,eyeball,pwanda,2026-12-17T18:03:25Z,2zknxOO79YgaNktKO00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-109.247.206.101,AS29695,Lyse Tele,NO,Brumunddal,eyeball,Decicus,2026-12-17T18:03:25Z,2zknxOO79YgaNktKO00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+94.157.208.9,AS50266,Odido,NL,Vriezenveen,eyeball,,2026-12-24T23:14:41Z,2UOAzIqrAbNvOlAIR00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+80.61.127.124,AS1136,KPN,NL,Zandvoort,eyeball,,2026-12-24T23:14:41Z,2UOAzIqrAbNvOlAIR00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+87.195.94.227,AS12414,Solcon Internetdiensten,NL,Zelhem,eyeball,Staticznld-FTTH;Staticznld-Fiber;Staticznld-Solcon,2026-12-24T23:14:41Z,2UOAzIqrAbNvOlAIR00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+192.145.59.160,AS201290,BlackGATE,NL,Zevenbergen,eyeball,,2026-12-24T23:14:41Z,2UOAzIqrAbNvOlAIR00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+81.172.247.166,AS15435,DELTA Fiber,NL,Zutphen,eyeball,Escovan-netpal;PCPal-nl,2026-12-24T23:14:41Z,2UOAzIqrAbNvOlAIR00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+213.124.76.142,AS33915,Vodafone Libertel,NL,Zwolle,eyeball,,2026-12-24T23:14:41Z,2UOAzIqrAbNvOlAIR00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+5.132.28.50,AS50266,Odido,NL,Zwolle,eyeball,pwanda,2026-12-24T23:14:41Z,2UOAzIqrAbNvOlAIR00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+109.247.206.101,AS29695,Lyse Tele,NO,Brumunddal,eyeball,Decicus,2026-12-24T23:14:41Z,2UOAzIqrAbNvOlAIR00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 89.11.204.25,AS29695,Lyse Tele,NO,Fredrikstad,eyeball,,2026-12-22T07:01:39Z,22JAyuBG5bkX31ACz00021jMb,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-79.161.227.139,AS29695,Lyse Tele,NO,Haugesund,eyeball,jimaek,2026-12-17T18:03:25Z,2zknxOO79YgaNktKO00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-79.160.18.93,AS29695,Lyse Tele,NO,Leirvik,eyeball,Nickeike,2026-12-17T18:03:25Z,2zknxOO79YgaNktKO00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+79.161.227.139,AS29695,Lyse Tele,NO,Haugesund,eyeball,jimaek,2026-12-24T23:14:41Z,2UOAzIqrAbNvOlAIR00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+79.160.18.93,AS29695,Lyse Tele,NO,Leirvik,eyeball,Nickeike,2026-12-24T23:14:41Z,2UOAzIqrAbNvOlAIR00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 82.146.73.18,AS16185,Modum Fiber,NO,Noresund,eyeball,jimaek,2026-12-17T22:28:37Z,2KjVGGoE1B1SoFU4Z00021hjQ,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-84.214.53.97,AS25400,Telia,NO,Oslo,eyeball,jimaek,2026-12-17T18:03:25Z,2zknxOO79YgaNktKO00021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-185.125.168.209,AS56655,Gigahost,NO,Sandefjord,datacenter,JohnFilch123,2026-12-17T18:03:25Z,2iHZvqKgq0rML0jyz00021hfA,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-185.125.168.254,AS56655,Gigahost,NO,Sandefjord,eyeball,su-haris,2026-12-17T18:03:25Z,2iHZvqKgq0rML0jyz00021hfA,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-185.125.168.46,AS56655,Gigahost,NO,Sandefjord,datacenter,vidrun,2026-12-17T18:03:25Z,2iHZvqKgq0rML0jyz00021hfA,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-185.125.169.92,AS56655,Gigahost,NO,Sandefjord,datacenter,zGato,2026-12-17T18:03:25Z,2iHZvqKgq0rML0jyz00021hfA,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-185.125.171.39,AS56655,Gigahost,NO,Sandefjord,datacenter,zGato,2026-12-17T18:03:25Z,2iHZvqKgq0rML0jyz00021hfA,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-185.125.171.68,AS56655,Gigahost,NO,Sandefjord,datacenter,jimaek,2026-12-17T18:03:25Z,2iHZvqKgq0rML0jyz00021hfA,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-185.14.97.177,AS56655,Gigahost,NO,Sandefjord,datacenter,Decicus,2026-12-17T18:03:25Z,2iHZvqKgq0rML0jyz00021hfA,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-185.181.61.102,AS56655,Gigahost,NO,Sandefjord,datacenter,vidrun,2026-12-17T18:03:25Z,2iHZvqKgq0rML0jyz00021hfA,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-185.181.61.32,AS56655,Gigahost,NO,Sandefjord,datacenter,gradientc,2026-12-17T18:03:25Z,2iHZvqKgq0rML0jyz00021hfA,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-185.181.63.72,AS56655,Gigahost,NO,Sandefjord,eyeball,elvis1,2026-12-17T18:03:25Z,2iHZvqKgq0rML0jyz00021hfA,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-185.243.217.17,AS56655,Gigahost,NO,Sandefjord,datacenter,Flashtekuk,2026-12-17T18:03:25Z,2iHZvqKgq0rML0jyz00021hfA,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-185.243.218.152,AS56655,Gigahost,NO,Sandefjord,datacenter,,2026-12-17T18:03:25Z,2iHZvqKgq0rML0jyz00021hfA,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-194.32.107.224,AS56655,Gigahost,NO,Sandefjord,datacenter,Decicus,2026-12-17T18:03:25Z,2iHZvqKgq0rML0jyz00021hfA,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-194.32.107.99,AS56655,Gigahost,NO,Sandefjord,datacenter,k1pfel,2026-12-17T18:03:25Z,2iHZvqKgq0rML0jyz00021hfA,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-195.35.113.56,AS56655,Gigahost,NO,Sandefjord,datacenter,,2026-12-17T18:03:25Z,2iHZvqKgq0rML0jyz00021hfA,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-45.88.202.12,AS56655,Gigahost,NO,Sandefjord,datacenter,K0rvius,2026-12-17T18:03:25Z,2iHZvqKgq0rML0jyz00021hfA,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-92.221.146.24,AS29695,Lyse Tele,NO,Stavanger,eyeball,skevert,2026-12-17T18:03:25Z,2iHZvqKgq0rML0jyz00021hfA,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-148.252.114.30,AS34087,NTE TELEKOM,NO,Stjordal,eyeball,,2026-12-17T18:03:25Z,2iHZvqKgq0rML0jyz00021hfA,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-103.213.125.200,AS45424,Himalayan Online Services,NP,Kathmandu,eyeball,,2026-12-17T18:03:25Z,2iHZvqKgq0rML0jyz00021hfA,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-124.157.118.250,AS24324,Kordia,NZ,Auckland,eyeball,,2026-12-17T18:03:25Z,2iHZvqKgq0rML0jyz00021hfA,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-203.94.33.4,AS55850,Mercury NZ,NZ,Auckland,eyeball,,2026-12-17T18:03:25Z,2iHZvqKgq0rML0jyz00021hfA,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-203.94.35.106,AS55850,Mercury NZ,NZ,Auckland,eyeball,idanoo,2026-12-17T18:03:25Z,2iHZvqKgq0rML0jyz00021hfA,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-114.23.118.141,AS56030,Voyager Internet,NZ,Auckland,eyeball,,2026-12-17T18:03:25Z,2iHZvqKgq0rML0jyz00021hfA,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-114.23.127.228,AS56030,Voyager Internet,NZ,Auckland,eyeball,,2026-12-17T18:03:25Z,2iHZvqKgq0rML0jyz00021hfA,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-121.99.174.223,AS9790,Two Degrees Networks,NZ,Auckland,eyeball,,2026-12-17T18:03:25Z,2iHZvqKgq0rML0jyz00021hfA,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-60.234.111.5,AS140220,Sky Network Television,NZ,Christchurch,eyeball,,2026-12-17T18:03:25Z,2iHZvqKgq0rML0jyz00021hfA,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-114.23.89.97,AS56030,Voyager Internet,NZ,Dunedin,eyeball,,2026-12-17T18:03:25Z,2iHZvqKgq0rML0jyz00021hfA,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-103.193.138.144,AS64073,Vetta Group,NZ,Dunedin,eyeball,,2026-12-17T18:03:25Z,2iHZvqKgq0rML0jyz00021hfA,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-116.251.141.103,AS55850,Mercury NZ,NZ,Hamilton,eyeball,deegon01,2026-12-17T18:03:25Z,2iHZvqKgq0rML0jyz00021hfA,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-124.157.117.42,AS24324,Kordia,NZ,Johnsonville,eyeball,,2026-12-17T18:03:25Z,2iHZvqKgq0rML0jyz00021hfA,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-103.193.138.6,AS64073,Vetta Group,NZ,Mosgiel,eyeball,,2026-12-17T18:03:25Z,2iHZvqKgq0rML0jyz00021hfA,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-124.157.121.250,AS24324,Kordia,NZ,Paraparaumu,eyeball,,2026-12-17T18:03:25Z,2iHZvqKgq0rML0jyz00021hfA,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-43.245.81.82,AS58666,Vorco,NZ,Paraparaumu,eyeball,michaelmurfy,2026-12-17T18:03:25Z,2iHZvqKgq0rML0jyz00021hfA,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-124.157.120.250,AS24324,Kordia,NZ,Porirua,eyeball,,2026-12-17T18:03:25Z,2iHZvqKgq0rML0jyz00021hfA,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+84.214.53.97,AS25400,Telia,NO,Oslo,eyeball,jimaek,2026-12-24T23:14:41Z,2UOAzIqrAbNvOlAIR00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+185.125.168.209,AS56655,Gigahost,NO,Sandefjord,datacenter,JohnFilch123,2026-12-24T23:14:41Z,2eAxob6mM8zvoWwqU00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+185.125.168.254,AS56655,Gigahost,NO,Sandefjord,eyeball,su-haris,2026-12-24T23:14:41Z,2eAxob6mM8zvoWwqU00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+185.125.168.46,AS56655,Gigahost,NO,Sandefjord,datacenter,vidrun,2026-12-24T23:14:41Z,2eAxob6mM8zvoWwqU00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+185.125.169.92,AS56655,Gigahost,NO,Sandefjord,datacenter,zGato,2026-12-24T23:14:41Z,2eAxob6mM8zvoWwqU00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+185.125.171.39,AS56655,Gigahost,NO,Sandefjord,datacenter,zGato,2026-12-24T23:14:41Z,2eAxob6mM8zvoWwqU00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+185.125.171.68,AS56655,Gigahost,NO,Sandefjord,datacenter,jimaek,2026-12-24T23:14:41Z,2eAxob6mM8zvoWwqU00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+185.14.97.177,AS56655,Gigahost,NO,Sandefjord,datacenter,Decicus,2026-12-24T23:14:41Z,2eAxob6mM8zvoWwqU00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+185.181.61.102,AS56655,Gigahost,NO,Sandefjord,datacenter,vidrun,2026-12-24T23:14:41Z,2eAxob6mM8zvoWwqU00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+185.181.61.32,AS56655,Gigahost,NO,Sandefjord,datacenter,gradientc,2026-12-24T23:14:41Z,2eAxob6mM8zvoWwqU00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+185.181.63.72,AS56655,Gigahost,NO,Sandefjord,datacenter,elvis1,2026-12-24T23:14:41Z,2eAxob6mM8zvoWwqU00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+185.243.217.17,AS56655,Gigahost,NO,Sandefjord,datacenter,Flashtekuk,2026-12-24T23:14:41Z,2eAxob6mM8zvoWwqU00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+185.243.218.152,AS56655,Gigahost,NO,Sandefjord,datacenter,,2026-12-24T23:14:41Z,2eAxob6mM8zvoWwqU00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+194.32.107.224,AS56655,Gigahost,NO,Sandefjord,datacenter,Decicus,2026-12-24T23:14:41Z,2eAxob6mM8zvoWwqU00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+194.32.107.99,AS56655,Gigahost,NO,Sandefjord,datacenter,k1pfel,2026-12-24T23:14:41Z,2eAxob6mM8zvoWwqU00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+195.35.113.56,AS56655,Gigahost,NO,Sandefjord,datacenter,,2026-12-24T23:14:41Z,2eAxob6mM8zvoWwqU00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+45.88.202.12,AS56655,Gigahost,NO,Sandefjord,datacenter,K0rvius,2026-12-24T23:14:41Z,2eAxob6mM8zvoWwqU00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+92.221.146.24,AS29695,Lyse Tele,NO,Stavanger,eyeball,skevert,2026-12-24T23:14:41Z,2eAxob6mM8zvoWwqU00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+148.252.114.30,AS34087,NTE TELEKOM,NO,Stjordal,eyeball,,2026-12-24T23:14:41Z,2eAxob6mM8zvoWwqU00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+103.213.125.200,AS45424,Himalayan Online Services,NP,Kathmandu,eyeball,,2026-12-24T23:14:41Z,2eAxob6mM8zvoWwqU00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+124.157.118.250,AS24324,Kordia,NZ,Auckland,eyeball,,2026-12-24T23:14:41Z,2eAxob6mM8zvoWwqU00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+203.94.33.4,AS55850,Mercury NZ,NZ,Auckland,eyeball,,2026-12-24T23:14:41Z,2eAxob6mM8zvoWwqU00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+203.94.35.106,AS55850,Mercury NZ,NZ,Auckland,eyeball,idanoo,2026-12-24T23:14:41Z,2eAxob6mM8zvoWwqU00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+114.23.118.141,AS56030,Voyager Internet,NZ,Auckland,eyeball,,2026-12-24T23:14:41Z,2eAxob6mM8zvoWwqU00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+114.23.127.228,AS56030,Voyager Internet,NZ,Auckland,eyeball,,2026-12-24T23:14:41Z,2eAxob6mM8zvoWwqU00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+121.99.174.223,AS9790,Two Degrees Networks,NZ,Auckland,eyeball,,2026-12-24T23:14:41Z,2eAxob6mM8zvoWwqU00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+60.234.111.5,AS140220,Sky Network Television,NZ,Christchurch,eyeball,,2026-12-24T23:14:41Z,2eAxob6mM8zvoWwqU00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+114.23.89.97,AS56030,Voyager Internet,NZ,Dunedin,eyeball,,2026-12-24T23:14:41Z,2eAxob6mM8zvoWwqU00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+103.193.138.144,AS64073,Vetta Group,NZ,Dunedin,eyeball,,2026-12-24T23:14:41Z,2eAxob6mM8zvoWwqU00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+139.180.115.184,AS55850,Mercury NZ,NZ,Hamilton,eyeball,deegon01,2026-12-24T23:14:41Z,2eAxob6mM8zvoWwqU00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+124.157.117.42,AS24324,Kordia,NZ,Johnsonville,eyeball,,2026-12-24T23:14:41Z,2eAxob6mM8zvoWwqU00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+103.193.138.6,AS64073,Vetta Group,NZ,Mosgiel,eyeball,,2026-12-24T23:14:41Z,2eAxob6mM8zvoWwqU00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+124.157.121.250,AS24324,Kordia,NZ,Paraparaumu,eyeball,,2026-12-24T23:14:41Z,2eAxob6mM8zvoWwqU00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+43.245.81.82,AS58666,Vorco,NZ,Paraparaumu,eyeball,michaelmurfy,2026-12-24T23:14:41Z,2eAxob6mM8zvoWwqU00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+124.157.120.250,AS24324,Kordia,NZ,Porirua,eyeball,,2026-12-24T23:14:41Z,2eAxob6mM8zvoWwqU00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 122.56.24.247,AS4648,Global-Gateway Internet,NZ,Wellington,eyeball,,2026-12-23T19:17:55Z,2bAqaAwj5rRSMIx6D00021jvi,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-101.53.212.198,AS55850,Mercury NZ,NZ,Wellington,eyeball,nanonic,2026-12-17T18:03:25Z,2iHZvqKgq0rML0jyz00021hfA,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+101.53.212.198,AS55850,Mercury NZ,NZ,Wellington,eyeball,nanonic,2026-12-24T23:14:41Z,2eAxob6mM8zvoWwqU00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 203.118.146.94,AS9500,One New Zealand Group,NZ,Wellington,eyeball,,2026-12-17T18:03:25Z,2iHZvqKgq0rML0jyz00021hfA,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-116.251.192.131,AS55850,Mercury NZ,NZ,Whitianga,eyeball,ssamjh,2026-12-17T18:03:25Z,2iHZvqKgq0rML0jyz00021hfA,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+116.251.192.131,AS55850,Mercury NZ,NZ,Whitianga,eyeball,ssamjh,2026-12-24T23:14:41Z,2eAxob6mM8zvoWwqU00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 81.161.83.66,AS204170,Awaser Oman,OM,Muscat,eyeball,starxp,2026-12-17T18:03:25Z,2iHZvqKgq0rML0jyz00021hfA,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-190.122.188.50,AS263759,CELERO NETWORKS,PA,Panama City,eyeball,,2026-12-17T18:03:25Z,2iHZvqKgq0rML0jyz00021hfA,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-154.6.3.7,AS28110,NAVEGALO,PA,Panama City,eyeball,gbzret4d,2026-12-17T18:03:25Z,2iHZvqKgq0rML0jyz00021hfA,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-161.132.51.224,AS3132,Red Cientifica Peruana,PE,Lima,eyeball,,2026-12-17T18:03:25Z,2iHZvqKgq0rML0jyz00021hfA,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-161.132.53.11,AS3132,Red Cientifica Peruana,PE,Lima,eyeball,zGato,2026-12-17T18:03:25Z,2iHZvqKgq0rML0jyz00021hfA,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-202.90.71.91,AS9471,ONATI,PF,Papeete,eyeball,,2026-12-17T18:03:25Z,2iHZvqKgq0rML0jyz00021hfA,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-103.83.239.98,AS150749,Tech I.T. Solutions,PH,Butuan,eyeball,aftechnet,2026-12-17T18:03:25Z,2iHZvqKgq0rML0jyz00021hfA,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-136.158.67.13,AS17639,Converge ICT Solutions,PH,Calamba,eyeball,engrKUMA,2026-12-17T18:03:25Z,2iHZvqKgq0rML0jyz00021hfA,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-175.158.245.55,AS10139,Smart Broadband,PH,Cebu City,eyeball,mfld-pub,2026-12-17T18:03:25Z,2iHZvqKgq0rML0jyz00021hfA,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-180.190.4.65,AS4775,Globe Telecoms,PH,Cebu City,eyeball,mfld-pub,2026-12-17T18:03:25Z,2iHZvqKgq0rML0jyz00021hfA,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-103.176.207.254,AS140619,JSLINK INTERNATIONAL,PH,Manila,eyeball,,2026-12-17T18:03:25Z,2iHZvqKgq0rML0jyz00021hfA,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+190.122.188.50,AS263759,CELERO NETWORKS,PA,Panama City,eyeball,,2026-12-24T23:14:41Z,2eAxob6mM8zvoWwqU00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+154.6.3.7,AS28110,NAVEGALO,PA,Panama City,eyeball,gbzret4d,2026-12-24T23:14:41Z,2eAxob6mM8zvoWwqU00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+161.132.53.11,AS3132,Red Cientifica Peruana,PE,Lima,eyeball,zGato,2026-12-24T23:14:41Z,2eAxob6mM8zvoWwqU00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+202.90.71.91,AS9471,ONATI,PF,Papeete,eyeball,,2026-12-24T23:14:41Z,2eAxob6mM8zvoWwqU00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+103.83.239.98,AS150749,Tech I.T. Solutions,PH,Butuan,eyeball,aftechnet,2026-12-24T23:14:41Z,2eAxob6mM8zvoWwqU00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+136.158.67.13,AS17639,Converge ICT Solutions,PH,Calamba,eyeball,engrKUMA,2026-12-24T23:14:41Z,2eAxob6mM8zvoWwqU00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+175.158.242.233,AS10139,Smart Broadband,PH,Cebu City,eyeball,mfld-pub,2026-12-24T23:14:41Z,2eAxob6mM8zvoWwqU00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+180.190.4.65,AS4775,Globe Telecoms,PH,Cebu City,eyeball,mfld-pub,2026-12-24T23:14:41Z,2eAxob6mM8zvoWwqU00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+103.176.207.254,AS140619,JSLINK INTERNATIONAL,PH,Manila,eyeball,,2026-12-24T23:14:41Z,2eAxob6mM8zvoWwqU00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 136.158.41.171,AS17639,Converge ICT Solutions,PH,Quezon City,eyeball,Aditya-bit26,2026-12-22T21:40:44Z,2WkmReot9PtrybaP900021jan,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-103.167.255.56,AS138910,Aero Cable,PK,Faisalabad,eyeball,aerocable,2026-12-17T18:03:25Z,2CBCpVuK6DEztqWVq00021hfA,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-103.209.53.217,AS136174,The Professional Communications,PK,Islamabad,eyeball,naveedmaalik,2026-12-17T18:03:25Z,2CBCpVuK6DEztqWVq00021hfA,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-115.186.182.102,AS23674,Nayatel,PK,Islamabad,eyeball,,2026-12-17T18:03:25Z,2CBCpVuK6DEztqWVq00021hfA,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-113.203.236.141,AS9387,SHARP TELECOM,PK,Karachi,eyeball,munafs4s,2026-12-17T18:03:25Z,2CBCpVuK6DEztqWVq00021hfA,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+103.167.255.56,AS138910,Aero Cable,PK,Faisalabad,eyeball,aerocable,2026-12-24T23:14:41Z,2eAxob6mM8zvoWwqU00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+103.209.53.217,AS136174,The Professional Communications,PK,Islamabad,eyeball,naveedmaalik,2026-12-24T23:14:41Z,2eAxob6mM8zvoWwqU00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+115.186.182.102,AS23674,Nayatel,PK,Islamabad,eyeball,,2026-12-24T23:14:41Z,2eAxob6mM8zvoWwqU00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+113.203.236.141,AS9387,SHARP TELECOM,PK,Karachi,eyeball,munafs4s,2026-12-24T23:14:41Z,2eAxob6mM8zvoWwqU00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 39.49.167.138,AS17557,Pakistan Telecommunication Company,PK,Lahore,eyeball,munafs4s,2026-12-17T18:03:25Z,2CBCpVuK6DEztqWVq00021hfA,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 37.31.12.139,AS12912,T-Mobile,PL,Bytom,eyeball,rooty,2026-12-17T18:03:25Z,2CBCpVuK6DEztqWVq00021hfA,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 83.21.148.82,AS5617,Orange,PL,Chojnice,eyeball,rutkk,2026-12-17T18:03:25Z,2CBCpVuK6DEztqWVq00021hfA,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
@@ -2520,6 +2522,7 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 202.28.197.205,AS4621,UNINET-TH,TH,Bangkok,eyeball,,2026-12-18T01:46:04Z,2gDikiyQWXX8TAFav00021hmc,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 202.28.231.4,AS4621,UNINET-TH,TH,Bangkok,eyeball,,2026-12-18T01:46:04Z,2gDikiyQWXX8TAFav00021hmc,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 110.78.231.248,AS9335,National Telecom,TH,Bangkok,eyeball,,2026-12-18T01:46:04Z,2gDikiyQWXX8TAFav00021hmc,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+183.88.94.224,AS138524,ADVANCED WIRELESS NETWORK COMPANY,TH,Buri Ram,eyeball,bbcnwdev,2026-12-24T23:14:41Z,2YvR1rWPJKqe2QAVu00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 183.88.80.231,AS138524,ADVANCED WIRELESS NETWORK COMPANY,TH,Chai Nat,eyeball,bbcnwdev,2026-12-23T11:50:02Z,28hsail48hdTTUSNe00021joU,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 27.130.178.161,AS133481,AIS Fibre,TH,Chiang Mai,eyeball,bbcnwdev,2026-12-18T01:46:04Z,2gDikiyQWXX8TAFav00021hmc,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 27.130.189.167,AS133481,AIS Fibre,TH,Chiang Mai,eyeball,bbcnwdev,2026-12-18T01:46:04Z,2gDikiyQWXX8TAFav00021hmc,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
@@ -2534,6 +2537,7 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 183.88.65.96,AS138524,ADVANCED WIRELESS NETWORK COMPANY,TH,Hua Hin,eyeball,bbcnwdev,2026-12-18T01:46:04Z,2GXeafSHudz9mb85F00021hmc,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 183.89.35.154,AS138524,ADVANCED WIRELESS NETWORK COMPANY,TH,Ko Samui,eyeball,bbcnwdev,2026-12-24T00:47:58Z,2d3BqeyZepYoJJM4U00021k12,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 183.89.106.122,AS138524,ADVANCED WIRELESS NETWORK COMPANY,TH,Loei,eyeball,bbcnwdev,2026-12-23T19:17:55Z,2bAqaAwj5rRSMIx6D00021jvi,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+183.89.64.149,AS138524,ADVANCED WIRELESS NETWORK COMPANY,TH,Lop Buri,eyeball,bbcnwdev,2026-12-24T23:14:41Z,2YvR1rWPJKqe2QAVu00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 182.52.241.162,AS23969,TOT,TH,Nakhon Pathom,eyeball,sgnsys3,2026-12-18T01:46:04Z,2GXeafSHudz9mb85F00021hmc,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 183.89.100.147,AS138524,ADVANCED WIRELESS NETWORK COMPANY,TH,Nakhon Phanom,eyeball,bbcnwdev,2026-12-18T16:29:28Z,2ilr6FWY6C85Zm14z00021i0r,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 184.22.186.40,AS133481,AIS Fibre,TH,Nakhon Ratchasima,eyeball,bbcnwdev,2026-12-19T14:37:59Z,2Y5RKbxEw6lJrGes600021iMI,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
@@ -2541,16 +2545,21 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 182.52.32.125,AS23969,TOT,TH,Nakhon Ratchasima,eyeball,,2026-12-18T01:46:04Z,2GXeafSHudz9mb85F00021hmc,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 27.130.170.132,AS133481,AIS Fibre,TH,Nakhon Sawan,eyeball,bbcnwdev,2026-12-18T01:46:04Z,2GXeafSHudz9mb85F00021hmc,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 183.88.90.53,AS138524,Triple T Broadband,TH,Nakhon Sawan,eyeball,bbcnwdev,2026-12-19T23:30:29Z,2yOiqx7Z1QzyiJUoA00021iUs,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+183.89.35.216,AS138524,ADVANCED WIRELESS NETWORK COMPANY,TH,Nong Chok,eyeball,bbcnwdev,2026-12-24T23:14:41Z,2YvR1rWPJKqe2QAVu00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 183.88.68.69,AS138524,ADVANCED WIRELESS NETWORK COMPANY,TH,Nong Khaem,eyeball,bbcnwdev,2026-12-24T00:47:58Z,2d3BqeyZepYoJJM4U00021k12,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 49.228.139.97,AS133481,AIS Fibre,TH,Nong Khai,eyeball,,2026-12-23T02:54:59Z,28MBIgbmK3yNOhVSZ00021jfr,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 184.22.184.231,AS133481,AIS Fibre,TH,Pak Chong,eyeball,bbcnwdev,2026-12-18T01:46:04Z,2GXeafSHudz9mb85F00021hmc,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 27.130.81.42,AS133481,AIS Fibre,TH,Pattaya,eyeball,,2026-12-18T01:46:04Z,2GXeafSHudz9mb85F00021hmc,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+183.89.87.19,AS138524,ADVANCED WIRELESS NETWORK COMPANY,TH,Phayao,eyeball,bbcnwdev,2026-12-24T23:14:41Z,2YvR1rWPJKqe2QAVu00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 183.88.86.209,AS138524,ADVANCED WIRELESS NETWORK COMPANY,TH,Phichit,eyeball,bbcnwdev,2026-12-18T01:46:04Z,2GXeafSHudz9mb85F00021hmc,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+27.130.166.207,AS133481,AIS Fibre,TH,Phitsanulok,eyeball,bbcnwdev,2026-12-24T23:14:41Z,2YvR1rWPJKqe2QAVu00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 183.88.74.243,AS138524,ADVANCED WIRELESS NETWORK COMPANY,TH,Phitsanulok,eyeball,bbcnwdev,2026-12-18T01:46:04Z,2GXeafSHudz9mb85F00021hmc,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 27.130.193.112,AS133481,AIS Fibre,TH,Phra Nakhon Si Ayutthaya,eyeball,bbcnwdev,2026-12-18T01:46:04Z,2GXeafSHudz9mb85F00021hmc,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 183.89.108.164,AS138524,ADVANCED WIRELESS NETWORK COMPANY,TH,Phra Nakhon Si Ayutthaya,eyeball,bbcnwdev,2026-12-18T01:46:04Z,2GXeafSHudz9mb85F00021hmc,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 183.89.58.140,AS138524,ADVANCED WIRELESS NETWORK COMPANY,TH,Phra Nakhon Si Ayutthaya,eyeball,bbcnwdev,2026-12-18T01:46:04Z,2GXeafSHudz9mb85F00021hmc,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 183.89.87.153,AS138524,ADVANCED WIRELESS NETWORK COMPANY,TH,Phrae,eyeball,bbcnwdev,2026-12-18T16:29:28Z,2ilr6FWY6C85Zm14z00021i0r,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+183.89.44.30,AS138524,ADVANCED WIRELESS NETWORK COMPANY,TH,Phuket,eyeball,bbcnwdev,2026-12-24T23:14:41Z,2YvR1rWPJKqe2QAVu00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+183.89.46.190,AS138524,ADVANCED WIRELESS NETWORK COMPANY,TH,Phuket,eyeball,bbcnwdev,2026-12-24T23:14:41Z,2YvR1rWPJKqe2QAVu00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 183.88.36.146,AS138524,ADVANCED WIRELESS NETWORK COMPANY,TH,Rayong,eyeball,bbcnwdev,2026-12-18T01:46:04Z,2GXeafSHudz9mb85F00021hmc,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 183.89.25.35,AS138524,ADVANCED WIRELESS NETWORK COMPANY,TH,Si Racha,eyeball,bbcnwdev,2026-12-18T01:46:04Z,2GXeafSHudz9mb85F00021hmc,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 183.89.70.80,AS138524,ADVANCED WIRELESS NETWORK COMPANY,TH,Sing Buri,eyeball,bbcnwdev,2026-12-23T19:17:55Z,2bAqaAwj5rRSMIx6D00021jvi,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
