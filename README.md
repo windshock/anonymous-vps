@@ -3,7 +3,7 @@
 Trace a source IP from an access log to the evidence behind it. Look up the hosting network,
 check for a public relay or privacy service, and see whether the address appeared in a documented incident.
 
-[Choose a dataset](#choose-a-dataset) · [Integration guide](#downstream-data-contract) · [Build locally](#pipeline) · [Change history](CHANGELOG.md)
+[Choose a dataset](#choose-a-dataset) · [Integration guide](#downstream-data-contract) · [Build locally](#pipeline) · [Roadmap](#roadmap) · [Change history](CHANGELOG.md)
 
 ## Architecture
 
@@ -57,6 +57,31 @@ a request or deciding whether to block it requires separate evidence.
 
 For automated ingestion, start with the [downstream data contract](#downstream-data-contract).
 See the [changelog](CHANGELOG.md) for release history.
+
+## Roadmap
+
+**Which network did this IP belong to when the request arrived, and what evidence supports that answer?**
+The current [privacy contract](docs/contracts/privacy-egress-v1.md) preserves source membership
+for a snapshot. The next steps are to verify more hosting relationships, make past snapshots
+searchable and measure whether the extra evidence improves investigations.
+
+These are planned milestones in priority order. Each issue tracks its own acceptance criteria and progress.
+
+| Priority | Work item | Intended outcome |
+|---|---|---|
+| **P0** | [#5 Multiple ASNs and IPv6](https://github.com/windshock/anonymous-vps/issues/5) | Retain every supported provider–ASN link and cover both address families. |
+| **P0** | [#6 RDAP verification](https://github.com/windshock/anonymous-vps/issues/6) | Trace registration claims to registry evidence and flag conflicting ownership records. |
+| **P1** | [#7 Versioned feed contracts](https://github.com/windshock/anonymous-vps/issues/7) | Extend checksums, freshness and compatibility guarantees to hosting, incident and relay data. |
+| **P1** | [#8 Historical lookup](https://github.com/windshock/anonymous-vps/issues/8) | Reconstruct what was known at the time of a request and flag gaps in coverage. |
+| **P1** | [#9 Local CLI](https://github.com/windshock/anonymous-vps/issues/9) | Look up an IP offline, inspect its history and compare snapshots. |
+| **P2** | [#10 Tor, VPN and public proxy feeds](https://github.com/windshock/anonymous-vps/issues/10) | Measure coverage, overlap and observation lifetime before adopting new sources. |
+| **P2** | [#11 Detection value with ML-X](https://github.com/windshock/anonymous-vps/issues/11) | Measure the benefit of each feed against behavior alone at a fixed alert budget. |
+| **P3** | [#12 Infrastructure relationships](https://github.com/windshock/anonymous-vps/issues/12) | Explain how a brand, operator, reseller, ASN and prefix were linked on a given date. |
+| **P3** | [#13 Candidate discovery](https://github.com/windshock/anonymous-vps/issues/13) | Extend human review to new relay and privacy services without automatic promotion. |
+
+**How the work fits together.** The feed contracts support the historical index and CLI.
+The index also lets evaluations use only evidence available at the time of each event.
+Verified ASN relationships give reviewers a starting point for investigating new providers.
 
 ## Evidence model
 
