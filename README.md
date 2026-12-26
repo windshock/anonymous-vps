@@ -1,11 +1,47 @@
 # Anonymous VPS Intelligence
 
-Identify the infrastructure behind a source IP in an access log. This project tracks
-anonymous and crypto-friendly hosting, public measurement relays, residential proxy exits,
-and privacy services. It publishes versioned data for security teams and log analysis tools.
+Trace a source IP from an access log to the evidence behind it. Look up the hosting network,
+check for a public relay or privacy service, and see whether the address appeared in a documented incident.
 
-**An IP match describes infrastructure.** A single address can serve many users. Check the
-observation time and request behavior before attributing activity or taking action.
+[Choose a dataset](#choose-a-dataset) · [Integration guide](#downstream-data-contract) · [Build locally](#pipeline) · [Change history](CHANGELOG.md)
+
+## Architecture
+
+Three collection paths publish public data. A separate service handles residential proxy
+lookups for operators who supply their own feed.
+
+```mermaid
+flowchart TD
+    H["Providers, ASNs and incidents"] --> V["Validate evidence"]
+    R["Globalping and Check-Host"] --> O["Record relay observations"]
+    P["Cloudflare, Apple and RIPEstat"] --> M["Compute CIDR overlaps"]
+    V --> D["Hosting ranges and incident data"]
+    O --> E["Timestamped relay IPs"]
+    M --> F["Privacy labels and membership"]
+    D --> G["GitHub snapshot"]
+    E --> G
+    F --> G
+    G --> C["Local IP lookup"]
+    L["Operator-supplied Layer3 feed"] --> S["Residential proxy service"]
+    S -.-> C
+    C --> A["Investigate a request"]
+    W["Access logs"] --> A
+
+    classDef source fill:#eef2ff,stroke:#6366b0,color:#20264f
+    classDef artifact fill:#e5f6f1,stroke:#258475,color:#104b43
+    classDef review fill:#fff1d6,stroke:#b17c22,color:#633b08
+    class H,R,P,L,W source
+    class D,E,F,G artifact
+    class A review
+```
+
+**What crosses the boundary?** The public files describe networks, observed exits and incidents.
+Consumers such as ML-X join those records to request behavior locally. Access logs stay with the
+consumer. The optional [residential proxy service](services/resi-proxy/) keeps the feed outside Git.
+
+**Example.** An IP matches both Cloudflare's geofeed and Apple's relay list. Keep both
+observations. The overlap supports a `CF_APPLE_RELAY` label. Identifying the person who sent
+a request or deciding whether to block it requires separate evidence.
 
 ## Choose a dataset
 
@@ -258,68 +294,58 @@ Hand-maintained rules (not generated, not IP-based):
 - `queries/manual/sigma/globalping-probe-useragent.yml`
 - `queries/manual/logpresso/globalping-probe-useragent.logpresso`
 
-These match the fixed Globalping probe User-Agent in web/WAF logs. A match means the request was
-relayed through Globalping; the requester is unknown and the source IP is not an IOC.
+These rules match the Globalping probe User-Agent in web or WAF logs. Corroborate the match
+with a [measurement ID](docs/relay/globalping.md) when available.
 
 ## Data Sources
 
-### ASN IP 대역 — sapics/ip-location-db
+The [ASN and country databases](https://github.com/sapics/ip-location-db) supply IPv4 ranges.
+`validate_data.py` compares organization names with the ASN records. The location generator
+intersects tracked ranges with GeoLite2 country data to produce the KR subset.
 
-- Repository: https://github.com/sapics/ip-location-db
-- File: `data/asn-ipv4.csv` (자동 다운로드)
-- Format: `ip_range_start, ip_range_end, asn_number, org_name`
-- Update: 매주 자동 갱신 (GitHub Actions)
-- Origin: RouteViews + DB-IP + 5개 RIR (ARIN/RIPE/APNIC/LACNIC/AFRINIC)
+| Input | Collection method | Evidence retained |
+|---|---|---|
+| Hosting providers | Human review of incident reports, provider sites and discovery candidates | [Provider records](data/providers.yml) and [ASN links](data/asns.yml) |
+| Globalping | Observe the source IP returned by an HTTP measurement from a probe | [Exit IP and observation time](data/relay/globalping-egress.csv) |
+| Check-Host | Read the published node directory | [Node addresses](data/relay/checkhost-egress.csv) |
+| Cloudflare, Apple and RIPEstat | Compare published IPv4 and IPv6 ranges | [Source membership, labels and freshness](docs/contracts/privacy-egress-v1.md) |
+| Residential proxies | Load a separately provisioned Layer3 feed | [Local lookup service](services/resi-proxy/) |
 
-ASN → IP 대역 변환과 **ASN 소유자 검증**에 사용됩니다.
-`validate_data.py`가 `asns.yml` 등록 시 sapics 대조를 통해 오귀속을 자동 차단합니다.
-
-### 국가 IP 대역 — sapics/ip-location-db (GeoLite2)
-
-- File: `data/country-ipv4.csv` (자동 다운로드, `fetch_asn.py`)
-- Format: `ip_range_start, ip_range_end, country_code`
-
-`generate_location_context.py`가 추적 ASN 대역과 이 국가 DB를 교차하여
-KR로 지오로케이션되는 대역을 자동 추출합니다(수작업 선별 없음).
-
-### Globalping 프로브 출발지 — 측정으로 수집
-
-- API: https://api.globalping.io/v1 (`GET /probes`, `POST /measurements`)
-- File: `data/relay/globalping-egress.csv`
-- 방법: 프로브 목록에는 IP가 없으므로, 각 프로브에서 `https://1.1.1.1/cdn-cgi/trace`로 HTTP 측정을 보내
-  응답의 `ip=` 값을 기록합니다.
-- Update: 2시간마다 (`globalping-egress.yml`). 익명 한도는 IP당 시간당 250 프로브라 실행 한 번에 한도 한 번
-  분량만 씁니다. 7일 지난 그룹을 다시 측정하고, 30일간 관측되지 않은 행은 지웁니다.
-
-### 공급자 목록 — 수동 연구
-
-`data/providers.yml`의 공급자 목록은 외부 자동 수집 소스가 없습니다.
-위협 인텔리전스 보고서, LLM 보조 검색, 사고 분석을 통해 사람이 직접 추가합니다.
+Globalping measurements rotate through probe groups. Groups become eligible for a new
+measurement after seven days. Rows expire after 30 days without an observation.
 
 ## Pipeline
 
+The [hosting pipeline](scripts/pipeline.py) generates two sets of rules. Use the provider
+rules to explore a network and the incident rules to investigate documented activity.
+Location data stays in a separate file.
+
+```mermaid
+flowchart TD
+    A["Discovered candidates"] --> B{"Human review"}
+    B -->|Accepted| C["Provider and ASN records"]
+    C --> V["Validate inputs and ASN links"]
+    I["Incident and CIDR evidence"] --> V
+    N["ASN and country databases"] --> V
+    V --> P["Provider ranges"]
+    V --> D["Incident IPs and high-risk CIDRs"]
+    V --> K["KR location context"]
+    P --> H["Hunting queries and Sigma rules"]
+    D --> R["Detection queries and Sigma rules"]
+
+    classDef hunt fill:#eef2ff,stroke:#6366b0,color:#20264f
+    classDef detect fill:#fff1d6,stroke:#b17c22,color:#633b08
+    classDef context fill:#e5f6f1,stroke:#258475,color:#104b43
+    class P,H hunt
+    class D,R detect
+    class K context
 ```
-[사람/LLM 연구]        [sapics/ip-location-db]
-providers.yml    +      asn-ipv4.csv (매주 갱신)
-asns.yml
-cidrs.yml
-incidents/*.yml
-        │                    │
-        └────────┬───────────┘
-                 ▼
-         validate_data.py
-         (형식 검증 + sapics ASN 오귀속 검출)
-                 │
-    ┌────────────┼──────────────────────┐
-    ▼            ▼                      ▼
-vps-providers  known-providers.csv  generated/detection/
-.csv                                provider-ranges.csv
-                                    high-risk-cidrs.csv
-                                    incident-iocs.csv
-                                         │
-                                queries/logpresso/
-                                queries/sigma/
-```
+
+The [Logpresso generator](scripts/generate_queries.py) and [Sigma generator](scripts/generate_sigma.py)
+keep these paths separate. An `all-vendors` match identifies a network worth investigating.
+`all-detection` uses exact incident IPs and ranges that passed the [promotion policy](#conservative-promotion-rules).
+
+### Run locally
 
 ```bash
 # Full pipeline
@@ -355,8 +381,8 @@ python3 scripts/collect_globalping_egress.py --country KR     # refresh KR probe
 
 Pipeline stages:
 
-1. `fetch_asn.py` — sapics에서 최신 ASN IP 대역 다운로드
-2. `validate_data.py` — 형식 검증 + sapics ASN 소유자 대조
+1. `fetch_asn.py` — fetch ASN and country databases
+2. `validate_data.py` — validate records and cross-check ASN organizations
 3. `generate_legacy_bridge.py`
 4. `generate_provider_ranges.py`
 5. `generate_incident_iocs.py`
