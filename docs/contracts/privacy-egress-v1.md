@@ -26,7 +26,7 @@ AS13335 is **not** a risk list; D is context so a consumer can reproduce its own
 |---|---|---|
 | `privacy-egress.csv` | CSV, RFC 4180 | `cidr,class,country,ip_version,source` |
 | `privacy-egress-kr.csv` | CSV | same (country=KR subset) |
-| `privacy-membership-v1.csv.gz` | gzip CSV (deterministic) | `cidr,source,country,ip_version` |
+| `privacy-membership-v1.csv.gz` | gzip CSV (sorted content) | `cidr,source,country,ip_version` |
 | `privacy-manifest-v1.json` | JSON | see below |
 | `privacy-status-v1.json` | JSON | see below |
 
@@ -44,7 +44,11 @@ Per-**source** origin, so the consumer can reconstruct A/B/C/D and run its own c
 - `country` carries A/B's origin country; `cf_proxy`/`as13335` leave it blank.
 - `ip_version ∈ {v4, v6}`; CIDRs are canonical; individual IPs are never enumerated; the address
   set of each source is recoverable without loss.
-- gzip is **deterministic** (rows sorted, gzip `mtime=0`), so identical data → identical bytes.
+- The **content** (ungzipped CSV) is the canonical identity: rows are sorted and the gzip header
+  carries `mtime=0`, so `dataset_version` (sha256 of that CSV) is reproducible across platforms and
+  change-detection keys on it. The gzip *container* bytes are reproducible only for a given zlib build;
+  the manifest records each snapshot's exact `.gz` sha256 for integrity, so verify the artifact against
+  the manifest from the same commit, and verify the ungzipped content against `dataset_version`.
 
 Reproducing `mlx.cfexit.classify()` from membership: `A∩B → CF_APPLE_OVERLAP`, `B−A → APPLE_ONLY`,
 `(A∩C)−B → CF_PROXY_INFRA`, `A−(B∪C) → CF_OTHER_EGRESS`, else `C∪D → CF_UNCLASSIFIED`, else `NON_CF`.

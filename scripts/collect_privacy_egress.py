@@ -461,6 +461,30 @@ def collect() -> list[dict] | None:
     return build_egress(src)
 
 
+def _prev_dataset_version() -> str | None:
+    """dataset_version recorded in the on-disk manifest, or None if absent/corrupt."""
+    if OUT_MANIFEST.exists():
+        try:
+            return json.loads(OUT_MANIFEST.read_text()).get("dataset_version")
+        except ValueError:
+            pass
+    return None
+
+
+def _data_changed(egress_bytes: bytes, new_dv: str) -> bool:
+    """Whether the published data differs from what is on disk.
+
+    Keyed on *content* — the egress CSV text and the membership `dataset_version`
+    (sha256 of the normalized membership CSV) — both reproducible across platforms.
+    Deliberately NOT keyed on the membership `.gz` bytes: gzip container bytes are
+    not reproducible across zlib builds, so a byte comparison would report a change
+    (and commit a redundant refresh) when the underlying data is identical.
+    """
+    return (not OUT_ALL.exists() or OUT_ALL.read_bytes() != egress_bytes
+            or not OUT_MEMBERSHIP.exists() or not OUT_MANIFEST.exists()
+            or _prev_dataset_version() != new_dv)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="Collect public privacy / shared-egress ranges")
     ap.add_argument("--dry-run", action="store_true", help="print counts, write nothing")
@@ -491,10 +515,9 @@ def main() -> None:
     if ok:
         egress_bytes = _egress_csv(egress)
         kr_bytes = _egress_csv(kr)
-        gz = gzip.compress(_membership_csv(membership), compresslevel=9, mtime=0)  # deterministic
-        data_changed = (not OUT_ALL.exists() or OUT_ALL.read_bytes() != egress_bytes
-                        or not OUT_MEMBERSHIP.exists() or OUT_MEMBERSHIP.read_bytes() != gz)
+        data_changed = _data_changed(egress_bytes, new_dv)
         if data_changed:
+            gz = gzip.compress(_membership_csv(membership), compresslevel=9, mtime=0)  # deterministic container
             OUT_ALL.write_bytes(egress_bytes)
             OUT_KR.write_bytes(kr_bytes)
             OUT_MEMBERSHIP.write_bytes(gz)
@@ -508,12 +531,7 @@ def main() -> None:
             print(f"= data unchanged (dataset {new_dv[:12]}) — data/manifest kept")
         dataset_version = new_dv
     else:
-        dataset_version = None
-        if OUT_MANIFEST.exists():
-            try:
-                dataset_version = json.loads(OUT_MANIFEST.read_text()).get("dataset_version")
-            except ValueError:
-                pass
+        dataset_version = _prev_dataset_version()
 
     manifest_sha256 = hashlib.sha256(OUT_MANIFEST.read_bytes()).hexdigest() if OUT_MANIFEST.exists() else None
     status = build_status(raw, prev_status, dataset_version, manifest_sha256)

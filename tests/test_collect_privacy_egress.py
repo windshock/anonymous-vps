@@ -251,6 +251,31 @@ def test_html_error_page_is_rejected(monkeypatch):
     assert cpe._sources(raw) is None
 
 
+def test_change_detection_keys_on_content_not_gzip_bytes(monkeypatch, tmp_path):
+    # Change-detection must key on content (egress text + membership dataset_version),
+    # NOT on the membership .gz bytes, which are not reproducible across zlib builds.
+    all_csv, mem, man = tmp_path / "egress.csv", tmp_path / "membership.csv.gz", tmp_path / "manifest.json"
+    monkeypatch.setattr(cpe, "OUT_ALL", all_csv)
+    monkeypatch.setattr(cpe, "OUT_MEMBERSHIP", mem)
+    monkeypatch.setattr(cpe, "OUT_MANIFEST", man)
+    egress = b"cidr,class,country,ip_version,source\n1.2.3.0/24,CF_RESIDUAL,,v4,cf\n"
+
+    assert cpe._data_changed(egress, "dvA") is True            # nothing on disk -> changed
+
+    all_csv.write_bytes(egress)
+    mem.write_bytes(b"gz-bytes-from-zlib-1")
+    man.write_text(json.dumps({"dataset_version": "dvA"}))
+    assert cpe._data_changed(egress, "dvA") is False           # identical content -> unchanged
+
+    mem.write_bytes(b"gz-bytes-from-a-DIFFERENT-zlib")         # same content, other gzip container bytes
+    assert cpe._data_changed(egress, "dvA") is False           # still unchanged (the fix)
+
+    assert cpe._data_changed(egress, "dvB") is True            # membership content changed
+    assert cpe._data_changed(egress + b"9.9.9.0/24,CF_RESIDUAL,,v4,cf\n", "dvA") is True  # egress changed
+    man.unlink()
+    assert cpe._data_changed(egress, "dvA") is True            # manifest missing -> changed
+
+
 def test_generated_context_classes_are_valid_and_out_of_detection():
     import csv
     from pathlib import Path
