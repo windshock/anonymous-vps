@@ -39,6 +39,25 @@ jobs:
           # exit 2 = a required public source was unavailable; keep the committed files.
           python3 collect_privacy_egress.py || [ $? -eq 2 ]
 
+      - name: Change statistics
+        run: |
+          # Record daily changed-row counts, file sizes, and repo size in the run summary
+          # so growth can be tracked over time (numstat is working-tree vs the committed HEAD).
+          {
+            echo "## Privacy egress — change statistics"
+            echo ""
+            echo "| file | rows | Δ rows (+added / −removed) | size |"
+            echo "|---|---|---|---|"
+            for f in generated/context/privacy-egress.csv generated/context/privacy-egress-kr.csv; do
+              rows=$(($(wc -l < "$f") - 1))
+              d=$(git diff --numstat HEAD -- "$f")
+              if [ -z "$d" ]; then delta="no change"; else delta="+$(echo "$d" | awk '{print $1}') / −$(echo "$d" | awk '{print $2}')"; fi
+              echo "| \`$f\` | $rows | $delta | $(du -h "$f" | cut -f1) |"
+            done
+            echo ""
+            echo "- repo \`.git\` size: $(du -sh .git | cut -f1)"
+          } >> "$GITHUB_STEP_SUMMARY"
+
       - name: Commit and push if changed
         run: |
           git config user.name "github-actions[bot]"
