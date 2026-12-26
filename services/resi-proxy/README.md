@@ -20,6 +20,10 @@ Globalping relay-egress set).
   NFS server/export, worker node, registry, image tag, and NodePort; real values come from a
   private untracked overlay at deploy (see `k8s/README.md`).
 - **No API key in git** — the Layer3 key is a cluster Secret created from `~/Downloads/.env`.
+- **Optional public mirror** — the refresh CronJob can publish the raw feed to Google Drive
+  (`DRIVE_PUBLISH`; the Layer3 license explicitly permits resell/publish). It overwrites one
+  file, so the public link is stable and the Drive quota stays ~one feed. The rclone credential
+  is a cluster Secret (`resi-proxy-rclone`), never in git.
 - **Bloom builder is an independent reimplementation** of ML-X's `L3BLOOM1` format (so their
   private builder is not copied into this public repo); byte-exactness is proven by
   sha256-comparing output against their builder on identical input, and against their live

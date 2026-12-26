@@ -24,6 +24,21 @@ sed -e "s|__NFS_SERVER__|$NFS_SERVER|g" -e "s|__NFS_EXPORT__|$NFS_EXPORT|g" \
 kubectl apply -f /tmp/resi-proxy.rendered.yaml
 kubectl -n resi-proxy create secret generic resi-proxy-layer3 \
   --from-literal=LAYER3_INTEL_API_KEY="$(grep ^LAYER3_INTEL_API_KEY= ~/Downloads/.env | cut -d= -f2-)"
+# Google Drive publish credential (rclone remote "gdrive"), from the user's rclone.conf:
+kubectl -n resi-proxy create secret generic resi-proxy-rclone \
+  --from-file=rclone.conf=/Users/1004276/Downloads/rclone.conf
+```
+
+## 1b. Public Drive link (one-time)
+
+The refresh CronJob publishes the raw feed to `gdrive:resi-proxy/residential_proxies.csv.gz`
+(opt-in via `DRIVE_PUBLISH`; the Layer3 license permits publishing). It overwrites one file so
+the link is stable and quota stays ~one feed. After the first successful upload, fetch the
+"anyone with link" URL (also logged by the Job):
+
+```sh
+kubectl -n resi-proxy exec deploy/resi-proxy-lookup -- \
+  rclone --config /etc/rclone/rclone.conf link gdrive:resi-proxy/residential_proxies.csv.gz
 ```
 
 ## 2. First load (one-time, from ML-X's 2026-12-26 pull — no pull of our own)

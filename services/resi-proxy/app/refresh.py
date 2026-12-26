@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import subprocess
 import sys
 import time
 import urllib.request
@@ -64,6 +65,34 @@ def _download(url: str, headers: dict, dest: Path) -> None:
                 break
             f.write(chunk)
     tmp.replace(dest)
+
+
+def _publish_drive(feed: Path) -> None:
+    """Optionally publish the raw feed to Google Drive (overwrite one file -> stable public
+    link, constant quota). Opt-in via DRIVE_PUBLISH; the Layer3 license permits publishing.
+    rclone remote/config come from a mounted Secret — no credentials in git."""
+    if not os.environ.get("DRIVE_PUBLISH"):
+        return
+    conf = os.environ.get("RCLONE_CONF", "/etc/rclone/rclone.conf")
+    remote = os.environ.get("DRIVE_REMOTE", "gdrive")
+    dest = os.environ.get("DRIVE_PATH", "resi-proxy/residential_proxies.csv.gz")
+    target = f"{remote}:{dest}"
+    try:
+        # copyto overwrites the same object: the public link stays fixed, quota stays ~one file.
+        subprocess.run(["rclone", "--config", conf, "copyto", str(feed), target],
+                       check=True, timeout=int(os.environ.get("DRIVE_TIMEOUT", "3600")))
+        link = subprocess.run(["rclone", "--config", conf, "link", target],
+                              capture_output=True, text=True, timeout=120)
+        if link.returncode == 0:
+            print(f"drive published: {target}  link={link.stdout.strip()}")
+        else:
+            print(f"drive uploaded: {target} (link 조회 실패: {link.stderr.strip()})")
+    except FileNotFoundError:
+        print("rclone 미설치 — drive publish 건너뜀", file=sys.stderr)
+    except subprocess.CalledProcessError as e:
+        print(f"drive publish 실패(rc={e.returncode}) — feed/bloom은 정상, 업로드만 보류", file=sys.stderr)
+    except subprocess.TimeoutExpired:
+        print("drive publish 타임아웃 — 업로드만 보류", file=sys.stderr)
 
 
 def _build(feed: Path, out: Path) -> int:
@@ -119,6 +148,7 @@ def main() -> int:
     rc = _build(FEED_PATH, BLOOM_OUT)
     if rc == 0:
         meta_path.write_text(json.dumps({**meta, "pulled_at": time.time()}))
+        _publish_drive(FEED_PATH)   # opt-in; failure here doesn't fail the refresh
     return rc
 
 

@@ -3,6 +3,13 @@
 FROM python:3.12-slim
 
 RUN pip install --no-cache-dir numpy
+# rclone: only the refresh CronJob uses it (optional Drive publish). Static binary.
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends curl unzip ca-certificates \
+ && curl -fsSL https://downloads.rclone.org/rclone-current-linux-amd64.zip -o /tmp/rclone.zip \
+ && unzip -j /tmp/rclone.zip '*/rclone' -d /usr/local/bin \
+ && chmod +x /usr/local/bin/rclone \
+ && rm -rf /tmp/rclone.zip /var/lib/apt/lists/*
 
 WORKDIR /srv
 COPY app/ /srv/app/

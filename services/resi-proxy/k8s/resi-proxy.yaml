@@ -151,12 +151,21 @@ spec:
                 - { name: BLOOM_OUT, value: /work/intel/resi-proxy/alwayson.bloom }
                 - { name: MIN_DAYS, value: "83" }
                 - { name: FPR, value: "0.01" }
+                # Optional public Drive publish (Layer3 license permits it). Overwrites one
+                # file -> stable link, constant quota. Credentials come from the mounted Secret.
+                - { name: DRIVE_PUBLISH, value: "1" }
+                - { name: DRIVE_REMOTE, value: gdrive }
+                - { name: DRIVE_PATH, value: resi-proxy/residential_proxies.csv.gz }
+                - { name: RCLONE_CONF, value: /etc/rclone/rclone.conf }
               volumeMounts:
                 - { name: feed, mountPath: /data/feed }
                 - { name: mlxwork, mountPath: /work }
+                - { name: rclone-conf, mountPath: /etc/rclone, readOnly: true }
               resources:
                 requests: { cpu: "250m", memory: "512Mi" }
                 limits: { cpu: "2", memory: "1Gi" }
           volumes:
             - { name: feed, persistentVolumeClaim: { claimName: resi-proxy-feed } }
             - { name: mlxwork, persistentVolumeClaim: { claimName: resi-proxy-mlxwork } }
+            # kubectl -n resi-proxy create secret generic resi-proxy-rclone --from-file=rclone.conf=~/Downloads/rclone.conf
+            - { name: rclone-conf, secret: { secretName: resi-proxy-rclone } }
