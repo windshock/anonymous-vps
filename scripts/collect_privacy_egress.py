@@ -4,26 +4,27 @@ collect_privacy_egress.py — Public privacy / shared-egress ranges (Cloudflare 
 
 Apple iCloud Private Relay and Cloudflare publish official IP lists. These are
 **shared / privacy egress** services — a user's traffic exits from someone else's
-IP — which is the same relay-egress category as Globalping / Check-Host, and a
-*different* category from the mainstream-cloud **hosting** ranges this repo
-excludes. So this is a context layer, **never a detection / block list**.
+IP — the same relay-egress category as Globalping / Check-Host, and a *different*
+category from the mainstream-cloud **hosting** ranges this repo excludes. So this
+is a context layer, **never a detection / block list**.
 
-Sources (public, free):
+Sources (public, free — all four are required; a missing one keeps the prior output):
   A  CF geofeed   https://api.cloudflare.com/local-ip-ranges.csv    (cidr,cc,region,city)
   B  Apple relay  https://mask-api.icloud.com/egress-ip-ranges.csv  (cidr,cc,region,city)
   C  CF proxy     https://www.cloudflare.com/ips-v4 , ips-v6         (one CIDR per line)
 
-Classes (infrastructure attribution only):
-  APPLE_PRIVATE_RELAY  an Apple-listed egress range not inside Cloudflare's ranges
-  CF_APPLE_RELAY       an Apple-listed egress range that *is* inside Cloudflare's ranges
-                       (Apple's second hop partly runs on Cloudflare)
-  CF_RESIDUAL          Cloudflare's own published proxy/edge ranges, not in Apple's list.
-                       NOT confirmed egress — CF's edge is mostly inbound CDN; WARP egress
-                       is NOT in any of these public lists. See docs/relay/cloudflare.md.
+Classes (infrastructure attribution only; CF_ALL = A ∪ C):
+  APPLE_PRIVATE_RELAY   B − CF_ALL   Apple egress not inside Cloudflare's ranges (country: Apple)
+  CF_APPLE_RELAY        B ∩ CF_ALL   Apple egress that is inside Cloudflare's ranges (country: Apple)
+  CF_RESIDUAL           C − B        Cloudflare's own published proxy/edge ranges, minus Apple
+  CF_GEOFEED_RESIDUAL   A − B        Cloudflare geofeed minus Apple — country-tagged analysis
+                                     candidate. NOT asserted to be WARP (see docs/relay/cloudflare.md).
 
-Set algebra is on integer address intervals (not CIDR string compare); IPv4 + IPv6.
-The raw 150k–285k-row source lists are NOT committed — only the classified, collapsed
-context is. A failed download keeps the previous output (no empty overwrite).
+Partially-overlapping Apple ranges are **split** at the exact Cloudflare boundary (e.g. an Apple
+/24 half-inside Cloudflare yields a /25 CF_APPLE_RELAY + a /25 APPLE_PRIVATE_RELAY). Set algebra is
+on integer address intervals (not CIDR string compare); IPv4 + IPv6; collapsed per
+(class, country, ip_version). The raw 150k–285k-row sources are not committed — only the classified
+context. CF_RESIDUAL and CF_GEOFEED_RESIDUAL may overlap (different sources/meaning); not de-duped.
 """
 from __future__ import annotations
 
@@ -47,6 +48,12 @@ SOURCES = {
 OUT_ALL = ROOT / "generated" / "context" / "privacy-egress.csv"
 OUT_KR = ROOT / "generated" / "context" / "privacy-egress-kr.csv"
 FIELDNAMES = ["cidr", "class", "country", "ip_version", "source"]
+SOURCE_LABEL = {
+    "APPLE_PRIVATE_RELAY": "apple_relay",
+    "CF_APPLE_RELAY": "apple_relay+cloudflare",
+    "CF_RESIDUAL": "cloudflare_ips",
+    "CF_GEOFEED_RESIDUAL": "cf_geofeed",
+}
 USER_AGENT = "anonymous-vps-intel/1.0 (+https://github.com/windshock/anonymous-vps)"
 
 
@@ -82,6 +89,12 @@ class RangeSet:
             rs.iv[v] = cls._norm(rs.iv[v])
         return rs
 
+    def __or__(self, other: "RangeSet") -> "RangeSet":
+        out = RangeSet()
+        for v in (4, 6):
+            out.iv[v] = self._norm(self.iv[v] + other.iv[v])
+        return out
+
     def __and__(self, other: "RangeSet") -> "RangeSet":
         out = RangeSet()
         for v in (4, 6):
@@ -102,19 +115,10 @@ class RangeSet:
     def __sub__(self, other: "RangeSet") -> "RangeSet":
         out = RangeSet()
         for v in (4, 6):
+            ends = [e for _, e in other.iv[v]]
             res = []
             for s, e in self.iv[v]:
-                cur = s
-                for os, oe in other.iv[v]:
-                    if oe < cur or os > e:
-                        continue
-                    if os > cur:
-                        res.append((cur, min(os - 1, e)))
-                    cur = max(cur, oe + 1)
-                    if cur > e:
-                        break
-                if cur <= e:
-                    res.append((cur, e))
+                res.extend(_split(s, e, other.iv[v], ends)[1])  # outside = self − other
             out.iv[v] = out._norm(res)
         return out
 
@@ -123,6 +127,30 @@ class RangeSet:
         for s, e in self.iv[version]:
             for net in ipaddress.summarize_address_range(fam(s), fam(e)):
                 yield net
+
+
+def _split(lo: int, hi: int, iv: list[tuple[int, int]], ends: list[int]):
+    """Split [lo, hi] by the sorted disjoint intervals `iv` (with precomputed `ends`).
+
+    Returns (inside, outside): the parts of [lo, hi] that are / are not covered by `iv`,
+    each a list of (start, end). This is what splits a partially-overlapping range at the
+    exact boundary instead of attributing the whole range to the overlapping set."""
+    inside: list[tuple[int, int]] = []
+    outside: list[tuple[int, int]] = []
+    i = bisect.bisect_left(ends, lo)  # first interval whose end >= lo
+    cur = lo
+    while i < len(iv) and iv[i][0] <= hi:
+        s, e = iv[i]
+        if s > cur:
+            outside.append((cur, s - 1))
+        inside.append((max(s, cur), min(e, hi)))
+        cur = min(e, hi) + 1
+        if cur > hi:
+            break
+        i += 1
+    if cur <= hi:
+        outside.append((cur, hi))
+    return inside, outside
 
 
 # --------------------------------------------------------------------------- #
@@ -149,60 +177,80 @@ def _cidr_lines(text: str) -> list[str]:
     return [l.strip() for l in text.splitlines() if l.strip() and not l.startswith("#")]
 
 
-def _overlaps(intervals: list[tuple[int, int]], lo: int, hi: int) -> bool:
-    """intervals: sorted disjoint [(start, end), …]. True if any overlaps [lo, hi]."""
-    i = bisect.bisect_right(intervals, (hi, 1 << 128)) - 1  # last interval with start <= hi
-    return i >= 0 and intervals[i][1] >= lo
-
-
 def _sortkey(cidr: str) -> tuple[int, int]:
     net = ipaddress.ip_network(cidr, strict=False)
     return (net.version, int(net.network_address))
 
 
+def _prefix(cidr: str):
+    try:
+        net = ipaddress.ip_network(cidr.strip(), strict=False)
+    except ValueError:
+        return None
+    return net.version, int(net.network_address), int(net.broadcast_address)
+
+
 def collect() -> list[dict] | None:
     raw = {name: _fetch(url) for name, url in SOURCES.items()}
-    if not raw["apple_relay"] or not (raw["cf_geofeed"] or raw["cf_proxy_v4"]):
-        print("⚠  required source(s) missing — keeping previous output", file=sys.stderr)
+    # All four sources are required for the full classification; a missing/failed source
+    # keeps the previously committed output (no partial overwrite).
+    missing = [k for k, v in raw.items() if v is None]
+    if missing:
+        print(f"⚠  required source(s) unavailable {missing} — keeping previous output", file=sys.stderr)
         return None
 
-    apple = _geofeed_rows(raw["apple_relay"])                       # (cidr, cc)
-    cf_cidrs = _cidr_lines(raw["cf_proxy_v4"] or "") + _cidr_lines(raw["cf_proxy_v6"] or "")
-    cf_cidrs += [c for c, _ in _geofeed_rows(raw["cf_geofeed"] or "")]
-    cf_iv = RangeSet.of(cf_cidrs).iv                                # for fast membership
-    apple_rs = RangeSet.of(c for c, _ in apple)
-    cf_proxy_rs = RangeSet.of(_cidr_lines(raw["cf_proxy_v4"] or "") + _cidr_lines(raw["cf_proxy_v6"] or ""))
+    apple = _geofeed_rows(raw["apple_relay"])          # (cidr, cc)
+    geo = _geofeed_rows(raw["cf_geofeed"])             # (cidr, cc)
+    cf_proxy = _cidr_lines(raw["cf_proxy_v4"]) + _cidr_lines(raw["cf_proxy_v6"])
+    if not apple or not geo or not cf_proxy:
+        print("⚠  a source parsed to zero rows — keeping previous output", file=sys.stderr)
+        return None
 
-    # Classify each Apple prefix by whether it overlaps Cloudflare's ranges, keeping its
-    # country; collapse per (class, country, version) so contiguous blocks merge.
+    cf_all = RangeSet.of(c for c, _ in geo) | RangeSet.of(cf_proxy)     # A ∪ C
+    b_all = RangeSet.of(c for c, _ in apple)                           # B
+    cf_ends = {v: [e for _, e in cf_all.iv[v]] for v in (4, 6)}
+    b_ends = {v: [e for _, e in b_all.iv[v]] for v in (4, 6)}
+
     groups: dict[tuple, list[tuple[int, int]]] = defaultdict(list)
+
+    # Apple: split each prefix at the Cloudflare boundary, keeping Apple's country.
     for cidr, cc in apple:
-        try:
-            net = ipaddress.ip_network(cidr, strict=False)
-        except ValueError:
+        pfx = _prefix(cidr)
+        if pfx is None:
             continue
-        v = net.version
-        lo, hi = int(net.network_address), int(net.broadcast_address)
-        cls = "CF_APPLE_RELAY" if _overlaps(cf_iv[v], lo, hi) else "APPLE_PRIVATE_RELAY"
-        groups[(cls, cc, v)].append((lo, hi))
+        v, lo, hi = pfx
+        inside, outside = _split(lo, hi, cf_all.iv[v], cf_ends[v])
+        groups[("CF_APPLE_RELAY", cc, v)].extend(inside)
+        groups[("APPLE_PRIVATE_RELAY", cc, v)].extend(outside)
+
+    # CF geofeed residual: A − B, keeping the geofeed country.
+    for cidr, cc in geo:
+        pfx = _prefix(cidr)
+        if pfx is None:
+            continue
+        v, lo, hi = pfx
+        _, outside = _split(lo, hi, b_all.iv[v], b_ends[v])
+        groups[("CF_GEOFEED_RESIDUAL", cc, v)].extend(outside)
+
+    # CF_RESIDUAL: C − B (unchanged meaning, country "").
+    for cidr in cf_proxy:
+        pfx = _prefix(cidr)
+        if pfx is None:
+            continue
+        v, lo, hi = pfx
+        _, outside = _split(lo, hi, b_all.iv[v], b_ends[v])
+        groups[("CF_RESIDUAL", "", v)].extend(outside)
 
     rows: list[dict] = []
     for (cls, cc, v), ivs in groups.items():
         fam = ipaddress.IPv4Address if v == 4 else ipaddress.IPv6Address
-        src = "apple_relay+cloudflare" if cls == "CF_APPLE_RELAY" else "apple_relay"
         for lo, hi in RangeSet._norm(ivs):
             for net in ipaddress.summarize_address_range(fam(lo), fam(hi)):
                 rows.append({"cidr": str(net), "class": cls, "country": cc,
-                             "ip_version": f"v{v}", "source": src})
-
-    # CF_RESIDUAL: Cloudflare's own published proxy/edge ranges, minus Apple (small list).
-    for v in (4, 6):
-        for net in (cf_proxy_rs - apple_rs).cidrs(v):
-            rows.append({"cidr": str(net), "class": "CF_RESIDUAL", "country": "",
-                         "ip_version": f"v{v}", "source": "cloudflare_ips"})
-
+                             "ip_version": f"v{v}", "source": SOURCE_LABEL[cls]})
     rows.sort(key=lambda r: (r["class"], r["ip_version"], _sortkey(r["cidr"])))
     return rows
+
 
 
 def write_rows(path: Path, rows: list[dict]) -> None:
@@ -222,7 +270,6 @@ def main() -> None:
     if rows is None:
         sys.exit(2)  # sources unavailable; caller keeps the committed files
     kr = [r for r in rows if r["country"] == "KR"]
-    from collections import Counter
     by_class = Counter(r["class"] for r in rows)
     print(f"🛰  {len(rows)} ranges ({dict(by_class)}); {len(kr)} KR")
     if args.dry_run:

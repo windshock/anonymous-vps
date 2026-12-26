@@ -139,8 +139,9 @@ stable interface — treat it as an API:
   - `incident-iocs.csv` → an exact `/32` from public incident reporting; keep it at `/32` and do not
     generalize to its CIDR.
   - `privacy-egress.csv` → the IP is a **shared / privacy egress** (`APPLE_PRIVATE_RELAY`,
-    `CF_APPLE_RELAY`, or `CF_RESIDUAL`), not the requester — context only, never block. `CF − Apple`
-    is **not** WARP; see [docs/relay/cloudflare.md](docs/relay/cloudflare.md).
+    `CF_APPLE_RELAY`, `CF_RESIDUAL`, or `CF_GEOFEED_RESIDUAL`), not the requester — context only,
+    never block. `CF_GEOFEED_RESIDUAL` (`CF geofeed − Apple`) is an analysis candidate, **not**
+    WARP; see [docs/relay/cloudflare.md](docs/relay/cloudflare.md).
 
 ## Location Context
 

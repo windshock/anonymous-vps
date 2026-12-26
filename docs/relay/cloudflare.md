@@ -23,19 +23,31 @@ collapsed per `(class, country)`.
 
 ## Classes
 
-| class | definition | meaning |
-|---|---|---|
-| `APPLE_PRIVATE_RELAY` | an Apple-listed egress range **not** inside Cloudflare's ranges | genuine shared egress — many users exit here |
-| `CF_APPLE_RELAY` | an Apple-listed egress range that **is** inside Cloudflare's ranges | Apple's Private Relay second hop partly runs on Cloudflare |
-| `CF_RESIDUAL` | Cloudflare's own published proxy/edge CIDRs, minus Apple's list | Cloudflare edge — **mostly inbound CDN, not egress** (see caveats) |
+Let `CF_ALL = A ∪ C` (Cloudflare geofeed ∪ Cloudflare's own proxy ranges).
+
+| class | operation | country | meaning |
+|---|---|---|---|
+| `APPLE_PRIVATE_RELAY` | `B − CF_ALL` | Apple | Apple egress not inside Cloudflare — genuine shared egress |
+| `CF_APPLE_RELAY` | `B ∩ CF_ALL` | Apple | Apple's Private Relay second hop that runs on Cloudflare |
+| `CF_RESIDUAL` | `C − B` | — | Cloudflare's own published proxy/edge ranges, minus Apple |
+| `CF_GEOFEED_RESIDUAL` | `A − B` | geofeed | Cloudflare geofeed minus Apple — country-tagged analysis candidate |
+
+An Apple range that only **partially** overlaps Cloudflare is split at the exact boundary (an
+Apple `/24` half-inside Cloudflare yields a `/25` `CF_APPLE_RELAY` + a `/25` `APPLE_PRIVATE_RELAY`),
+not attributed whole to Cloudflare. `CF_RESIDUAL` (Cloudflare's small published proxy set) and
+`CF_GEOFEED_RESIDUAL` (the full geofeed) have different sources/meaning and **may overlap** — they
+are kept separate, not de-duplicated. Invariants held at build: `CF_APPLE_RELAY ∩ APPLE_PRIVATE_RELAY
+= ∅`, `CF_APPLE_RELAY ∪ APPLE_PRIVATE_RELAY = B`, `CF_GEOFEED_RESIDUAL ⊆ A`, and both residuals are
+disjoint from `B`.
 
 ## Caveats — read before using
 
 - **`CF − Apple` is NOT WARP.** Cloudflare's edge IPs serve many products; most of that range is
   **inbound CDN / reverse proxy** (clients → Cloudflare → origin), not an egress a requester
-  borrows. We label Cloudflare's *own published* ranges `CF_RESIDUAL` and do **not** assert they
-  are egress. Cloudflare WARP (consumer VPN) egress is **not** in any of these public lists; a
-  `CF_WARP_CANDIDATE` verdict would require behavioural observation and is left to the consumer.
+  borrows. `CF_GEOFEED_RESIDUAL` (`A − B`) is only an **analysis candidate** — "Cloudflare geofeed
+  with the Apple-confirmed ranges removed" — and is **not** asserted to be WARP or even egress.
+  Cloudflare WARP (consumer VPN) egress is **not** in any of these public lists; a WARP verdict
+  requires behavioural observation and is left to the consumer.
 - **Cloudflare Workers** are identified by a `CF-Worker` request header on a trusted path, not by
   IP — also out of scope for these lists.
 - **Geolocation is self-reported** by the vendor feeds and can be wrong or anycast (e.g. `AQ`
