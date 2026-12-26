@@ -33,8 +33,10 @@ The repository is intentionally detection-first:
 This repository does not label all VPS providers as malicious. It keeps **four
 separate evidence layers** so that one fact never silently implies another, plus separate context
 sets for relay egress (Globalping, Check-Host, relay UAs — see
-[Relay Egress Context](#relay-egress-context-globalping-check-host-relay-user-agents)) and
-residential-proxy exits (the internal [`services/resi-proxy/`](services/resi-proxy/) service):
+[Relay Egress Context](#relay-egress-context-globalping-check-host-relay-user-agents)),
+residential-proxy exits (the internal [`services/resi-proxy/`](services/resi-proxy/) service), and
+privacy / shared egress (Cloudflare + Apple iCloud Private Relay — see
+[docs/relay/cloudflare.md](docs/relay/cloudflare.md)):
 
 1. **provider inventory** — crypto-friendly and/or privacy-focused hosting kept for
    context and hunting. Cryptocurrency payment support alone can qualify a provider
@@ -100,7 +102,8 @@ stable interface — treat it as an API:
 - **Consumed artifacts:** `generated/detection/provider-ranges.csv`,
   `generated/detection/high-risk-cidrs.csv`, `generated/detection/incident-iocs.csv`,
   `data/relay/globalping-egress.csv`, `data/relay/checkhost-egress.csv`,
-  `queries/manual/relay-ua-signatures.csv`.
+  `queries/manual/relay-ua-signatures.csv`, `generated/context/privacy-egress.csv`
+  (+ `…-kr.csv`).
 - **Stability:** columns are **append-only** (new columns are added at the end; existing column
   names and meanings do not change). Breaking changes are announced before they land. Parse by
   **header name**, not column position, with an RFC 4180 CSV reader — several fields (`org`,
@@ -109,6 +112,7 @@ stable interface — treat it as an API:
 - **Refresh cadence (UTC):** detection CSVs weekly (Mon 00:17, `update-asn.yml`; provider
   discovery feeds in Wed 02:15, `discover-providers.yml`); `globalping-egress.csv` every 2 hours
   (`globalping-egress.yml`); `checkhost-egress.csv` daily (03:23, `checkhost-egress.yml`);
+  `privacy-egress.csv` daily (04:47, `privacy-egress.yml`);
   `relay-ua-signatures.csv` is hand-maintained (changes on commit, no schedule). All committed to
   `main` by Actions.
 - **Scope boundary (charter).** The committed data here is **anonymous / crypto-friendly VPS
@@ -134,6 +138,9 @@ stable interface — treat it as an API:
     deliberately **excluded** to avoid false positives.
   - `incident-iocs.csv` → an exact `/32` from public incident reporting; keep it at `/32` and do not
     generalize to its CIDR.
+  - `privacy-egress.csv` → the IP is a **shared / privacy egress** (`APPLE_PRIVATE_RELAY`,
+    `CF_APPLE_RELAY`, or `CF_RESIDUAL`), not the requester — context only, never block. `CF − Apple`
+    is **not** WARP; see [docs/relay/cloudflare.md](docs/relay/cloudflare.md).
 
 ## Location Context
 
@@ -327,6 +334,7 @@ Scheduled workflows (`.github/workflows/`):
 | `discover-providers.yml` | weekly, Wed 02:15 UTC | collect provider candidates into `generated/candidates/` (reviewed by a person) |
 | `globalping-egress.yml` | every 2 hours | rolling refresh of `data/relay/globalping-egress.csv` |
 | `checkhost-egress.yml` | daily, 03:23 UTC | snapshot of `data/relay/checkhost-egress.csv` from the Check-Host node directory |
+| `privacy-egress.yml` | daily, 04:47 UTC | refresh `generated/context/privacy-egress.csv` (+ KR) from the Cloudflare geofeed and Apple Private Relay lists |
 
 The relay-egress collectors are separate from `pipeline.py`:
 
