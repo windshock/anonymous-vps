@@ -1,42 +1,30 @@
 # Anonymous VPS Intelligence
 
-A curated defensive repository for tracking infrastructure attackers use as a source address:
-anonymous or crypto-friendly VPS / hosting that appears in public incident reporting, public relay
-networks that let anyone send traffic from someone else's IP, and residential-proxy exits.
+Identify the infrastructure behind a source IP in an access log. This project tracks
+anonymous and crypto-friendly hosting, public measurement relays, residential proxy exits,
+and privacy services. It publishes versioned data for security teams and log analysis tools.
 
-> **What's new (2026-12)**
-> - New **relay-egress context**: public relay networks let anyone send traffic from someone
->   else's IP. `data/relay/globalping-egress.csv` (Globalping, every 2 h) and
->   `data/relay/checkhost-egress.csv` (Check-Host, daily) record observed node egress IPs, and
->   `queries/manual/relay-ua-signatures.csv` lists server-side URL-fetcher User-Agents. Context
->   only — the relay host is not the requester, so these never enter detection outputs.
-> - New **residential-proxy exit context**: the internal `services/resi-proxy/` service serves
->   in-memory IP lookups for the Layer3 Intel residential-proxy feed (context only, never a block
->   list). Its 1.69 GB daily feed and API key never enter git — only the service code does.
-> - A **downstream data contract** pins the consumed artifacts (schemas, cadence, scope) for other
->   projects that pull from `main`.
->
-> **2026-08**
-> - Data model now keeps **four separate evidence layers** (provider inventory · ASN relationship · CIDR location context · incident/high-risk detection) — crypto payment alone qualifies a provider for inventory, never for detection.
-> - New **CIDR location-context** layer + isolated artifact `generated/context/kr-localized-cidrs.csv`, **DB-driven**: tracked-ASN ranges are intersected with the GeoLite2 country DB to extract KR-geolocated ranges objectively (no hand-picking). Deliberately kept out of every detection output.
-> - Provider identity corrected: **Datacamp Limited** (`datacamp.co.uk`, owns AS212238) is separated from the crypto-payment `coin-host` provider record; verified `coin-host` and `evoxt` added with no ASN.
-> - Tooling: validator split into focused modules + an offline `pytest` harness (dev-only; runtime stays dependency-free); pipeline `--dry-run` now writes nothing.
->
-> Full details in [CHANGELOG.md](CHANGELOG.md).
+**An IP match describes infrastructure.** A single address can serve many users. Check the
+observation time and request behavior before attributing activity or taking action.
 
-The repository is intentionally detection-first:
+## Choose a dataset
 
-- `provider inventory` is kept for context and hunting
-- `incident IOC` stays at `/32` when evidence is narrow
-- `high-risk CIDR` is only promoted when range-level generalization is justified
+| Question | Start here | What a match tells you |
+|---|---|---|
+| Has this exact IP appeared in an incident? | [Incident IOCs](generated/detection/incident-iocs.csv) | Evidence for the listed IP and incident |
+| Is there evidence for a wider range? | [High-risk CIDRs](generated/detection/high-risk-cidrs.csv) | The range passed the [promotion policy](#conservative-promotion-rules) |
+| Is the IP in a tracked hosting network? | [Provider ranges](generated/detection/provider-ranges.csv) | A provider and ASN association for investigation |
+| Could a public probe have sent the request? | [Globalping](data/relay/globalping-egress.csv) · [Check-Host](data/relay/checkhost-egress.csv) | An observed probe exit at a recorded time |
+| Does the IP fall in Apple or Cloudflare ranges? | [Global CSV](generated/context/privacy-egress.csv) · [KR subset](generated/context/privacy-egress-kr.csv) | One or more range labels, explained [below](#privacy-and-shared-egress) |
+| Which source lists contain the IP? | [IPv4 and IPv6 membership](generated/context/privacy-membership-v1.csv.gz) | Independent membership in four source lists, including AS13335 |
+| Has a residential proxy feed observed the IP? | [Residential proxy service](services/resi-proxy/) | A lookup against a separately provisioned feed. The repository contains the service code only. |
 
-This repository does not label all VPS providers as malicious. It keeps **four
-separate evidence layers** so that one fact never silently implies another, plus separate context
-sets for relay egress (Globalping, Check-Host, relay UAs — see
-[Relay Egress Context](#relay-egress-context-globalping-check-host-relay-user-agents)),
-residential-proxy exits (the internal [`services/resi-proxy/`](services/resi-proxy/) service), and
-privacy / shared egress (Cloudflare + Apple iCloud Private Relay — see
-[docs/relay/cloudflare.md](docs/relay/cloudflare.md)):
+For automated ingestion, start with the [downstream data contract](#downstream-data-contract).
+See the [changelog](CHANGELOG.md) for release history.
+
+## Evidence model
+
+The hosting inventory keeps four kinds of evidence separate:
 
 1. **provider inventory** — crypto-friendly and/or privacy-focused hosting kept for
    context and hunting. Cryptocurrency payment support alone can qualify a provider
@@ -70,6 +58,7 @@ Generated outputs:
 - `generated/detection/high-risk-cidrs.csv`
 - `generated/detection/incident-iocs.csv`
 - `generated/context/kr-localized-cidrs.csv`
+- [Privacy and shared egress artifacts](#privacy-and-shared-egress) in `generated/context/`
 - `generated/legacy/providers-bridge.csv`
 - `data/vps-providers.csv`
 - `data/ip-ranges/known-providers.csv`
@@ -81,8 +70,8 @@ The `*.yml` files are stored as JSON-compatible YAML so the scripts can parse th
 Primary detection inputs:
 
 - `generated/detection/incident-iocs.csv`
-  - exact IPs from public incident reporting
-  - safest starting point for blocking or high-confidence alerting
+  - exact IPs from public reports or documented first-party observations
+  - review the incident date and evidence before using an IP in an alert or enforcement rule
 - `generated/detection/high-risk-cidrs.csv`
   - generalized CIDRs that cleared the repo's conservative policy
   - intended for broader detection once range-level evidence exists
@@ -96,8 +85,8 @@ Context / hunting input:
 
 ## Downstream Data Contract
 
-Other projects consume these artifacts directly from GitHub `main` (raw). The following is a
-stable interface — treat it as an API:
+For a reproducible analysis, resolve `main` to a commit SHA once. Fetch all related files from
+that revision and record the SHA with your results. The following paths form the public interface:
 
 - **Consumed artifacts:** `generated/detection/provider-ranges.csv`,
   `generated/detection/high-risk-cidrs.csv`, `generated/detection/incident-iocs.csv`,
@@ -114,35 +103,53 @@ stable interface — treat it as an API:
   discovery feeds in Wed 02:15, `discover-providers.yml`); `globalping-egress.csv` every 2 hours
   (`globalping-egress.yml`); `checkhost-egress.csv` daily (03:23, `checkhost-egress.yml`);
   `privacy-egress.csv` daily (04:47, `privacy-egress.yml`);
-  `relay-ua-signatures.csv` is hand-maintained (changes on commit, no schedule). All committed to
-  `main` by Actions.
-- **Scope boundary (charter).** The committed data here is **anonymous / crypto-friendly VPS
-  ranges** and the **public relay-egress** sets (Globalping, Check-Host, and relay User-Agent
-  signatures). Mainstream-cloud public ranges (AWS, Oracle, Alibaba, GCP, Azure, Cloudflare) are
-  out of scope. The **residential-proxy exit** context is provided by the internal
-  `services/resi-proxy/` service (Layer3 feed): its 1.69 GB daily feed and API key are **never
-  committed** — loaded in-memory on the cluster — so no bulk/paid data lands in this public repo.
-  Like relay-egress, residential-proxy is **context only, never a block list**.
+  `relay-ua-signatures.csv` is maintained by hand.
+- **Scope.** General cloud hosting inventories are outside this project's scope. Cloudflare
+  ranges and AS13335 announcements are included specifically for privacy and network context.
+  The [residential proxy service](services/resi-proxy/) keeps its Layer3 feed and API key outside Git.
 - **Meaning of a match, for actor classification:**
   - `provider-ranges.csv` → the egress IP is in an anonymous/crypto-friendly **hosting/VPS** range
     (datacenter egress). It is not a claim that the host is a VPN, nor a malicious verdict on its
     own. Filter to `status=provider_verified` for higher precision (`candidate` is lower-confidence).
-  - `globalping-egress.csv` / `checkhost-egress.csv` → the IP is a **relay/measurement egress**, not
-    the requester. `network_type` (`eyeball`/`datacenter`) describes the relay host's link, **not**
-    the actor — an `eyeball` match must not be read as "the requester is on a home line." Context
-    only; never block on it. (Check-Host nodes are server-hosted, so their `network_type` is
-    `datacenter`, and `network`/`measurement_id` are empty.)
-  - `relay-ua-signatures.csv` → the request arrived through a public server-side URL fetcher
-    identified by its User-Agent (`ua_pattern`, `service`, `notes`, `confidence`). Use with the
-    `confidence` column; `low` entries (e.g. generic `libwww-perl`) need corroboration. Benign
-    link-preview / headless-render crawlers (e.g. `facebookexternalhit`, `HeadlessChrome`) are
-    deliberately **excluded** to avoid false positives.
-  - `incident-iocs.csv` → an exact `/32` from public incident reporting; keep it at `/32` and do not
-    generalize to its CIDR.
-  - `privacy-egress.csv` → the IP is a **shared / privacy egress** (`APPLE_PRIVATE_RELAY`,
-    `CF_APPLE_RELAY`, `CF_RESIDUAL`, or `CF_GEOFEED_RESIDUAL`), not the requester — context only,
-    never block. `CF_GEOFEED_RESIDUAL` (`CF geofeed − Apple`) is an analysis candidate, **not**
-    WARP; see [docs/relay/cloudflare.md](docs/relay/cloudflare.md).
+  - `globalping-egress.csv` / `checkhost-egress.csv` → a probe used the address at the observation
+    time. `network_type` describes the probe's connection. The requester may be elsewhere.
+    Check-Host nodes use `datacenter` and leave `network` and `measurement_id` empty.
+  - `relay-ua-signatures.csv` → a User-Agent pattern matched. Use the `confidence` column and
+    corroborate generic patterns such as `libwww-perl` with additional request evidence.
+  - `incident-iocs.csv` → an exact incident IP. Keep the evidence scoped to the recorded address.
+  - `privacy-egress.csv` → see the range definitions below.
+
+## Privacy and shared egress
+
+The [daily workflow](.github/workflows/privacy-egress.yml) builds IPv4 and IPv6 ranges from
+**A** (Cloudflare geofeed), **B** (Apple iCloud Private Relay), **C** (Cloudflare proxy ranges)
+and **D** (AS13335 announcements from RIPEstat).
+
+| Label | Address set | Interpretation |
+|---|---|---|
+| `APPLE_PRIVATE_RELAY` | B − (A ∪ C) | Apple lists this range outside the two Cloudflare lists |
+| `CF_APPLE_RELAY` | B ∩ (A ∪ C) | Apple and at least one Cloudflare list cover the address |
+| `CF_GEOFEED_RESIDUAL` | A − B | Cloudflare geofeed coverage outside Apple's list |
+| `CF_RESIDUAL` | C − B | Cloudflare proxy coverage outside Apple's list, including CDN infrastructure |
+
+Keep **all** matching labels. An IP in both A and C but outside B has both residual labels.
+Neither label confirms WARP or Workers use. Consumers such as ML-X combine this context with
+their own request logs. See [classification limits](docs/relay/cloudflare.md).
+
+The KR file includes rows tagged `country=KR`. Cloudflare proxy ranges have no country tag,
+so use the global file for complete matching. AS13335 is available through membership only.
+
+### Verify a snapshot
+
+1. Fetch the [manifest](generated/context/privacy-manifest-v1.json), [status](generated/context/privacy-status-v1.json)
+   and required artifacts from the same commit. Verify each artifact's SHA-256 against the manifest.
+2. For [membership](generated/context/privacy-membership-v1.csv.gz), also compare the SHA-256 of the
+   decompressed CSV with `dataset_version`. Preserve overlapping sources when building a local index.
+3. Check that `manifest_sha256` in status matches the manifest. Assess freshness using the oldest
+   source `last_success_at_utc`. If status is unavailable or invalid, use the manifest's source
+   fetch times. A successful check can leave the dataset unchanged.
+
+The [v1 contract](docs/contracts/privacy-egress-v1.md) defines the schemas and compatibility rules.
 
 ## Location Context
 
@@ -336,7 +343,7 @@ Scheduled workflows (`.github/workflows/`):
 | `discover-providers.yml` | weekly, Wed 02:15 UTC | collect provider candidates into `generated/candidates/` (reviewed by a person) |
 | `globalping-egress.yml` | every 2 hours | rolling refresh of `data/relay/globalping-egress.csv` |
 | `checkhost-egress.yml` | daily, 03:23 UTC | snapshot of `data/relay/checkhost-egress.csv` from the Check-Host node directory |
-| `privacy-egress.yml` | daily, 04:47 UTC | refresh `generated/context/privacy-egress.csv` (+ KR) from the Cloudflare geofeed and Apple Private Relay lists |
+| [privacy-egress.yml](.github/workflows/privacy-egress.yml) | daily, 04:47 UTC | Check Cloudflare, Apple and RIPEstat sources, publish status and refresh changed classifications, membership and manifest |
 
 The relay-egress collectors are separate from `pipeline.py`:
 
