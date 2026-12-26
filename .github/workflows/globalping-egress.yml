@@ -39,12 +39,15 @@ jobs:
           GLOBALPING_TOKEN: ${{ secrets.GLOBALPING_TOKEN }}
         run: |
           # exit 0 = ok; 2 = rate limit (partial results written); 3 = API forbade
-          # this runner's egress IP (transient on shared CI IPs — next run differs).
-          # Tolerate 2 and 3 so a blocked-IP run does not fail the workflow.
+          # this runner's egress IP (transient on shared CI IPs — next run differs);
+          # 4 = every fallback target was refused (e.g. all blacklisted) — previous
+          # data kept. Tolerate 2/3/4 so a transient block does not fail the workflow.
           python3 scripts/collect_globalping_egress.py || {
             code=$?
             if [ "$code" -eq 3 ]; then
               echo "::warning::Globalping forbade this runner's egress IP; skipped this run."
+            elif [ "$code" -eq 4 ]; then
+              echo "::warning::Globalping refused every fallback target; kept previous data (see log)."
             elif [ "$code" -ne 2 ]; then
               exit "$code"
             fi

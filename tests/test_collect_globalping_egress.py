@@ -8,8 +8,11 @@ rows are context and must never leak into detection outputs.
 from __future__ import annotations
 
 import csv
+import sys
 from collections import Counter
 from pathlib import Path
+
+import pytest
 
 import collect_globalping_egress as gp
 
@@ -58,11 +61,17 @@ def test_batch_locations_respects_cap_and_splits_large_groups():
     assert covered == groups
 
 
-def test_parse_trace_ip():
-    body = "fl=123\nh=1.1.1.1\nip=121.141.126.21\nts=1\nloc=KR\n"
-    assert gp.parse_trace_ip(body) == "121.141.126.21"
-    assert gp.parse_trace_ip("") is None
-    assert gp.parse_trace_ip(None) is None
+def test_parse_ip_trace_and_plain_bodies():
+    # Cloudflare trace body: take the ip= line, not the h= host line.
+    trace = "fl=123\nh=1.1.1.1\nip=121.141.126.21\nts=1\nloc=KR\n"
+    assert gp.parse_ip(trace) == "121.141.126.21"
+    # Plain IP-echo bodies (checkip/ipify) return just the address.
+    assert gp.parse_ip("203.0.113.7\n") == "203.0.113.7"
+    assert gp.parse_ip("2001:db8::1") == "2001:db8::1"
+    # Non-IP / empty bodies yield nothing (HTML error pages are ignored).
+    assert gp.parse_ip("<html>blocked</html>") is None
+    assert gp.parse_ip("") is None
+    assert gp.parse_ip(None) is None
 
 
 def test_rows_from_measurement_skips_failed_results():
@@ -80,12 +89,13 @@ def test_rows_from_measurement_skips_failed_results():
             },
         ],
     }
-    rows = gp.rows_from_measurement(measurement, "2026-12-16T00:00:00Z")
+    src = gp.source_label("https://1.1.1.1/cdn-cgi/trace")
+    rows = gp.rows_from_measurement(measurement, "2026-12-16T00:00:00Z", src)
     assert rows == [
         {
             "ip": "121.141.126.21", "asn": "AS4766", "network": "Korea Telecom", "country": "KR",
             "city": "Seoul", "network_type": "eyeball", "adopted_by": "Royna2544",
-            "observed_at": "2026-12-16T00:00:00Z", "measurement_id": "m1", "source": gp.SOURCE,
+            "observed_at": "2026-12-16T00:00:00Z", "measurement_id": "m1", "source": src,
         }
     ]
 
@@ -137,6 +147,71 @@ def test_relay_egress_ips_stay_out_of_detection_outputs():
         text = path.read_text(encoding="utf-8")
         leaked = [ip for ip in relay_ips if f"'{ip}'" in text or f'"{ip}"' in text or f"{ip}," in text]
         assert not leaked, f"relay-egress IPs leaked into {path.relative_to(ROOT)}: {leaked[:3]}"
+
+
+def _fake_api(reject: set[str]):
+    """Fake gp._request: GET /probes -> one eyeball probe; POST /measurements ->
+    refuse targets in `reject` (as the API does for a blacklisted target), else
+    accept; GET /measurements/<id> -> a finished measurement with one IP."""
+    probe = {"location": {"country": "KR", "city": "Seoul", "asn": 4766}, "tags": ["eyeball-network"]}
+    measurement = {
+        "id": "m1", "status": "finished",
+        "results": [{
+            "probe": {"asn": 4766, "network": "KT", "country": "KR", "city": "Seoul",
+                      "tags": ["eyeball-network"]},
+            "result": {"rawBody": "203.0.113.7\n"},   # plain IP-echo body
+        }],
+    }
+
+    def fake(method, url, token, body=None):
+        if url.endswith("/probes"):
+            return [probe]
+        if method == "POST" and url.endswith("/measurements"):
+            if body["target"] in reject:
+                raise gp.TargetRejected('{"type":"validation_error","target":"blacklisted"}')
+            return {"id": "m1", "target": body["target"]}
+        if method == "GET" and "/measurements/" in url:
+            return measurement
+        raise AssertionError(f"unexpected API call {method} {url}")
+
+    return fake
+
+
+def test_falls_through_to_next_target_on_rejection(tmp_path, monkeypatch):
+    out = tmp_path / "globalping-egress.csv"
+    monkeypatch.setattr(gp, "OUT_FILE", out)
+    monkeypatch.setattr(gp, "_request", _fake_api({"checkip.amazonaws.com"}))  # 1st target refused
+    monkeypatch.setattr(gp.time, "sleep", lambda *_: None)
+    monkeypatch.setattr(sys, "argv", ["collect"])
+    gp.main()                                                 # succeeds via the 2nd target (exit 0)
+    rows = list(csv.DictReader(out.open(newline="", encoding="utf-8")))
+    assert rows and rows[0]["ip"] == "203.0.113.7"
+    assert {r["source"] for r in rows} == {gp.source_label("https://api.ipify.org/")}
+
+
+def test_all_targets_rejected_warns_and_exits_4(tmp_path, monkeypatch):
+    out = tmp_path / "globalping-egress.csv"
+    monkeypatch.setattr(gp, "OUT_FILE", out)
+    monkeypatch.setattr(gp, "_request", _fake_api({t["target"] for t in gp.TARGETS}))  # all refused
+    monkeypatch.setattr(gp.time, "sleep", lambda *_: None)
+    monkeypatch.setattr(sys, "argv", ["collect"])
+    with pytest.raises(SystemExit) as exc:
+        gp.main()
+    assert exc.value.code == 4                                # tolerated by the workflow, not a failure
+    assert out.exists() and list(csv.DictReader(out.open(newline="", encoding="utf-8"))) == []
+
+
+def test_request_maps_400_to_target_rejected(monkeypatch):
+    import io
+    import urllib.error
+
+    def boom(req, timeout=0):
+        raise urllib.error.HTTPError(req.full_url, 400, "Bad Request", {},
+                                     io.BytesIO(b'{"target":"blacklisted"}'))
+
+    monkeypatch.setattr(gp.urllib.request, "urlopen", boom)
+    with pytest.raises(gp.TargetRejected):
+        gp._request("POST", f"{gp.API}/measurements", None, {"type": "http"})
 
 
 def test_manual_rules_match_probe_user_agent():

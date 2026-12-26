@@ -6,9 +6,10 @@ Globalping (https://globalping.io, run by jsDelivr) lets anyone send GET / HEAD 
 OPTIONS HTTP requests from thousands of volunteer-hosted probes, many of them on
 residential (eyeball) lines. Traffic leaves from the probe host's own public IP,
 so a requester can borrow those IPs as egress. The probe list API does not expose
-IPs, so this script observes them: it runs HTTP measurements from every probe to
-Cloudflare's trace endpoint (https://1.1.1.1/cdn-cgi/trace) and records the
-`ip=` the endpoint saw.
+IPs, so this script observes them: it runs an HTTP measurement from every probe
+to an IP-echo endpoint and records the egress IP the endpoint reported. It tries
+a short list of endpoints in order and falls through to the next if Globalping
+refuses to measure one (e.g. HTTP 400 "blacklisted address or domain").
 
 The output is relay-egress context. It is NOT an attacker list: the volunteer who
 hosts a probe is not the requester, residential IPs are dynamic, and the rows are
@@ -29,6 +30,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import ipaddress
 import json
 import os
 import sys
@@ -43,9 +45,20 @@ from data_model import ROOT
 
 API = "https://api.globalping.io/v1"
 OUT_FILE = ROOT / "data" / "relay" / "globalping-egress.csv"
-TRACE_TARGET = "1.1.1.1"
-TRACE_PATH = "/cdn-cgi/trace"
-SOURCE = "globalping http measurement -> https://1.1.1.1/cdn-cgi/trace"
+# Ordered IP-echo fallback. Each run uses the first target Globalping agrees to
+# measure, then sticks with it for the whole run. Targets 1-2 are path-less, so
+# they stay unaffected by Globalping #957 (which will require auth for HTTP
+# measurements that carry a path/query/headers); 3-4 use Cloudflare's trace path.
+TARGETS = [
+    {"target": "checkip.amazonaws.com", "path": "/",              "url": "https://checkip.amazonaws.com/"},
+    {"target": "api.ipify.org",         "path": "/",              "url": "https://api.ipify.org/"},
+    {"target": "1.1.1.1",               "path": "/cdn-cgi/trace", "url": "https://1.1.1.1/cdn-cgi/trace"},
+    {"target": "www.cloudflare.com",    "path": "/cdn-cgi/trace", "url": "https://www.cloudflare.com/cdn-cgi/trace"},
+]
+
+
+def source_label(url: str) -> str:
+    return f"globalping http measurement -> {url}"
 USER_AGENT = "anonymous-vps-intel/1.0 (+https://github.com/windshock/anonymous-vps)"
 MAX_PROBES_PER_MEASUREMENT = 50  # anonymous cap; also fine for authenticated callers
 POLL_INTERVAL = 2.0
@@ -67,6 +80,16 @@ class Forbidden(Exception):
     next run usually lands on a clean IP."""
 
 
+class TargetRejected(Exception):
+    """API refused to create a measurement for this target (HTTP 400, e.g.
+    '"target" is a blacklisted address or domain'). Fall through to the next
+    target in TARGETS."""
+
+
+def _brief(exc: Exception) -> str:
+    return " ".join(str(exc).split())[:200]
+
+
 def _request(method: str, url: str, token: str | None, body: dict | None = None) -> dict:
     headers = {"User-Agent": USER_AGENT, "Accept": "application/json"}
     data = None
@@ -84,6 +107,8 @@ def _request(method: str, url: str, token: str | None, body: dict | None = None)
             raise RateLimited(exc.read().decode(errors="replace")) from exc
         if exc.code == 403:
             raise Forbidden(exc.read().decode(errors="replace")) from exc
+        if exc.code == 400:
+            raise TargetRejected(exc.read().decode(errors="replace")) from exc
         raise SystemExit(f"❌ {method} {url}: HTTP {exc.code} {exc.read().decode(errors='replace')}") from exc
 
 
@@ -165,18 +190,27 @@ def batch_locations(groups, cap: int = MAX_PROBES_PER_MEASUREMENT) -> list[list[
     return batches
 
 
-def parse_trace_ip(body: str | None) -> str | None:
-    for line in (body or "").splitlines():
-        if line.startswith("ip="):
-            return line[3:].strip() or None
+def parse_ip(body: str | None) -> str | None:
+    """Egress IP from a measurement body — a Cloudflare trace `ip=<addr>` line or
+    a plain IP-echo body (checkip/ipify return just the address). Validated with
+    `ipaddress`, so non-IP lines (HTML or error pages) are ignored."""
+    for raw in (body or "").splitlines():
+        line = raw.strip()
+        cand = line[3:].strip() if line.startswith("ip=") else line
+        if not cand:
+            continue
+        try:
+            return str(ipaddress.ip_address(cand))
+        except ValueError:
+            continue
     return None
 
 
-def rows_from_measurement(measurement: dict, observed_at: str) -> list[dict[str, str]]:
+def rows_from_measurement(measurement: dict, observed_at: str, source: str) -> list[dict[str, str]]:
     rows = []
     for result in measurement.get("results", []):
         probe, res = result["probe"], result["result"]
-        ip = parse_trace_ip(res.get("rawBody"))
+        ip = parse_ip(res.get("rawBody"))
         if not ip:
             continue
         tags = probe.get("tags", [])
@@ -191,21 +225,21 @@ def rows_from_measurement(measurement: dict, observed_at: str) -> list[dict[str,
                 "adopted_by": adopted_by(tags),
                 "observed_at": observed_at,
                 "measurement_id": measurement["id"],
-                "source": SOURCE,
+                "source": source,
             }
         )
     return rows
 
 
-def run_measurement(locations: list[dict], token: str | None) -> dict:
+def run_measurement(locations: list[dict], token: str | None, tgt: dict) -> dict:
+    request = {"method": "GET"}
+    if tgt["path"] and tgt["path"] != "/":
+        request["path"] = tgt["path"]          # 1-2 stay path-less (Globalping #957-safe)
     body = {
         "type": "http",
-        "target": TRACE_TARGET,
+        "target": tgt["target"],
         "locations": locations,
-        "measurementOptions": {
-            "protocol": "HTTPS",
-            "request": {"method": "GET", "path": TRACE_PATH},
-        },
+        "measurementOptions": {"protocol": "HTTPS", "request": request},
     }
     created = _request("POST", f"{API}/measurements", token, body)
     deadline = time.monotonic() + POLL_TIMEOUT
@@ -280,9 +314,25 @@ def main() -> None:
     observed_at = _utc(0)
     fresh: list[dict] = []
     stop_code = 0
+    used: dict | None = None          # target chosen on the first accepted measurement
     for i, batch in enumerate(batches, 1):
         try:
-            measurement = run_measurement(batch, token)
+            if used is None:
+                for tgt in TARGETS:   # first batch: take the first target the API accepts
+                    try:
+                        measurement = run_measurement(batch, token, tgt)
+                    except TargetRejected as exc:
+                        print(f"↪  {tgt['url']} refused, trying next: {_brief(exc)}", flush=True)
+                        continue
+                    used = tgt
+                    break
+                if used is None:      # every fallback target refused measurement creation
+                    print("⚠  Globalping refused every fallback target "
+                          f"({', '.join(t['url'] for t in TARGETS)}); kept previous data.", flush=True)
+                    stop_code = 4
+                    break
+            else:
+                measurement = run_measurement(batch, token, used)
         except RateLimited as exc:
             print(f"⏸  Rate limit reached after {i - 1}/{len(batches)} measurements: {exc}", flush=True)
             stop_code = 2
@@ -292,13 +342,19 @@ def main() -> None:
                   f"(transient on shared runners): {exc}", flush=True)
             stop_code = 3
             break
-        rows = rows_from_measurement(measurement, observed_at)
+        except TargetRejected as exc:
+            # The chosen target was accepted earlier, so a later refusal is unexpected: stop, keep data.
+            print(f"⚠  {used['url']} refused mid-run; kept previous data: {_brief(exc)}", flush=True)
+            stop_code = 4
+            break
+        rows = rows_from_measurement(measurement, observed_at, source_label(used["url"]))
         fresh.extend(rows)
-        print(f"   [{i}/{len(batches)}] {measurement['id']}: {len(rows)} egress IPs", flush=True)
+        print(f"   [{i}/{len(batches)}] {measurement['id']}: {len(rows)} egress IPs via {used['url']}", flush=True)
 
     rows = merge_rows(existing, fresh, _utc(args.prune_after))
     write_rows(OUT_FILE, rows)
-    print(f"✅ {len(fresh)} observed this run; {len(rows)} rows -> {OUT_FILE}", flush=True)
+    print(f"✅ {len(fresh)} observed this run via {used['url'] if used else 'none'}; "
+          f"{len(rows)} rows -> {OUT_FILE}", flush=True)
     if stop_code:
         sys.exit(stop_code)
 
