@@ -1,0 +1,162 @@
+# resi-proxy — shared residential-proxy lookup service (internal DFIRtx dev cluster).
+#
+# TEMPLATE. This is a PUBLIC repo, so internal infrastructure identifiers are NOT
+# committed: the __PLACEHOLDERS__ below (NFS server/export, worker node, registry,
+# image tag, NodePort) are filled at deploy time from a private, untracked overlay
+# (see k8s/README.md). Do not commit the real values.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: resi-proxy
+---
+# Secret created with kubectl, never from git:
+#   kubectl -n resi-proxy create secret generic resi-proxy-layer3 \
+#     --from-literal=LAYER3_INTEL_API_KEY="$(grep ^LAYER3_INTEL_API_KEY= ~/Downloads/.env | cut -d= -f2-)"
+#
+# --- Feed storage (NAS): keeps the 1.69GB feed + provider_map for the lookup server ---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: resi-proxy-feed-pv
+spec:
+  capacity: { storage: 20Gi }
+  accessModes: ["ReadWriteMany"]
+  persistentVolumeReclaimPolicy: Retain
+  mountOptions: ["nolock"]
+  nfs:
+    server: __NFS_SERVER__
+    path: __NFS_EXPORT__/resi-proxy/feed
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: resi-proxy-feed
+  namespace: resi-proxy
+spec:
+  accessModes: ["ReadWriteMany"]
+  storageClassName: ""
+  volumeName: resi-proxy-feed-pv
+  resources: { requests: { storage: 20Gi } }
+---
+# --- Shared mlx-work export: where ML-X's alert pod reads /work/intel/resi-proxy/alwayson.bloom ---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: resi-proxy-mlxwork-pv
+spec:
+  capacity: { storage: 50Gi }
+  accessModes: ["ReadWriteMany"]
+  persistentVolumeReclaimPolicy: Retain
+  mountOptions: ["nolock"]
+  nfs:
+    server: __NFS_SERVER__
+    path: __NFS_EXPORT__/mlx/mlx-mlx-work
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: resi-proxy-mlxwork
+  namespace: resi-proxy
+spec:
+  accessModes: ["ReadWriteMany"]
+  storageClassName: ""
+  volumeName: resi-proxy-mlxwork-pv
+  resources: { requests: { storage: 50Gi } }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: resi-proxy-lookup
+  namespace: resi-proxy
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: resi-proxy-lookup } }
+  strategy: { type: Recreate }
+  template:
+    metadata:
+      labels: { app: resi-proxy-lookup }
+    spec:
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - { key: kubernetes.io/hostname, operator: NotIn, values: ["__WORKER_EXCLUDE__"] }
+      containers:
+        - name: lookup
+          image: __REGISTRY__/resi-proxy-lookup:__TAG__
+          command: ["python", "/srv/app/server.py"]
+          ports: [{ containerPort: 8080 }]
+          env:
+            - { name: FEED_PATH, value: /data/feed/residential_proxies.csv.gz }
+            - { name: PROVIDER_MAP_PATH, value: /data/feed/provider_map.csv }
+          volumeMounts:
+            - { name: feed, mountPath: /data/feed, readOnly: true }
+          readinessProbe:
+            httpGet: { path: /healthz, port: 8080 }
+            initialDelaySeconds: 20
+            periodSeconds: 15
+            failureThreshold: 40      # allow minutes for the first big load
+          resources:
+            requests: { cpu: "250m", memory: "1500Mi" }
+            limits: { cpu: "2", memory: "3Gi" }
+      volumes:
+        - name: feed
+          persistentVolumeClaim: { claimName: resi-proxy-feed }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: resi-proxy-lookup
+  namespace: resi-proxy
+spec:
+  type: NodePort
+  selector: { app: resi-proxy-lookup }
+  ports:
+    - { name: http, port: 8080, targetPort: 8080, nodePort: __NODEPORT__ }
+---
+# --- Daily single-puller: pulls the feed (24h/ETag/429-safe) + rebuilds the always-on bloom.
+# During transition ML-X still owns the pull, so this safely no-ops (429 -> keep existing).
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: resi-proxy-refresh
+  namespace: resi-proxy
+spec:
+  schedule: "25 * * * *"            # hourly; guards keep it to one real pull / 24h
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      template:
+        spec:
+          restartPolicy: Never
+          affinity:
+            nodeAffinity:
+              requiredDuringSchedulingIgnoredDuringExecution:
+                nodeSelectorTerms:
+                  - matchExpressions:
+                      - { key: kubernetes.io/hostname, operator: NotIn, values: ["__WORKER_EXCLUDE__"] }
+          containers:
+            - name: refresh
+              image: __REGISTRY__/resi-proxy-lookup:__TAG__
+              command: ["python", "/srv/app/refresh.py"]
+              envFrom:
+                - secretRef: { name: resi-proxy-layer3 }
+              env:
+                - { name: FEED_PATH, value: /data/feed/residential_proxies.csv.gz }
+                - { name: PROVIDER_MAP_PATH, value: /data/feed/provider_map.csv }
+                - { name: BLOOM_OUT, value: /work/intel/resi-proxy/alwayson.bloom }
+                - { name: MIN_DAYS, value: "83" }
+                - { name: FPR, value: "0.01" }
+              volumeMounts:
+                - { name: feed, mountPath: /data/feed }
+                - { name: mlxwork, mountPath: /work }
+              resources:
+                requests: { cpu: "250m", memory: "512Mi" }
+                limits: { cpu: "2", memory: "1Gi" }
+          volumes:
+            - { name: feed, persistentVolumeClaim: { claimName: resi-proxy-feed } }
+            - { name: mlxwork, persistentVolumeClaim: { claimName: resi-proxy-mlxwork } }

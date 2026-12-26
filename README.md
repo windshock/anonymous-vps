@@ -104,12 +104,13 @@ stable interface — treat it as an API:
   (`globalping-egress.yml`); `checkhost-egress.csv` daily (03:23, `checkhost-egress.yml`);
   `relay-ua-signatures.csv` is hand-maintained (changes on commit, no schedule). All committed to
   `main` by Actions.
-- **Scope boundary (charter).** This repo owns **anonymous / crypto-friendly VPS ranges** and the
-  **public relay-egress** sets (Globalping, Check-Host, and relay User-Agent signatures) only.
-  Mainstream-cloud public ranges (AWS, Oracle, Alibaba, GCP, Azure, Cloudflare) and any
-  paid-feed-derived data (e.g. residential-proxy / always-on-exit scores) are **intentionally out
-  of scope** — this is a public repository, so license-restricted feeds must not land here.
-  Consumers source those layers themselves and combine downstream.
+- **Scope boundary (charter).** The committed data here is **anonymous / crypto-friendly VPS
+  ranges** and the **public relay-egress** sets (Globalping, Check-Host, and relay User-Agent
+  signatures). Mainstream-cloud public ranges (AWS, Oracle, Alibaba, GCP, Azure, Cloudflare) are
+  out of scope. The **residential-proxy exit** context is provided by the internal
+  `services/resi-proxy/` service (Layer3 feed): its 1.69 GB daily feed and API key are **never
+  committed** — loaded in-memory on the cluster — so no bulk/paid data lands in this public repo.
+  Like relay-egress, residential-proxy is **context only, never a block list**.
 - **Meaning of a match, for actor classification:**
   - `provider-ranges.csv` → the egress IP is in an anonymous/crypto-friendly **hosting/VPS** range
     (datacenter egress). It is not a claim that the host is a VPN, nor a malicious verdict on its
