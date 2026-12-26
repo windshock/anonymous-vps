@@ -101,7 +101,9 @@ apiVersion: batch/v1
 kind: CronJob
 metadata: { name: resi-proxy-refresh, namespace: resi-proxy }
 spec:
-  schedule: "30 7-10 * * *"          # window attempts; refresh.py guards keep it to one real pull / 24h
+  # Pull just after the vendor's daily feed regeneration (~08:13 UTC) so each pull gets the
+  # freshest feed; refresh.py's guards keep it to one real pull / 24h. (= 17:45–20:45 KST)
+  schedule: "45 8-11 * * *"
   concurrencyPolicy: Forbid
   successfulJobsHistoryLimit: 3
   failedJobsHistoryLimit: 3
@@ -139,17 +141,23 @@ spec:
               command: ["/bin/sh","-c"]
               args:
                 - |
+                  C="rclone --config /config/rclone/rclone.conf"
                   FEED=/data/feed/residential_proxies.csv.gz
+                  BLOOM=/work/intel/resi-proxy/alwayson.bloom
                   MARK=/data/feed/.drive-uploaded
                   if [ -f "$FEED" ] && { [ ! -f "$MARK" ] || [ "$FEED" -nt "$MARK" ]; }; then
-                    rclone --config /config/rclone/rclone.conf copyto "$FEED" gdrive:resi-proxy/residential_proxies.csv.gz && \
-                    echo PUBLIC_LINK: && rclone --config /config/rclone/rclone.conf link gdrive:resi-proxy/residential_proxies.csv.gz && \
+                    $C copyto "$FEED" gdrive:resi-proxy/residential_proxies.csv.gz || exit 1
+                    [ -f "$BLOOM" ] && $C copyto "$BLOOM" gdrive:resi-proxy/alwayson.bloom
+                    [ -f "$BLOOM.feed.json" ] && $C copyto "$BLOOM.feed.json" gdrive:resi-proxy/alwayson.bloom.feed.json
+                    echo PUBLIC_LINK_FEED:; $C link gdrive:resi-proxy/residential_proxies.csv.gz
+                    echo PUBLIC_LINK_BLOOM:; $C link gdrive:resi-proxy/alwayson.bloom
                     touch "$MARK"
                   else
                     echo "feed unchanged since last Drive upload; skip"
                   fi
               volumeMounts:
                 - { name: feed, mountPath: /data/feed }
+                - { name: mlxwork, mountPath: /work }
                 - { name: rclone-conf, mountPath: /config/rclone, readOnly: true }
           volumes:
             - { name: code, configMap: { name: resi-proxy-code } }

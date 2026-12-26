@@ -7,8 +7,9 @@ the Mac — the feed is pulled in-cluster.
 
 > **Status (2026-12-26):** deployed and validated end-to-end against a synthetic feed; the lookup
 > server is waiting for the first real feed. First real pull + the ML-X sha256 bloom compare run
-> at the next Layer3 window (2026-12-27, ~07:30 UTC), with ML-X's `mlx-intel-bloom` suspended
-> beforehand (see §4).
+> at the next Layer3 window — the CronJob pulls at **08:45 UTC (17:45 KST)**, just after the
+> vendor's daily ~08:13 UTC feed regeneration, so each pull gets the freshest feed. ML-X suspends
+> `mlx-intel-bloom` beforehand (see §4).
 
 ## 0. Render the template (internal values stay out of git)
 
@@ -48,8 +49,9 @@ and restart the Deployment / let the next CronJob pick it up.
 The `resi-proxy-refresh` CronJob is the single puller. At the window it: pulls the feed to
 `…/resi-proxy/feed/residential_proxies.csv.gz`, builds the always-on bloom to
 `…/mlx/mlx-mlx-work/intel/resi-proxy/alwayson.bloom` (+ `.feed.json`), and the rclone container
-mirrors the feed to Google Drive (`gdrive:resi-proxy/residential_proxies.csv.gz`, overwrite → stable
-link, constant quota). The lookup server loads the feed on its mtime poll.
+mirrors **both the feed and the bloom** to Google Drive (`gdrive:resi-proxy/residential_proxies.csv.gz`,
+`…/alwayson.bloom`, `…/alwayson.bloom.feed.json`; overwrite → stable links, constant quota). The
+lookup server loads the feed on its mtime poll.
 
 Public Drive link (one-off, after the first upload):
 
