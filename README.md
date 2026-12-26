@@ -1,15 +1,20 @@
 # Anonymous VPS Intelligence
 
 A curated defensive repository for tracking infrastructure attackers use as a source address:
-anonymous or crypto-friendly VPS / hosting that appears in public incident reporting, and public
-relay networks that let anyone send traffic from someone else's (often residential) IP.
+anonymous or crypto-friendly VPS / hosting that appears in public incident reporting, public relay
+networks that let anyone send traffic from someone else's IP, and residential-proxy exits.
 
 > **What's new (2026-12)**
-> - New **relay-egress context**: Globalping lets anyone send HTTP requests from ~5,700
->   volunteer-hosted probes, many on home lines. `data/relay/globalping-egress.csv` records each
->   probe's observed egress IP and is refreshed every 2 hours by GitHub Actions. Context only — a
->   probe host is not the requester, so these IPs never enter detection outputs.
-> - Hand-maintained User-Agent rules for Globalping traffic in `queries/manual/`.
+> - New **relay-egress context**: public relay networks let anyone send traffic from someone
+>   else's IP. `data/relay/globalping-egress.csv` (Globalping, every 2 h) and
+>   `data/relay/checkhost-egress.csv` (Check-Host, daily) record observed node egress IPs, and
+>   `queries/manual/relay-ua-signatures.csv` lists server-side URL-fetcher User-Agents. Context
+>   only — the relay host is not the requester, so these never enter detection outputs.
+> - New **residential-proxy exit context**: the internal `services/resi-proxy/` service serves
+>   in-memory IP lookups for the Layer3 Intel residential-proxy feed (context only, never a block
+>   list). Its 1.69 GB daily feed and API key never enter git — only the service code does.
+> - A **downstream data contract** pins the consumed artifacts (schemas, cadence, scope) for other
+>   projects that pull from `main`.
 >
 > **2026-08**
 > - Data model now keeps **four separate evidence layers** (provider inventory · ASN relationship · CIDR location context · incident/high-risk detection) — crypto payment alone qualifies a provider for inventory, never for detection.
@@ -26,8 +31,10 @@ The repository is intentionally detection-first:
 - `high-risk CIDR` is only promoted when range-level generalization is justified
 
 This repository does not label all VPS providers as malicious. It keeps **four
-separate evidence layers** so that one fact never silently implies another, plus a separate
-relay-egress context set (see [Relay Egress Context](#relay-egress-context-globalping)):
+separate evidence layers** so that one fact never silently implies another, plus separate context
+sets for relay egress (Globalping, Check-Host, relay UAs — see
+[Relay Egress Context](#relay-egress-context-globalping-check-host-relay-user-agents)) and
+residential-proxy exits (the internal [`services/resi-proxy/`](services/resi-proxy/) service):
 
 1. **provider inventory** — crypto-friendly and/or privacy-focused hosting kept for
    context and hunting. Cryptocurrency payment support alone can qualify a provider

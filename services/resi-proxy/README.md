@@ -55,12 +55,18 @@ Layer3 feed (api.layer3intel.com)  ──daily pull (single puller)──▶  re
 | API key | separate Secret in our namespace from `LAYER3_INTEL_API_KEY`; ML-X does not share theirs |
 | Transition | we run ≥1 day of clean pull+bloom → ML-X suspends their puller + repoints `INTEL_BLOOM` to our file |
 
-## Status
+## Status (2026-12-26)
 
-- [x] Code (bloom/refresh/server), Dockerfile, templated k8s — integrated here
+- [x] Code (bloom/refresh/server), templated k8s — integrated here
 - [x] Bloom byte-exactness proven vs ML-X builder (sha256, synthetic input)
-- [ ] First load from ML-X's 2026-12-26 feed drop → sha256-verify bloom against their live file
-- [ ] Deploy to cluster, verify `/lookup`; register in `~/AGENTS.md`
-- [ ] Transition: ML-X suspends their puller
+- [x] **Deployed to the cluster (ns `resi-proxy`) and validated end-to-end** against a synthetic
+  feed (`/lookup` correct); registered in `~/AGENTS.md`
+- [x] Google Drive publish path verified (test upload + public link)
+- [ ] First real feed pull + ML-X sha256 bloom compare — at the next Layer3 window
+  (2026-12-27 ~07:30 UTC), ML-X suspends `mlx-intel-bloom` beforehand
+- [ ] Transition: ML-X repoints `INTEL_BLOOM` to our bloom; commit the Drive public link here
 
-Deploy steps: [`k8s/README.md`](k8s/README.md).
+The cluster runs **no-build** (no private registry): public `python:3.12-slim` + `rclone/rclone`
+images, code from a `resi-proxy-code` ConfigMap, numpy installed at pod start. The `Dockerfile`
+is kept for a future registry-based build but is not what's deployed. Deploy steps:
+[`k8s/README.md`](k8s/README.md).

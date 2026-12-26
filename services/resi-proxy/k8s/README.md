@@ -1,63 +1,70 @@
 # Deploy runbook — resi-proxy
 
-Deploy targets the internal DFIRtx dev cluster (`KUBECONFIG=~/.kube/dfirtx-dev.yaml`).
-Nothing here downloads the 1.69 GB feed to the Mac — first data comes from ML-X's NFS drop.
+Targets the internal DFIRtx dev cluster (`KUBECONFIG=~/.kube/dfirtx-dev.yaml`). No private
+registry, so the service runs **no-build**: public `python:3.12-slim` + `rclone/rclone` images,
+app code from a ConfigMap, numpy installed at pod start. Nothing downloads the 1.69 GB feed to
+the Mac — the feed is pulled in-cluster.
 
-## 0. Fill the template (internal values stay out of git)
+> **Status (2026-12-26):** deployed and validated end-to-end against a synthetic feed; the lookup
+> server is waiting for the first real feed. First real pull + the ML-X sha256 bloom compare run
+> at the next Layer3 window (2026-12-27, ~07:30 UTC), with ML-X's `mlx-intel-bloom` suspended
+> beforehand (see §4).
 
-`resi-proxy.yaml` has `__PLACEHOLDERS__`. Render a deploy copy with the real internal values
-(NFS server/export, worker node to avoid, registry, tag, NodePort) kept **outside the repo**,
-e.g. an untracked `~/.config/resi-proxy/overlay.env` + `envsubst`, or a private kustomize overlay:
+## 0. Render the template (internal values stay out of git)
+
+`resi-proxy.yaml` has `__PLACEHOLDERS__` (NFS server/export, worker node to avoid, NodePort).
+Fill them from values kept **outside the repo**, e.g. an untracked overlay + `sed`:
 
 ```sh
-# values live only on disk, never committed:
-export NFS_SERVER=... NFS_EXPORT=... WORKER_EXCLUDE=... REGISTRY=... TAG=$(date +%Y%m%d-%H%M) NODEPORT=...
+export NFS_SERVER=... NFS_EXPORT=... WORKER_EXCLUDE=... NODEPORT=...
 sed -e "s|__NFS_SERVER__|$NFS_SERVER|g" -e "s|__NFS_EXPORT__|$NFS_EXPORT|g" \
-    -e "s|__WORKER_EXCLUDE__|$WORKER_EXCLUDE|g" -e "s|__REGISTRY__|$REGISTRY|g" \
-    -e "s|__TAG__|$TAG|g" -e "s|__NODEPORT__|$NODEPORT|g" resi-proxy.yaml > /tmp/resi-proxy.rendered.yaml
+    -e "s|__WORKER_EXCLUDE__|$WORKER_EXCLUDE|g" -e "s|__NODEPORT__|$NODEPORT|g" \
+    resi-proxy.yaml > /tmp/resi-proxy.rendered.yaml
 ```
 
-## 1. Image, namespace, Secret
+The NAS dirs must exist once: `resi-proxy/feed/` under the export (a `busybox` pod mounting the
+export root + `mkdir -p` is enough).
+
+## 1. ConfigMap, Secrets, apply
 
 ```sh
-# build + push app/ image to the cluster registry (kaniko Job or node build — confirm pattern)
-kubectl apply -f /tmp/resi-proxy.rendered.yaml
+# App code (no image build):
+kubectl -n resi-proxy create configmap resi-proxy-code \
+  --from-file=bloom.py=../app/bloom.py --from-file=refresh.py=../app/refresh.py --from-file=server.py=../app/server.py
+# Layer3 feed API key:
 kubectl -n resi-proxy create secret generic resi-proxy-layer3 \
   --from-literal=LAYER3_INTEL_API_KEY="$(grep ^LAYER3_INTEL_API_KEY= ~/Downloads/.env | cut -d= -f2-)"
-# Google Drive publish credential (rclone remote "gdrive"), from the user's rclone.conf:
+# Google Drive publish credential (rclone remote "gdrive"):
 kubectl -n resi-proxy create secret generic resi-proxy-rclone \
   --from-file=rclone.conf=/Users/1004276/Downloads/rclone.conf
+kubectl apply -f /tmp/resi-proxy.rendered.yaml
 ```
 
-## 1b. Public Drive link (one-time)
+When the code changes, recreate the ConfigMap (`create ... --dry-run=client -o yaml | kubectl apply -f -`)
+and restart the Deployment / let the next CronJob pick it up.
 
-The refresh CronJob publishes the raw feed to `gdrive:resi-proxy/residential_proxies.csv.gz`
-(opt-in via `DRIVE_PUBLISH`; the Layer3 license permits publishing). It overwrites one file so
-the link is stable and quota stays ~one feed. After the first successful upload, fetch the
-"anyone with link" URL (also logged by the Job):
+## 2. First real feed + bloom (next Layer3 window)
+
+The `resi-proxy-refresh` CronJob is the single puller. At the window it: pulls the feed to
+`…/resi-proxy/feed/residential_proxies.csv.gz`, builds the always-on bloom to
+`…/mlx/mlx-mlx-work/intel/resi-proxy/alwayson.bloom` (+ `.feed.json`), and the rclone container
+mirrors the feed to Google Drive (`gdrive:resi-proxy/residential_proxies.csv.gz`, overwrite → stable
+link, constant quota). The lookup server loads the feed on its mtime poll.
+
+Public Drive link (one-off, after the first upload):
 
 ```sh
-kubectl -n resi-proxy exec deploy/resi-proxy-lookup -- \
-  rclone --config /etc/rclone/rclone.conf link gdrive:resi-proxy/residential_proxies.csv.gz
+kubectl -n resi-proxy create job drive-link --image=rclone/rclone:latest --dry-run=client -o yaml \
+  # ...mount resi-proxy-rclone, run: rclone --config /config/rclone/rclone.conf link gdrive:resi-proxy/residential_proxies.csv.gz
 ```
 
-## 2. First load (one-time, from ML-X's 2026-12-26 pull — no pull of our own)
-
-ML-X drops `feed.csv.gz` at `…/mlx/mlx-mlx-work/investigations/feed/20261226/feed.csv.gz`
-(pod path `/work/investigations/feed/20261226/feed.csv.gz`). In a one-off pod mounting both PVCs:
-
-```sh
-cp /work/investigations/feed/20261226/feed.csv.gz /data/feed/residential_proxies.csv.gz
-python /srv/app/refresh.py --bloom-only          # builds /work/intel/resi-proxy/alwayson.bloom
-```
+(The refresh's publish container also logs `PUBLIC_LINK:` on each upload.)
 
 ## 3. Verify the bloom is byte-exact with ML-X's
 
-```sh
-sha256sum /work/intel/resi-proxy/alwayson.bloom /work/prod/intel/alwayson.bloom
-# equal  -> byte-exact; ML-X can repoint INTEL_BLOOM when ready.
-# differ -> STOP: same builder + same feed must match; investigate before transition.
-```
+ML-X mounts `…/resi-proxy/feed` read-only in a validation pod, rebuilds the bloom from the same
+feed with their builder (`--csv --ip-field ip --days-field percent_days_seen --min-days 83 --fpr 0.01`),
+and sha256-compares it to our `…/intel/resi-proxy/alwayson.bloom`. Equal → transition; differ → stop.
 
 ## 4. Verify the service
 
@@ -67,9 +74,9 @@ curl -s "http://<node>:$NODEPORT/lookup?ip=<known-exit>"   # is_residential_prox
 curl -s "http://<node>:$NODEPORT/lookup?ip=1.1.1.1"        # is_residential_proxy:false expected
 ```
 
-## 5. Transition (after ≥1 day of clean refresh+bloom)
+## 5. Transition (agreed with ML-X)
 
-- Our `resi-proxy-refresh` CronJob becomes the single puller.
-- ML-X suspends `mlx-intel-bloom` (ns mlx) and repoints its alert pod `INTEL_BLOOM` to
-  `/work/intel/resi-proxy/alwayson.bloom` (their commit).
-- Until then our CronJob is 429-safe: if it races ML-X's pull it keeps the existing data.
+- Before the window ML-X suspends `mlx-intel-bloom` (ns mlx) so our CronJob gets the single pull.
+- After our refresh writes the bloom, ML-X self-detects it on NFS, runs the §3 sha256 compare, and
+  on a match repoints its alert pod `INTEL_BLOOM` to `/work/intel/resi-proxy/alwayson.bloom`.
+- ML-X keeps its CronJob **suspended (not deleted)** so the switch is reversible.
