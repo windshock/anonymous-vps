@@ -1,27 +1,27 @@
 {
  "schema_version": 1,
- "checked_at_utc": "2026-12-26T10:13:15Z",
+ "checked_at_utc": "2026-12-26T10:19:22Z",
  "dataset_version": "a4ddff788b51f9a4fe8ae6bf099456bfb8e4b59c47b9e248476232fa29267a99",
  "manifest_sha256": "aa9f2c55e31686bff123752e5a3b4e0c021d835b2b2460d776c72758ce715937",
  "sources": [
   {
    "source": "cf_geofeed",
-   "last_attempt_at_utc": "2026-12-26T10:13:15Z",
-   "last_success_at_utc": "2026-12-26T10:13:15Z",
+   "last_attempt_at_utc": "2026-12-26T10:19:22Z",
+   "last_success_at_utc": "2026-12-26T10:19:22Z",
    "success": true,
    "sha256": "0e102f90969e562354ce8468cc1af4b9f517f16e638affe4077e9786f3460943"
   },
   {
    "source": "apple_relay",
-   "last_attempt_at_utc": "2026-12-26T10:13:15Z",
-   "last_success_at_utc": "2026-12-26T10:13:15Z",
+   "last_attempt_at_utc": "2026-12-26T10:19:22Z",
+   "last_success_at_utc": "2026-12-26T10:19:22Z",
    "success": true,
    "sha256": "19a3bdc1605756e86c479d989b41649be0d65419d45ed3f4d9a7488af676afe7"
   },
   {
    "source": "cf_proxy",
-   "last_attempt_at_utc": "2026-12-26T10:13:15Z",
-   "last_success_at_utc": "2026-12-26T10:13:15Z",
+   "last_attempt_at_utc": "2026-12-26T10:19:22Z",
+   "last_success_at_utc": "2026-12-26T10:19:22Z",
    "success": true,
    "sha256": [
     "f02c6d83bc01ab0ae8577160e036d700c7455359bce054df884e5d7d9e4e9e7b",
@@ -30,10 +30,10 @@
   },
   {
    "source": "as13335",
-   "last_attempt_at_utc": "2026-12-26T10:13:15Z",
-   "last_success_at_utc": "2026-12-26T10:13:15Z",
+   "last_attempt_at_utc": "2026-12-26T10:19:22Z",
+   "last_success_at_utc": "2026-12-26T10:19:22Z",
    "success": true,
-   "sha256": "faa8eb8f4934db57982d6de74b8c5b3547f901f0ca4b74540bf33e3334f71f6d"
+   "sha256": "76a9bad2f808f31f82282efc32e0abe07eaed19983ac66bf397b640d687d873f"
   }
  ]
 }
