@@ -1,0 +1,91 @@
+{
+ "schema_version": 1,
+ "dataset_version": "a4ddff788b51f9a4fe8ae6bf099456bfb8e4b59c47b9e248476232fa29267a99",
+ "generated_at_utc": "2026-12-26T10:06:43Z",
+ "sources": [
+  {
+   "source": "cf_geofeed",
+   "fetched_at_utc": "2026-12-26T10:06:25Z",
+   "record_count": 152995,
+   "ipv4_count": 66204,
+   "ipv6_count": 86791,
+   "success": true,
+   "url": "https://api.cloudflare.com/local-ip-ranges.csv",
+   "last_modified": "Sat, 26 Dec 2026 08:47:53 GMT",
+   "etag": "\"eb65a5402083bd639be781b788759976\"",
+   "sha256": "0e102f90969e562354ce8468cc1af4b9f517f16e638affe4077e9786f3460943"
+  },
+  {
+   "source": "apple_relay",
+   "fetched_at_utc": "2026-12-26T10:06:25Z",
+   "record_count": 285229,
+   "ipv4_count": 41864,
+   "ipv6_count": 243365,
+   "success": true,
+   "url": "https://mask-api.icloud.com/egress-ip-ranges.csv",
+   "last_modified": "Fri, 26 Dec 2026 01:31:00 GMT",
+   "etag": "\"apple-snap\"",
+   "sha256": "19a3bdc1605756e86c479d989b41649be0d65419d45ed3f4d9a7488af676afe7"
+  },
+  {
+   "source": "cf_proxy",
+   "fetched_at_utc": "2026-12-26T10:06:25Z",
+   "record_count": 22,
+   "ipv4_count": 15,
+   "ipv6_count": 7,
+   "success": true,
+   "upstreams": [
+    {
+     "url": "https://www.cloudflare.com/ips-v4",
+     "sha256": "f02c6d83bc01ab0ae8577160e036d700c7455359bce054df884e5d7d9e4e9e7b",
+     "last_modified": "Fri, 25 Dec 2026 15:57:00 GMT",
+     "etag": null,
+     "record_count": 15
+    },
+    {
+     "url": "https://www.cloudflare.com/ips-v6",
+     "sha256": "9e9d39e3e83bad00c4decafd53c63fa62029f3d95db68de937d2be28234ca0a9",
+     "last_modified": "Fri, 25 Dec 2026 17:03:00 GMT",
+     "etag": null,
+     "record_count": 7
+    }
+   ]
+  },
+  {
+   "source": "as13335",
+   "fetched_at_utc": "2026-12-26T10:06:32Z",
+   "record_count": 5940,
+   "ipv4_count": 2729,
+   "ipv6_count": 3211,
+   "success": true,
+   "url": "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS13335",
+   "last_modified": null,
+   "etag": null,
+   "sha256": "64ed64351de656d61e029f8fa120bbc949a2a80ab88c8b19b43c5e2e5a3980ed"
+  }
+ ],
+ "artifacts": [
+  {
+   "path": "generated/context/privacy-egress.csv",
+   "sha256": "11f1e40394e898c5ff9f07e9f1261feace402c0127fc7fd276025c4d2661273f",
+   "size_bytes": 5661530,
+   "row_count": 93719,
+   "compression": "none"
+  },
+  {
+   "path": "generated/context/privacy-egress-kr.csv",
+   "sha256": "7a1f80d46dd7ee4d8a9d2acb9477cd555c2ca1e35287331293159a326ca63408",
+   "size_bytes": 52064,
+   "row_count": 880,
+   "compression": "none"
+  },
+  {
+   "path": "generated/context/privacy-membership-v1.csv.gz",
+   "sha256": "3ce87b74e83778d0991356244e961bc3b541aff216b71198f787701c1fcb325c",
+   "size_bytes": 389417,
+   "row_count": 109123,
+   "compression": "gzip"
+  }
+ ],
+ "note": "generated_at_utc/fetched_at_utc here move only when the data changes (this manifest is committed only on data change). For per-run freshness use privacy-status-v1.json. See docs/contracts/privacy-egress-v1.md."
+}

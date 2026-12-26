@@ -6,9 +6,13 @@ which is the same relay-egress category as Globalping / Check-Host, and a **diff
 from the mainstream-cloud **hosting** ranges this repo excludes. So this is a **context layer,
 never a detection / block list**: blocking these IPs blocks ordinary Apple users.
 
-Produced by `scripts/collect_privacy_egress.py` → `generated/context/privacy-egress.csv`
-(+ `…-kr.csv`), refreshed daily by `.github/workflows/privacy-egress.yml`. The raw 150k–285k-row
-source lists are not committed; only the classified, collapsed context is.
+Produced by `scripts/collect_privacy_egress.py`, refreshed daily by
+`.github/workflows/privacy-egress.yml`. Besides the classified `privacy-egress.csv` (+ `…-kr.csv`)
+it emits, for consumers, a per-source **membership** file (`privacy-membership-v1.csv.gz`, origin
+A/B/C/D so they can reconstruct and reproduce their own classification), a **manifest**, and a daily
+**status** file. The producer/consumer contract is
+[docs/contracts/privacy-egress-v1.md](../contracts/privacy-egress-v1.md). The raw 150k–285k-row
+source lists are not committed; only the classified/collapsed context and membership are.
 
 ## Sources (public, free)
 
@@ -17,6 +21,7 @@ source lists are not committed; only the classified, collapsed context is.
 | A — CF geofeed | `https://api.cloudflare.com/local-ip-ranges.csv` | Cloudflare edge ranges with geolocation (RFC 8805 CSV) |
 | B — Apple relay | `https://mask-api.icloud.com/egress-ip-ranges.csv` | iCloud Private Relay egress ranges with geolocation |
 | C — CF proxy | `https://www.cloudflare.com/ips-v4`, `…/ips-v6` | Cloudflare's own published proxy/edge CIDRs |
+| D — AS13335 | `https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS13335` | Cloudflare's BGP-announced prefixes (membership only; **not** a risk list) |
 
 Set algebra is done on integer address intervals (not CIDR string comparison); IPv4 and IPv6 both,
 collapsed per `(class, country)`.

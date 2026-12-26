@@ -103,7 +103,8 @@ stable interface — treat it as an API:
   `generated/detection/high-risk-cidrs.csv`, `generated/detection/incident-iocs.csv`,
   `data/relay/globalping-egress.csv`, `data/relay/checkhost-egress.csv`,
   `queries/manual/relay-ua-signatures.csv`, `generated/context/privacy-egress.csv`
-  (+ `…-kr.csv`).
+  (+ `…-kr.csv`, `privacy-membership-v1.csv.gz`, `privacy-manifest-v1.json`,
+  `privacy-status-v1.json` — see [docs/contracts/privacy-egress-v1.md](docs/contracts/privacy-egress-v1.md)).
 - **Stability:** columns are **append-only** (new columns are added at the end; existing column
   names and meanings do not change). Breaking changes are announced before they land. Parse by
   **header name**, not column position, with an RFC 4180 CSV reader — several fields (`org`,

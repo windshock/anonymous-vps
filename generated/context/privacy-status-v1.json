@@ -1,0 +1,39 @@
+{
+ "schema_version": 1,
+ "checked_at_utc": "2026-12-26T10:06:43Z",
+ "dataset_version": "a4ddff788b51f9a4fe8ae6bf099456bfb8e4b59c47b9e248476232fa29267a99",
+ "manifest_sha256": "54e08696b9344d1701ed0df7939e763e128fab4cd368274fcffbc604b3c272b7",
+ "sources": [
+  {
+   "source": "cf_geofeed",
+   "last_attempt_at_utc": "2026-12-26T10:06:43Z",
+   "last_success_at_utc": "2026-12-26T10:06:43Z",
+   "success": true,
+   "sha256": "0e102f90969e562354ce8468cc1af4b9f517f16e638affe4077e9786f3460943"
+  },
+  {
+   "source": "apple_relay",
+   "last_attempt_at_utc": "2026-12-26T10:06:43Z",
+   "last_success_at_utc": "2026-12-26T10:06:43Z",
+   "success": true,
+   "sha256": "19a3bdc1605756e86c479d989b41649be0d65419d45ed3f4d9a7488af676afe7"
+  },
+  {
+   "source": "cf_proxy",
+   "last_attempt_at_utc": "2026-12-26T10:06:43Z",
+   "last_success_at_utc": "2026-12-26T10:06:43Z",
+   "success": true,
+   "sha256": [
+    "f02c6d83bc01ab0ae8577160e036d700c7455359bce054df884e5d7d9e4e9e7b",
+    "9e9d39e3e83bad00c4decafd53c63fa62029f3d95db68de937d2be28234ca0a9"
+   ]
+  },
+  {
+   "source": "as13335",
+   "last_attempt_at_utc": "2026-12-26T10:06:43Z",
+   "last_success_at_utc": "2026-12-26T10:06:43Z",
+   "success": true,
+   "sha256": "64ed64351de656d61e029f8fa120bbc949a2a80ab88c8b19b43c5e2e5a3980ed"
+  }
+ ]
+}
