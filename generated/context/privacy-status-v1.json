@@ -1,27 +1,27 @@
 {
  "schema_version": 1,
- "checked_at_utc": "2026-12-26T10:19:22Z",
- "dataset_version": "a4ddff788b51f9a4fe8ae6bf099456bfb8e4b59c47b9e248476232fa29267a99",
- "manifest_sha256": "aa9f2c55e31686bff123752e5a3b4e0c021d835b2b2460d776c72758ce715937",
+ "checked_at_utc": "2026-12-27T11:27:45Z",
+ "dataset_version": "f97c8ce54b5d5a960b7bfa34100db1aaff6df938ed6c94e3c00219e1edf793d2",
+ "manifest_sha256": "8571c583214528a5e4011c9ff4f86d7ad7183bfad418b4b2873d1dd99df17fce",
  "sources": [
   {
    "source": "cf_geofeed",
-   "last_attempt_at_utc": "2026-12-26T10:19:22Z",
-   "last_success_at_utc": "2026-12-26T10:19:22Z",
+   "last_attempt_at_utc": "2026-12-27T11:27:45Z",
+   "last_success_at_utc": "2026-12-27T11:27:45Z",
    "success": true,
-   "sha256": "0e102f90969e562354ce8468cc1af4b9f517f16e638affe4077e9786f3460943"
+   "sha256": "04d98bbf946174187e6d13c56bf1bfc732791055d6ed3d0b39359378e425e067"
   },
   {
    "source": "apple_relay",
-   "last_attempt_at_utc": "2026-12-26T10:19:22Z",
-   "last_success_at_utc": "2026-12-26T10:19:22Z",
+   "last_attempt_at_utc": "2026-12-27T11:27:45Z",
+   "last_success_at_utc": "2026-12-27T11:27:45Z",
    "success": true,
    "sha256": "19a3bdc1605756e86c479d989b41649be0d65419d45ed3f4d9a7488af676afe7"
   },
   {
    "source": "cf_proxy",
-   "last_attempt_at_utc": "2026-12-26T10:19:22Z",
-   "last_success_at_utc": "2026-12-26T10:19:22Z",
+   "last_attempt_at_utc": "2026-12-27T11:27:45Z",
+   "last_success_at_utc": "2026-12-27T11:27:45Z",
    "success": true,
    "sha256": [
     "f02c6d83bc01ab0ae8577160e036d700c7455359bce054df884e5d7d9e4e9e7b",
@@ -30,10 +30,10 @@
   },
   {
    "source": "as13335",
-   "last_attempt_at_utc": "2026-12-26T10:19:22Z",
-   "last_success_at_utc": "2026-12-26T10:19:22Z",
+   "last_attempt_at_utc": "2026-12-27T11:27:45Z",
+   "last_success_at_utc": "2026-12-27T11:27:45Z",
    "success": true,
-   "sha256": "76a9bad2f808f31f82282efc32e0abe07eaed19983ac66bf397b640d687d873f"
+   "sha256": "e29b124d406dc4c5ab74a24f5a44ecf0b26e1fdc696123c7eb93234132ccb21f"
   }
  ]
 }
