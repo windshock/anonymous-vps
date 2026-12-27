@@ -82,3 +82,17 @@ curl -s "http://<node>:$NODEPORT/lookup?ip=1.1.1.1"        # is_residential_prox
 - After our refresh writes the bloom, ML-X self-detects it on NFS, runs the §3 sha256 compare, and
   on a match repoints its alert pod `INTEL_BLOOM` to `/work/intel/resi-proxy/alwayson.bloom`.
 - ML-X keeps its CronJob **suspended (not deleted)** so the switch is reversible.
+
+## Known issues
+
+- **rclone can't persist a refreshed Drive token.** The publish container mounts `rclone.conf` from
+  a read-only Secret, so when rclone tries to write back a refreshed OAuth token it logs
+  `Failed to save config ... read-only file system`. Uploads still succeed while the current token is
+  valid, but a future refresh-and-persist would fail. Left as-is for now; when fixed, give rclone a
+  writable config (copy the Secret to an emptyDir at start, or pre-refresh the token out of band).
+- **Lookup memory sizing.** The feed is ~80M rows. `server.py` streams it into compact columnar
+  arrays (ip `uint32` sorted + an index permutation, `last_seen` as an offset from a base, `percent`
+  `uint8`, and `data_sources` as per-provider-number CSR codes with a small code→number table —
+  coding the whole combination would need millions of table entries). Measured load peak ≈ 3.77Gi,
+  steady ≈ 3.1Gi → `limits.memory 4.5Gi`, `requests.memory 3Gi`. Reload releases the previous dataset
+  before building the new one (brief not-ready window) so peak stays ~1×, not 2×, on the tight node.

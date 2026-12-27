@@ -80,7 +80,9 @@ spec:
             - { name: code, mountPath: /srv/app }
             - { name: feed, mountPath: /data/feed, readOnly: true }
           readinessProbe: { httpGet: { path: /healthz, port: 8080 }, initialDelaySeconds: 15, periodSeconds: 15, failureThreshold: 120 }
-          resources: { requests: { cpu: "250m", memory: "1Gi" }, limits: { cpu: "2", memory: "2500Mi" } }
+          # Feed is ~80M rows; load peak measured ~3.77Gi (streaming compact load),
+          # steady ~3.1Gi. Limit 4.5Gi keeps ~18% margin; request 3Gi matches steady.
+          resources: { requests: { cpu: "250m", memory: "3Gi" }, limits: { cpu: "2", memory: "4608Mi" } }
       volumes:
         - { name: deps, emptyDir: {} }
         - { name: code, configMap: { name: resi-proxy-code } }
