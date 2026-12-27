@@ -63,11 +63,36 @@ Layer3 feed (api.layer3intel.com)  ──daily pull (single puller)──▶  re
 - [x] **Deployed to the cluster (ns `resi-proxy`) and validated end-to-end** against a synthetic
   feed (`/lookup` correct); registered in `~/AGENTS.md`
 - [x] Google Drive publish path verified (test upload + public link)
-- [ ] First real feed pull + ML-X sha256 bloom compare — at the next Layer3 window
-  (2026-12-27 ~07:30 UTC), ML-X suspends `mlx-intel-bloom` beforehand
-- [ ] Transition: ML-X repoints `INTEL_BLOOM` to our bloom; commit the Drive public link here
+- [x] First real feed pull + ML-X sha256 bloom compare — done 2026-12-27 (ML-X suspended
+  `mlx-intel-bloom`; our daily pull built the bloom; ML-X rebuilt from the same feed → byte-exact)
+- [x] Transition: ML-X repointed `INTEL_BLOOM` to our bloom (ML-X commit `080b09c`); public Drive
+  links published below ([Public mirror](#public-mirror-google-drive))
 
 The cluster runs **no-build** (no private registry): public `python:3.12-slim` + `rclone/rclone`
 images, code from a `resi-proxy-code` ConfigMap, numpy installed at pod start. The `Dockerfile`
 is kept for a future registry-based build but is not what's deployed. Deploy steps:
 [`k8s/README.md`](k8s/README.md).
+
+## Public mirror (Google Drive)
+
+Each daily refresh mirrors the raw feed and the always-on bloom to a public Google Drive folder.
+The files are **overwritten in place**, so these links are stable and always point at the latest:
+
+| File | Public link | What it is |
+|---|---|---|
+| `residential_proxies.csv.gz` | https://drive.google.com/open?id=1LpNebS3QoQnrQs0uuacKIVTl7XiNszJE | raw Layer3 residential-proxy feed (gzip CSV: `ip,last_seen,percent_days_seen,data_sources`) |
+| `alwayson.bloom` | https://drive.google.com/open?id=120dUDbjjPvqZD3zRmj5F7OXmf33I6yzA | always-on bloom filter (format below) |
+| `alwayson.bloom.feed.json` | https://drive.google.com/open?id=1jgypdbtNnDifWK8nMgXNvx44JrFPI0PK | bloom metadata (source feed `last_modified`, record count, params) |
+
+- **Cadence:** refreshed **once per day**; a published file can lag the Layer3 source by up to
+  **~24 h** (single daily pull, and on a pull failure the previous data is kept).
+- **License:** the Layer3 Intel **Data Feed license explicitly permits redistribution/publication**,
+  which is why this mirror is public. This does not extend to any other intel source.
+- **Context, not a block list.** A listed IP means "seen as a residential-proxy exit in roughly the
+  last 30 days" — mostly real home lines running proxyware. Use it to *explain* a source IP in an
+  investigation, never to drive an automated block.
+- **Bloom format `L3BLOOM1`.** A bloom filter over the IPv4 addresses with `percent_days_seen >= 83`
+  (about 25 of the last 30 days), target false-positive rate 0.01, blake2b double-hashing; the
+  companion `.feed.json` records which feed snapshot it was built from. Our `alwayson.bloom` is
+  byte-identical to ML-X's own `L3BLOOM1` build from the same feed (sha256-verified), so either side
+  can reproduce it.
