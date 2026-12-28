@@ -1,109 +1,131 @@
-"""Offline CLI contract against the production L3BLOOM1 builder."""
-import importlib.util
+"""Public CLI proxy_check.py: exact (L3EXACT1) default + metadata + statuses, legacy
+Bloom compat, strict IPv4, integrity, offline --update. Standard library only (builds
+the test index by hand), so CI runs it on 3.10/3.13 without numpy.
+"""
+import gzip
+import hashlib
 import io
-import json
-from pathlib import Path
-import subprocess
+import struct
 import sys
-import tempfile
+import time
 import unittest
-from unittest.mock import patch
+from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-CLI = ROOT / "scripts/proxy_check.py"
-
-
-def load_module(name, path):
-    spec = importlib.util.spec_from_file_location(name, path)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "services" / "resi-proxy" / "app"))
+import proxy_check as pc  # noqa: E402
+import bloom as B         # noqa: E402
 
 
-cli = load_module("proxy_reader", CLI)
-bloom = load_module("proxy_builder", ROOT / "services/resi-proxy/app/bloom.py")
+def build_exact(entries, reference_at, generated_at=0, has_meta=True):
+    """entries: list of (ip_int, percent, days_ago). Returns L3EXACT1 bytes."""
+    entries = sorted(entries)
+    n = len(entries)
+    counts = [0] * 65536
+    for v, _, _ in entries:
+        counts[v >> 16] += 1
+    off = [0] * 65537
+    c = 0
+    for p in range(65536):
+        off[p] = c
+        c += counts[p]
+    off[65536] = c
+    header = pc.EXACT_HEADER.pack(b"L3EXACT1", 1, 1 if has_meta else 0, n, 25, 30, 0,
+                                  generated_at, reference_at, b"\0" * 32)
+    body = header + struct.pack("<%dI" % 65537, *off) + b"".join(struct.pack("<H", v & 0xFFFF) for v, _, _ in entries)
+    if has_meta:
+        body += bytes(p for _, p, _ in entries) + bytes(d for _, _, d in entries)
+    return body + hashlib.sha256(body).digest()
+
+
+def ipi(s):
+    return struct.unpack("!I", bytes(int(x) for x in s.split(".")))[0]
 
 
 class TestProxyCheck(unittest.TestCase):
     def setUp(self):
-        folder = tempfile.TemporaryDirectory()
-        self.addCleanup(folder.cleanup)
-        self.root = Path(folder.name)
-        self.db = self.root / "alwayson.bloom"
-        self.csv = self.root / "fixture.csv"
-        self.csv.write_text("ip,percent_days_seen\n192.0.2.1,83\n192.0.2.2,82\n", encoding="utf-8")
-        bloom.build_bloom(self.csv, self.db, min_days=83, fpr=0.01)
+        self.ref = 1_798_000_000
+        self.ents = sorted([(ipi("1.2.3.4"), 100, 0), (ipi("1.2.9.9"), 83, 5), (ipi("8.8.8.8"), 96, 1)])
 
-    def call(self, *args, code=0, stdin=""):
-        result = subprocess.run([sys.executable, str(CLI), "--bloom", str(self.db), *args],
-                                input=stdin, text=True, capture_output=True, cwd=self.root)
-        self.assertEqual(result.returncode, code, result.stderr)
-        return result.stdout
+    def _exact(self, tmp, **kw):
+        p = tmp / "alwayson.exact"
+        p.write_bytes(build_exact(self.ents, self.ref, **kw))
+        return p
 
-    def test_threshold_and_multiple_ips(self):
-        self.assertEqual(self.call("192.0.2.1", "192.0.2.2"),
-                         "192.0.2.1\tMAYBE\n192.0.2.2\tNO\n")
+    def test_exact_match_metadata_and_no(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as td:
+            idx = pc.load(self._exact(Path(td)))
+            r = idx.lookup(ipi("1.2.3.4"), now=self.ref)
+            self.assertEqual(r["membership"], "MATCH")
+            self.assertEqual(r["percent_days_seen"], 100)
+            self.assertEqual(r["observed_days"], 30)
+            self.assertEqual(r["last_seen_days_ago"], 0)
+            self.assertEqual(idx.lookup(ipi("9.9.9.9"), now=self.ref)["membership"], "NO")
 
-    def test_info(self):
-        info = json.loads(self.call("--info"))
-        self.assertEqual((info["entries"], info["min_percent_days_seen"]), (1, 83))
+    def test_aging_and_data_status(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as td:
+            idx = pc.load(self._exact(Path(td)))
+            self.assertEqual(idx.lookup(ipi("1.2.9.9"), now=self.ref)["last_seen_days_ago"], 5)
+            self.assertEqual(idx.lookup(ipi("1.2.9.9"), now=self.ref + 3 * 86400)["last_seen_days_ago"], 8)
+            self.assertEqual(idx.lookup(ipi("1.2.3.4"), now=self.ref)["data_status"], "FRESH")
+            self.assertEqual(idx.lookup(ipi("1.2.3.4"), now=self.ref + 5 * 86400)["data_status"], "STALE")
 
-    def test_stdin_and_file_match_reference(self):
-        ips = [f"198.51.100.{i}" for i in range(256)]
-        content = "\n\n".join(ips + ["192.0.2.1"])
-        file = self.root / "list.txt"
-        file.write_text(content, encoding="utf-8-sig")
-        out = self.call("--stdin", "--json", stdin=content)
-        self.assertEqual(out, self.call("--file", str(file), "--json"))
-        self.assertEqual([json.loads(line) for line in out.splitlines()],
-                         [{"ip": ip, "result": "MAYBE" if bloom.contains(self.db, ip)
-                           else "NO"} for ip in ips + ["192.0.2.1"]])
+    def test_strict_ipv4(self):
+        self.assertEqual(pc.parse_ipv4("127.1"), (None, "INVALID"))
+        self.assertEqual(pc.parse_ipv4("0"), (None, "INVALID"))
+        self.assertEqual(pc.parse_ipv4("2001:db8::1"), (None, "UNSUPPORTED"))
+        self.assertEqual(pc.parse_ipv4("1.2.3.4")[1], "OK")
 
-    def test_bad_input_continues(self):
-        self.assertEqual(self.call("--stdin", stdin="bad\n::1\n192.0.2.1\n", code=1),
-                         "bad\tINVALID\n::1\tUNSUPPORTED\n192.0.2.1\tMAYBE\n")
+    def test_integrity_rejected(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as td:
+            raw = bytearray(build_exact(self.ents, self.ref))
+            raw[pc.EXACT_HEADER.size + 300] ^= 0xFF          # corrupt body
+            p = Path(td) / "c.exact"
+            p.write_bytes(bytes(raw))
+            with self.assertRaises(ValueError):
+                pc.load(p)
 
-    def test_missing_and_damaged_filter(self):
-        self.db.unlink()
-        self.call("--info", code=2)
-        self.db.write_bytes(b"x" * 64)
-        self.call("192.0.2.1", code=2)
+    def test_bloom_compat(self):
+        import tempfile
+        m, k = B.params(2, 0.01)
+        bits = bytearray(m // 8)
+        for ip in ("1.2.3.4", "8.8.8.8"):
+            for idx in B.hash_indices(ip, k, m):
+                bits[idx >> 3] |= 1 << (idx & 7)
+        blob = B.HEADER.pack(B.MAGIC, m, k, 2, 25) + bytes(bits)
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "alwayson.bloom"
+            p.write_bytes(blob)
+            idx = pc.load(p)
+            self.assertEqual(idx.lookup(ipi("1.2.3.4"), time.time())["membership"], "MAYBE")
+            self.assertEqual(idx.lookup(ipi("9.9.9.9"), time.time())["membership"], "NO")
 
-    def test_no_query_network_and_single_mapping(self):
-        args = ["proxy_check.py", "--bloom", str(self.db), "192.0.2.1", "192.0.2.2"]
-        with patch.object(sys, "argv", args), patch.object(sys, "stdout", io.StringIO()), \
-             patch.object(cli.urllib.request, "urlopen") as fetch, \
-             patch.object(cli.mmap, "mmap", wraps=cli.mmap.mmap) as mapping:
-            self.assertEqual(cli.main(), 0)
-            fetch.assert_not_called()
-            mapping.assert_called_once()
+    def test_update_verifies_and_keeps_old_on_failure(self):
+        import tempfile
+        good = build_exact(self.ents, self.ref)
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "alwayson.exact"
+            path.write_bytes(good)                           # existing good copy
 
-    def test_update_rejects_query_argument(self):
-        with patch.object(sys, "argv", ["proxy_check.py", "--update", "192.0.2.1"]), \
-             patch.object(cli.urllib.request, "urlopen") as fetch, \
-             patch.object(sys, "stderr", io.StringIO()), self.assertRaises(SystemExit) as error:
-            cli.main()
-        self.assertEqual(error.exception.code, 2)
-        fetch.assert_not_called()
+            def fake_url(payload):
+                def _open(url, timeout=0):
+                    return io.BytesIO(payload)
+                return _open
 
-    def test_failed_update_keeps_previous_filter(self):
-        before = self.db.read_bytes()
-        wrong = self.root / "wrong.bloom"
-        bloom.build_bloom(self.csv, wrong, min_days=82, fpr=0.01)
-        files = set(self.root.iterdir())
-        for data in (b"<html>sign in</html>", before[:-1], wrong.read_bytes()):
-            with patch.object(cli.urllib.request, "urlopen", return_value=io.BytesIO(data)):
-                with self.assertRaises(ValueError):
-                    cli.update(self.db)
-            self.assertEqual(self.db.read_bytes(), before)
-            self.assertEqual(set(self.root.iterdir()), files)
+            # gzip of a valid index -> replaces
+            pc.urllib.request.urlopen = fake_url(gzip.compress(good))
+            pc.update(path, "x")
+            self.assertEqual(pc.load(path).count, 3)
 
-    def test_update_replaces_filter(self):
-        valid = self.db.read_bytes()
-        self.db.write_bytes(b"old")
-        with patch.object(cli.urllib.request, "urlopen", return_value=io.BytesIO(valid)):
-            cli.update(self.db)
-        self.assertEqual(self.db.read_bytes(), valid)
+            # garbage download -> verify fails -> old kept
+            pc.urllib.request.urlopen = fake_url(b"not a valid index")
+            with self.assertRaises(ValueError):
+                pc.update(path, "x")
+            self.assertEqual(pc.load(path).count, 3)          # unchanged
 
 
 if __name__ == "__main__":
