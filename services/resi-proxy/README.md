@@ -10,12 +10,57 @@ a context/enrichment layer, **never a block list** — these are mostly real hom
 proxyware installed, so a match must not drive an automated block (same principle as the
 Globalping relay-egress set).
 
+## Offline IP lookup
+
+Save [proxy_check.py](../../scripts/proxy_check.py) and [alwayson.bloom](https://drive.google.com/open?id=120dUDbjjPvqZD3zRmj5F7OXmf33I6yzA) in the same folder. Use Python 3.10+ and the standard library. No API key, full CSV feed or running server is required.
+
+Open a terminal in that folder. Replace the documentation address below with the IPv4 address you want to investigate.
+
+```bash
+python3 proxy_check.py --info
+python3 proxy_check.py 192.0.2.1
+python3 proxy_check.py 192.0.2.1 192.0.2.2 --json
+```
+
+On Windows use `py -3` in place of `python3`. To read another snapshot use `--bloom /path/to/alwayson.bloom`.
+
+### Read the result
+
+- **MAYBE** means the IPv4 address might be in this snapshot’s frequent-exit subset. The target false-positive rate is 1% among nonmembers. Verify against the raw feed and request behavior before taking action.
+- **NO** means the address is absent from this subset for a valid snapshot. It could still be a recent or occasional proxy.
+- **INVALID** means the input could not be parsed. **UNSUPPORTED** means IPv6.
+
+The publisher selects addresses with `percent_days_seen >= 83` over the last 30 days. This filter cannot identify a user, confirm malicious activity, or return provider names and last-seen dates.
+
+### Check a list
+
+Supply one IPv4 address per line. Blank lines are ignored. The file is memory-mapped once per run. Output is tab-separated by default. Add `--json` for JSON Lines.
+
+```bash
+python3 proxy_check.py --file ips.txt --json > results.jsonl
+printf '192.0.2.1\n192.0.2.2\n' | python3 proxy_check.py --stdin
+```
+
+Exit status 0 means processing succeeded, 1 indicates at least one invalid or unsupported address, and 2 indicates an input, file or update error. Both MAYBE and NO are successful lookups.
+
+### Refresh the snapshot
+
+Only the explicit command below contacts Google Drive. Run it separately from any query. It replaces the selected Bloom file after checking its header, length and threshold. It does not verify publisher signatures or freshness.
+
+```bash
+python3 proxy_check.py --update
+```
+
+If Google Drive blocks the download, use the [public mirror](#public-mirror-google-drive). Check the [feed metadata](https://drive.google.com/open?id=1jgypdbtNnDifWK8nMgXNvx44JrFPI0PK) for the published source date. The local header alone cannot establish freshness. The publisher refreshes daily and may retain an older snapshot when a refresh fails.
+
+For counts, last-seen dates or provider details, use the full feed and HTTP lookup service below.
+
 ## What lives where (this is a PUBLIC repo)
 
 - **Code is committed here** (no secrets): `app/bloom.py`, `app/refresh.py`, `app/server.py`,
   `Dockerfile`, templated `k8s/`.
 - **The feed data never enters git** — 1.69 GB gzipped, daily. It is pulled into a cluster PVC
-  and loaded into memory; only the service reads it.
+  and mirrored to [Google Drive](#public-mirror-google-drive) outside Git.
 - **No internal infra identifiers in git** — the k8s manifest uses `__PLACEHOLDERS__` for the
   NFS server/export, worker node, registry, image tag, and NodePort; real values come from a
   private untracked overlay at deploy (see `k8s/README.md`).

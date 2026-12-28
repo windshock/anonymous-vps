@@ -5,10 +5,35 @@ check for a public relay or privacy service, and see whether the address appeare
 
 [Choose a dataset](#choose-a-dataset) · [Integration guide](#downstream-data-contract) · [Build locally](#pipeline) · [Roadmap](#roadmap) · [Change history](CHANGELOG.md)
 
+## Check a residential proxy IP locally
+
+Use [proxy_check.py](scripts/proxy_check.py) with Python 3.10+ to check IPv4 addresses against a
+small Bloom filter. The script uses only the standard library. No API key or lookup server is required.
+
+```bash
+curl -fsSLO https://raw.githubusercontent.com/windshock/anonymous-vps/main/scripts/proxy_check.py
+python3 proxy_check.py --update
+python3 proxy_check.py 192.0.2.1
+```
+
+Replace the example address with the IPv4 address you want to check. Only `--update` contacts
+Google Drive. Queries stay on your machine. For offline setup, put
+[alwayson.bloom](https://drive.google.com/open?id=120dUDbjjPvqZD3zRmj5F7OXmf33I6yzA)
+beside the script and skip the update command.
+
+- **MAYBE** means a possible match. The target false-positive rate is 1%. Verify the evidence before taking action.
+- **NO** means the address is absent from this snapshot’s frequent-exit subset. Occasional proxy use is still possible.
+
+The December 27, 2026 snapshot contains **5,270,115 entries in 6.31 MB**. The publisher selects
+IPv4 entries observed on at least 83% of the last 30 days. Counts change with each refresh.
+Run `python3 proxy_check.py --info` to inspect your copy.
+
+[Batch queries, JSON output and updates](services/resi-proxy/#offline-ip-lookup) · [Full feed and metadata](services/resi-proxy/#public-mirror-google-drive)
+
 ## Architecture
 
-Three collection paths publish public data. A separate service handles residential proxy
-lookups for operators who supply their own feed.
+Three collection paths publish data through GitHub. A separate daily refresh publishes the
+residential proxy feed and its compact filter through Google Drive.
 
 ```mermaid
 flowchart TD
@@ -22,7 +47,10 @@ flowchart TD
     E --> G
     F --> G
     G --> C["Local IP lookup"]
-    L["Operator-supplied Layer3 feed"] --> S["Residential proxy service"]
+    L["Layer3 residential proxy feed"] --> S["Residential proxy service"]
+    L --> B["Daily Bloom filter"]
+    B --> Q["Offline IPv4 check"]
+    Q --> A
     S -.-> C
     C --> A["Investigate a request"]
     W["Access logs"] --> A
@@ -53,7 +81,7 @@ a request or deciding whether to block it requires separate evidence.
 | Could a public probe have sent the request? | [Globalping](data/relay/globalping-egress.csv) · [Check-Host](data/relay/checkhost-egress.csv) | An observed probe exit at a recorded time |
 | Does the IP fall in Apple or Cloudflare ranges? | [Global CSV](generated/context/privacy-egress.csv) · [KR subset](generated/context/privacy-egress-kr.csv) | One or more range labels, explained [below](#privacy-and-shared-egress) |
 | Which source lists contain the IP? | [IPv4 and IPv6 membership](generated/context/privacy-membership-v1.csv.gz) | Independent membership in four source lists, including AS13335 |
-| Has a residential proxy feed observed the IP? | [Residential proxy service](services/resi-proxy/) | A lookup against a separately provisioned feed. The repository contains the service code only. |
+| Has a residential proxy feed observed the IP? | [Residential proxy service](services/resi-proxy/) | Use the [offline CLI](#check-a-residential-proxy-ip-locally) for frequent exits or check the full feed for other observations. |
 
 For automated ingestion, start with the [downstream data contract](#downstream-data-contract).
 See the [changelog](CHANGELOG.md) for release history.
@@ -334,7 +362,7 @@ intersects tracked ranges with GeoLite2 country data to produce the KR subset.
 | Globalping | Observe the source IP returned by an HTTP measurement from a probe | [Exit IP and observation time](data/relay/globalping-egress.csv) |
 | Check-Host | Read the published node directory | [Node addresses](data/relay/checkhost-egress.csv) |
 | Cloudflare, Apple and RIPEstat | Compare published IPv4 and IPv6 ranges | [Source membership, labels and freshness](docs/contracts/privacy-egress-v1.md) |
-| Residential proxies | Load a separately provisioned Layer3 feed | [Local lookup service](services/resi-proxy/) |
+| Residential proxies | Use the daily Layer3 feed or frequent-exit Bloom filter | [Local lookup service](services/resi-proxy/) |
 
 Globalping measurements rotate through probe groups. Groups become eligible for a new
 measurement after seven days. Rows expire after 30 days without an observation.

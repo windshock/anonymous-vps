@@ -19,3 +19,7 @@ __pycache__/
 
 # Agent orchestration scratch/audit state (not product)
 .omo/
+
+# Local residential proxy snapshots
+alwayson.bloom
+alwayson.bloom.feed.json

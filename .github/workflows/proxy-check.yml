@@ -1,0 +1,32 @@
+name: Residential proxy CLI
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/proxy_check.py'
+      - 'services/resi-proxy/app/bloom.py'
+      - 'tests/test_proxy_check.py'
+      - '.github/workflows/proxy-check.yml'
+  pull_request:
+    paths:
+      - 'scripts/proxy_check.py'
+      - 'services/resi-proxy/app/bloom.py'
+      - 'tests/test_proxy_check.py'
+      - '.github/workflows/proxy-check.yml'
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        python: ['3.10', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python tests/test_proxy_check.py -v
