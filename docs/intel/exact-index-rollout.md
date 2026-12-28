@@ -22,6 +22,7 @@ PRODUCTION_VERIFIED → INTEGRATION_COMPLETE` (fail → FIX_AND_RETEST).
 | 2026-12-28 | CONSUMER_READY | ML-X `mlx/exitset.py @ e2c9e59` (330 tests) | exhaustive: Bloom ⊇ Exact (NO/MATCH=0), Bloom FP 1.015% measured; reader activation 0.21s | ML-X |
 | 2026-12-28 | (producer §4) | `ae2785a` | dual-publish in refresh.py (exact alongside bloom, same source_sha256, isolated); 117 tests | anonymous-vps |
 | 2026-12-28 | DUAL_PUBLISH_READY | `index_sha256 052458c5…`, `source_sha256 31c8495c…` | prod `alwayson.exact`(+gz+feed.json) on mlxwork; bloom+exact feed.json paired; both verified | anonymous-vps |
+| 2026-12-28 | SHADOW_VALIDATION | ML-X `632ea74` (INTEL_EXIT_MODE=shadow) | exact loads in alert pod (paired sha, STALE=normal), first record Bloom=Exact match; log `/work/prod/intel/exact-shadow.jsonl`; first check 2026-12-29 12:13 KST | ML-X |
 
 ## Code review (§2) — must be done before production
 
