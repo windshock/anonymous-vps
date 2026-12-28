@@ -125,12 +125,15 @@ spec:
           initContainers:
             - name: pull-build
               image: python:3.12-slim
-              command: ["python","/srv/app/refresh.py"]
+              # numpy is only needed to build the exact index; the bloom build is stdlib and
+              # still runs if this install fails (the exact build is isolated in refresh.py).
+              command: ["sh","-c","pip install --quiet --root-user-action=ignore numpy && python /srv/app/refresh.py"]
               envFrom: [{ secretRef: { name: resi-proxy-layer3 } }]
               env:
                 - { name: FEED_PATH, value: /data/feed/residential_proxies.csv.gz }
                 - { name: PROVIDER_MAP_PATH, value: /data/feed/provider_map.csv }
                 - { name: BLOOM_OUT, value: /work/intel/resi-proxy/alwayson.bloom }
+                - { name: EXACT_OUT, value: /work/intel/resi-proxy/alwayson.exact }
                 - { name: MIN_DAYS, value: "83" }
                 - { name: FPR, value: "0.01" }
               volumeMounts:
@@ -151,8 +154,12 @@ spec:
                     $C copyto "$FEED" gdrive:resi-proxy/residential_proxies.csv.gz || exit 1
                     [ -f "$BLOOM" ] && $C copyto "$BLOOM" gdrive:resi-proxy/alwayson.bloom
                     [ -f "$BLOOM.feed.json" ] && $C copyto "$BLOOM.feed.json" gdrive:resi-proxy/alwayson.bloom.feed.json
+                    EXACT=/work/intel/resi-proxy/alwayson.exact
+                    [ -f "$EXACT.gz" ] && $C copyto "$EXACT.gz" gdrive:resi-proxy/alwayson.exact.gz
+                    [ -f "$EXACT.feed.json" ] && $C copyto "$EXACT.feed.json" gdrive:resi-proxy/alwayson.exact.feed.json
                     echo PUBLIC_LINK_FEED:; $C link gdrive:resi-proxy/residential_proxies.csv.gz
                     echo PUBLIC_LINK_BLOOM:; $C link gdrive:resi-proxy/alwayson.bloom
+                    echo PUBLIC_LINK_EXACT:; $C link gdrive:resi-proxy/alwayson.exact.gz
                     touch "$MARK"
                   else
                     echo "feed unchanged since last Drive upload; skip"
