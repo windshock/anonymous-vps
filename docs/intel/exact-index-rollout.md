@@ -32,7 +32,7 @@ PRODUCTION_VERIFIED → INTEGRATION_COMPLETE` (fail → FIX_AND_RETEST).
 | R2 integrity enforced at load | done | 6e36f7d |
 | R3 unified format contract (v1 frozen) | done | (contract doc) |
 | R4 last_seen aging to query time | done | 6e36f7d |
-| R5 benchmark reproducibility (D/E/meta, P50/95/99, RSS, stage timings, env/seed) | TODO | — |
+| R5 benchmark reproducibility (D/E/meta, P50/95/99, RSS, stage timings, env/seed) | done | 080724c+ |
 | R6 builder validation + doc fix | done | 6e36f7d |
 
 ## Cutover conditions (§6.3)
