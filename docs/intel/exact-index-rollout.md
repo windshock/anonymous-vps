@@ -19,6 +19,9 @@ PRODUCTION_VERIFIED → INTEGRATION_COMPLETE` (fail → FIX_AND_RETEST).
 | 2026-12-28 | CONTRACT_ACCEPTED | `docs/intel/exact-index-contract.md` | ML-X accepted w/ conditions (reserved=0, same source_sha256, 36/72h STALE, config names, shadow jsonl) | ML-X |
 | 2026-12-28 | (producer R1–R6) | `6e36f7d` | R1 strict IPv4, R2 load-time integrity+structural, R4 aging, R6 builder checks — 115 tests pass | anonymous-vps |
 | 2026-12-28 | (sample) | `index_sha256 314c9b6b…` | sample `alwayson.exact`(+gz+feed.json) on mlxwork `/work/intel/resi-proxy/sample/` for Reader dev | anonymous-vps |
+| 2026-12-28 | CONSUMER_READY | ML-X `mlx/exitset.py @ e2c9e59` (330 tests) | exhaustive: Bloom ⊇ Exact (NO/MATCH=0), Bloom FP 1.015% measured; reader activation 0.21s | ML-X |
+| 2026-12-28 | (producer §4) | `ae2785a` | dual-publish in refresh.py (exact alongside bloom, same source_sha256, isolated); 117 tests | anonymous-vps |
+| 2026-12-28 | DUAL_PUBLISH_READY | `index_sha256 052458c5…`, `source_sha256 31c8495c…` | prod `alwayson.exact`(+gz+feed.json) on mlxwork; bloom+exact feed.json paired; both verified | anonymous-vps |
 
 ## Code review (§2) — must be done before production
 
@@ -35,11 +38,11 @@ PRODUCTION_VERIFIED → INTEGRATION_COMPLETE` (fail → FIX_AND_RETEST).
 
 - [x] R1,R2,R4,R6 ; [ ] R5
 - [x] format contract agreed (v1)
-- [ ] producer full tests ; [ ] consumer tests
-- [ ] exhaustive exact vs ground-truth ; [ ] metadata integrity
-- [ ] no Bloom-contract regression
-- [ ] dual-publish live (same source_sha256)
-- [ ] shadow validation (≥1 daily cycle, ≥24h)
+- [x] producer tests (117) ; [x] consumer tests (ML-X 330)
+- [x] exhaustive exact vs ground-truth (producer build == GT sha; ML-X Bloom⊇Exact NO/MATCH=0) ; [x] metadata integrity (sample + prod load-verify)
+- [x] no Bloom-contract regression (bloom bytes unchanged; feed.json additive only)
+- [x] dual-publish live (same source_sha256 31c8495c)
+- [ ] shadow validation (≥1 daily cycle, ≥24h) — **running on ML-X since 2026-12-28**
 - [ ] 0 unexplained mismatches
 - [ ] within ops resource limits ; [ ] real new-data refresh observed
 - [ ] rollback verified
