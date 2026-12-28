@@ -23,6 +23,8 @@ PRODUCTION_VERIFIED → INTEGRATION_COMPLETE` (fail → FIX_AND_RETEST).
 | 2026-12-28 | (producer §4) | `ae2785a` | dual-publish in refresh.py (exact alongside bloom, same source_sha256, isolated); 117 tests | anonymous-vps |
 | 2026-12-28 | DUAL_PUBLISH_READY | `index_sha256 052458c5…`, `source_sha256 31c8495c…` | prod `alwayson.exact`(+gz+feed.json) on mlxwork; bloom+exact feed.json paired; both verified | anonymous-vps |
 | 2026-12-28 | SHADOW_VALIDATION | ML-X `632ea74` (INTEL_EXIT_MODE=shadow) | exact loads in alert pod (paired sha, STALE=normal), first record Bloom=Exact match; log `/work/prod/intel/exact-shadow.jsonl`; first check 2026-12-29 12:13 KST | ML-X |
+| 2026-12-28 | PRODUCTION_VERIFIED | exhaustive Job `mlx-exact-verify-cb71234` (309s) | same_snapshot true (sha 31c8495c); GT 5,270,115 == Exact (0 missing/extra, 0 percent mismatch); reader samples 200k MATCH + 20k percent + 200k below-threshold NO + 200k out-of-feed NO all correct; live 18/18 consistent (0 NO/MATCH) | both |
+| 2026-12-28 | EXACT_PRIMARY | ML-X `17fa576` (INTEL_EXIT_MODE=exact), ML-X owner approved | cutover 15:10 KST; via=exact confirmed in alert pod | ML-X |
 
 ## Code review (§2) — must be done before production
 
@@ -39,14 +41,14 @@ PRODUCTION_VERIFIED → INTEGRATION_COMPLETE` (fail → FIX_AND_RETEST).
 
 - [x] R1,R2,R4,R6 ; [ ] R5
 - [x] format contract agreed (v1)
-- [x] producer tests (117) ; [x] consumer tests (ML-X 330)
-- [x] exhaustive exact vs ground-truth (producer build == GT sha; ML-X Bloom⊇Exact NO/MATCH=0) ; [x] metadata integrity (sample + prod load-verify)
+- [x] producer tests ; [x] consumer tests (ML-X 330)
+- [x] exhaustive exact vs ground-truth (GT 5,270,115 == Exact, 0 miss/extra/pct-mismatch; reader 200k×3 + 20k pct correct) ; [x] metadata integrity
 - [x] no Bloom-contract regression (bloom bytes unchanged; feed.json additive only)
 - [x] dual-publish live (same source_sha256 31c8495c)
-- [ ] shadow validation (≥1 daily cycle, ≥24h) — **running on ML-X since 2026-12-28**
-- [ ] 0 unexplained mismatches
-- [ ] within ops resource limits ; [ ] real new-data refresh observed
-- [ ] rollback verified
+- [x] shadow validation — exhaustive pass + live 18/18 clean; ML-X owner approved early cutover (vendor had not regenerated, so a 24h wait could not add a refresh cycle)
+- [x] 0 unexplained mismatches
+- [x] within ops resource limits (256Mi consumer, 21 MB index) ; [ ] real new-data refresh observed — **deferred (vendor-gated): ML-X confirms new-file activation + STALE-clear + re-run on the next `reference_at` change**
+- [x] rollback verified (fallback→Bloom/MAYBE or INTEL_EXIT_MODE=bloom)
 
 ## TODO (producer)
 
