@@ -6,6 +6,16 @@ Format loosely follows [Keep a Changelog](https://keepachangelog.com/).
 ## [Unreleased] — 2026-12-16
 
 ### Added
+- **Exact IPv4 index (L3EXACT1) with observation metadata.** The residential-proxy "always-on
+  exit" membership moves from the Bloom filter to an exact, lossless `/16`-prefix index
+  (`scripts/exact_index.py`, ~12.3 MB compressed) carrying per-IP `percent_days_seen` and
+  last-seen age. `scripts/proxy_check.py` now defaults to it (MATCH/NO + metadata), with the
+  legacy Bloom kept via `--bloom`. The producer (`services/resi-proxy/app/exact_build.py`)
+  publishes both from the same feed snapshot (same `source_sha256`); the ML-X consumer cut over
+  after an exhaustive same-snapshot match (0 miss/extra/mismatch). Contract:
+  `docs/intel/exact-index-contract.md`; evaluation: `docs/intel/exact-ipv4-index-eval.md`.
+- **Providers:** AkileCloud (AS61112) and PoloCloud (AS151338) — no-KYC/USDT budget VPS.
+
 - **Relay egress context: Globalping.** Globalping lets anyone send GET / HEAD / OPTIONS
   requests from volunteer-hosted probes, many on residential lines, so requesters can borrow
   those IPs as egress. New `scripts/collect_globalping_egress.py` observes each probe's egress

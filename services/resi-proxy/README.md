@@ -12,7 +12,7 @@ Globalping relay-egress set).
 
 ## Offline IP lookup
 
-Save [proxy_check.py](../../scripts/proxy_check.py) and [alwayson.bloom](https://drive.google.com/open?id=120dUDbjjPvqZD3zRmj5F7OXmf33I6yzA) in the same folder. Use Python 3.10+ and the standard library. No API key, full CSV feed or running server is required.
+Save [proxy_check.py](../../scripts/proxy_check.py) and the exact index [alwayson.exact](https://drive.google.com/open?id=19Eau09h4pjmMT9q-hcYDAjYqHL5p3HHp) (decompressed) in the same folder — or run `python3 proxy_check.py --update` to download it. Use Python 3.10+ and the standard library. No API key, full CSV feed or running server is required.
 
 Open a terminal in that folder. Replace the documentation address below with the IPv4 address you want to investigate.
 
@@ -22,38 +22,39 @@ python3 proxy_check.py 192.0.2.1
 python3 proxy_check.py 192.0.2.1 192.0.2.2 --json
 ```
 
-On Windows use `py -3` in place of `python3`. To read another snapshot use `--bloom /path/to/alwayson.bloom`.
+On Windows use `py -3` in place of `python3`. The legacy Bloom filter still works with `--bloom /path/to/alwayson.bloom`.
 
 ### Read the result
 
-- **MAYBE** means the IPv4 address might be in this snapshot’s frequent-exit subset. The target false-positive rate is 1% among nonmembers. Verify against the raw feed and request behavior before taking action.
+- **MATCH** means the address is in the published snapshot of frequent exits. The JSON carries `percent_days_seen`, an estimated `observed_days` (e.g. "29 of 30"), `last_seen_days_ago` (aged to the query time, day granularity), and `data_status` (FRESH/STALE). Exact membership against the published snapshot, with no Bloom-filter false positives.
 - **NO** means the address is absent from this subset for a valid snapshot. It could still be a recent or occasional proxy.
 - **INVALID** means the input could not be parsed. **UNSUPPORTED** means IPv6.
+- With `--bloom`, a possible match is **MAYBE** (target false-positive rate 1% among nonmembers), not MATCH.
 
-The publisher selects addresses with `percent_days_seen >= 83` over the last 30 days. This filter cannot identify a user, confirm malicious activity, or return provider names and last-seen dates.
+The publisher selects addresses with `percent_days_seen >= 83` over the last 30 days. A match is infrastructure context — it cannot identify a user or confirm malicious activity, and reflects one dated snapshot.
 
 ### Check a list
 
-Supply one IPv4 address per line. Blank lines are ignored. The file is memory-mapped once per run. Output is tab-separated by default. Add `--json` for JSON Lines.
+Supply one IPv4 address per line. Blank lines are ignored. Output is tab-separated by default. Add `--json` for JSON Lines.
 
 ```bash
 python3 proxy_check.py --file ips.txt --json > results.jsonl
 printf '192.0.2.1\n192.0.2.2\n' | python3 proxy_check.py --stdin
 ```
 
-Exit status 0 means processing succeeded, 1 indicates at least one invalid or unsupported address, and 2 indicates an input, file or update error. Both MAYBE and NO are successful lookups.
+Exit status 0 means processing succeeded, 1 indicates at least one invalid or unsupported address, and a nonzero status otherwise indicates an input, file or update error. MATCH and NO are both successful lookups.
 
 ### Refresh the snapshot
 
-Only the explicit command below contacts Google Drive. Run it separately from any query. It replaces the selected Bloom file after checking its header, length and threshold. It does not verify publisher signatures or freshness.
+Only the explicit command below contacts Google Drive. Run it separately from any query. It verifies the downloaded index (header, length, prefix table, metadata ranges and the trailing sha256) before activating it, and keeps the previous copy if the download or verification fails. It does not verify publisher signatures.
 
 ```bash
 python3 proxy_check.py --update
 ```
 
-If Google Drive blocks the download, use the [public mirror](#public-mirror-google-drive). Check the [feed metadata](https://drive.google.com/open?id=1jgypdbtNnDifWK8nMgXNvx44JrFPI0PK) for the published source date. The local header alone cannot establish freshness. The publisher refreshes daily and may retain an older snapshot when a refresh fails.
+If Google Drive blocks the download, use the [public mirror](#public-mirror-google-drive). The [feed metadata](https://drive.google.com/open?id=1xS20yXVaso6igRg9T4cSOBTO0ph_hWV2) carries the published `reference_at`; the local header's `data_status` alone cannot establish freshness. The publisher refreshes daily and keeps an older snapshot when a refresh fails.
 
-For counts, last-seen dates or provider details, use the full feed and HTTP lookup service below.
+For the full feed and HTTP lookup service, see below.
 
 ## What lives where (this is a PUBLIC repo)
 
@@ -128,6 +129,8 @@ The files are **overwritten in place**, so these links are stable and always poi
 | `residential_proxies.csv.gz` | https://drive.google.com/open?id=1LpNebS3QoQnrQs0uuacKIVTl7XiNszJE | raw Layer3 residential-proxy feed (gzip CSV: `ip,last_seen,percent_days_seen,data_sources`) |
 | `alwayson.bloom` | https://drive.google.com/open?id=120dUDbjjPvqZD3zRmj5F7OXmf33I6yzA | always-on bloom filter (format below) |
 | `alwayson.bloom.feed.json` | https://drive.google.com/open?id=1jgypdbtNnDifWK8nMgXNvx44JrFPI0PK | bloom metadata (source feed `last_modified`, record count, params) |
+| `alwayson.exact.gz` | https://drive.google.com/open?id=19Eau09h4pjmMT9q-hcYDAjYqHL5p3HHp | exact IPv4 index + observation metadata (L3EXACT1, gzip) — the default for `proxy_check.py` |
+| `alwayson.exact.feed.json` | https://drive.google.com/open?id=1xS20yXVaso6igRg9T4cSOBTO0ph_hWV2 | exact index metadata (`source_sha256`, `reference_at`, counts) |
 
 - **Cadence:** refreshed **once per day**; a published file can lag the Layer3 source by up to
   **~24 h** (single daily pull, and on a pull failure the previous data is kept).

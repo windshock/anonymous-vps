@@ -7,26 +7,32 @@ check for a public relay or privacy service, and see whether the address appeare
 
 ## Check a residential proxy IP locally
 
-Use [proxy_check.py](scripts/proxy_check.py) with Python 3.10+ to check IPv4 addresses against a
-small Bloom filter. The script uses only the standard library. No API key or lookup server is required.
+Use [proxy_check.py](scripts/proxy_check.py) with Python 3.10+ to check IPv4 addresses against an
+**exact** index of frequent residential-proxy exits — exact membership plus, per address, how often
+it was observed and how recently. Standard library only, single file; no API key, no lookup server,
+and no third-party Python dependency for lookups.
 
 ```bash
 curl -fsSLO https://raw.githubusercontent.com/windshock/anonymous-vps/main/scripts/proxy_check.py
-python3 proxy_check.py --update
+python3 proxy_check.py --update          # ~12.3 MB download (public Google Drive)
 python3 proxy_check.py 192.0.2.1
 ```
 
-Replace the example address with the IPv4 address you want to check. Only `--update` contacts
-Google Drive. Queries stay on your machine. For offline setup, put
-[alwayson.bloom](https://drive.google.com/open?id=120dUDbjjPvqZD3zRmj5F7OXmf33I6yzA)
-beside the script and skip the update command.
+Only `--update` contacts the network; queries stay on your machine. For offline setup, put
+[alwayson.exact](https://drive.google.com/open?id=19Eau09h4pjmMT9q-hcYDAjYqHL5p3HHp) (decompressed)
+beside the script.
 
-- **MAYBE** means a possible match. The target false-positive rate is 1%. Verify the evidence before taking action.
-- **NO** means the address is absent from this snapshot’s frequent-exit subset. Occasional proxy use is still possible.
+- **MATCH** — in the published snapshot, with `percent_days_seen` (e.g. "observed 29 of the last
+  30 days") and `last_seen_days_ago`. Exact membership checks against the published snapshot, with
+  no Bloom-filter false positives. It is still infrastructure, not a verdict — verify the observation
+  time and request behavior before acting.
+- **NO** — absent from this snapshot's frequent-exit subset (occasional proxy use is still possible).
 
-The December 27, 2026 snapshot contains **5,270,115 entries in 6.31 MB**. The publisher selects
-IPv4 entries observed on at least 83% of the last 30 days. Counts change with each refresh.
-Run `python3 proxy_check.py --info` to inspect your copy.
+The snapshot holds **5.27 million residential-proxy entries (~12.3 MB compressed)**, selecting IPv4
+addresses observed on at least 83% of the last 30 days, refreshed daily; counts and dates change with
+each snapshot (`--info` shows the reference time). The filter cannot identify a user or confirm
+malicious activity, and reflects one dated snapshot. The legacy Bloom filter still works with
+`--bloom alwayson.bloom` (returns MAYBE for a possible match).
 
 [Batch queries, JSON output and updates](services/resi-proxy/#offline-ip-lookup) · [Full feed and metadata](services/resi-proxy/#public-mirror-google-drive)
 
