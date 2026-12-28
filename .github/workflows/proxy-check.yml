@@ -1,24 +1,36 @@
 name: Residential proxy CLI
+
+# Exact index (L3EXACT1) + legacy Bloom: builder, reader, public CLI. Synthetic data
+# only — never downloads the real Layer3 feed or touches the cluster.
 on:
   workflow_dispatch:
   push:
     paths:
       - 'scripts/proxy_check.py'
+      - 'scripts/exact_index.py'
+      - 'scripts/exact_index_bench.py'
       - 'services/resi-proxy/app/bloom.py'
+      - 'services/resi-proxy/app/exact_build.py'
       - 'tests/test_proxy_check.py'
+      - 'tests/test_exact_index.py'
+      - 'tests/test_exact_build.py'
       - '.github/workflows/proxy-check.yml'
   pull_request:
     paths:
       - 'scripts/proxy_check.py'
+      - 'scripts/exact_index.py'
       - 'services/resi-proxy/app/bloom.py'
+      - 'services/resi-proxy/app/exact_build.py'
       - 'tests/test_proxy_check.py'
+      - 'tests/test_exact_index.py'
+      - 'tests/test_exact_build.py'
       - '.github/workflows/proxy-check.yml'
 permissions:
   contents: read
 jobs:
-  offline:
+  cli:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     strategy:
       matrix:
         python: ['3.10', '3.13']
@@ -29,4 +41,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-      - run: python tests/test_proxy_check.py -v
+      - name: Install test deps (numpy for the builder; reader/CLI are stdlib-only)
+        run: python -m pip install --quiet pytest numpy
+      - name: Public CLI (stdlib only, no numpy) — unittest form the README uses
+        run: python tests/test_proxy_check.py -v
+      - name: Exact builder/reader + CLI + bloom compat (synthetic)
+        run: python -m pytest tests/test_proxy_check.py tests/test_exact_index.py tests/test_exact_build.py -q
+      - name: README quick-start commands parse/run offline
+        run: |
+          python scripts/proxy_check.py --help >/dev/null
+          python scripts/exact_index_bench.py --n 20000 --negatives 5000
