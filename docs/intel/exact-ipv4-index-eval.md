@@ -88,7 +88,9 @@ positives over 200k–1M confirmed non-members.
 ## 5. Performance (§6)
 
 Workload is tiny (a few–tens of IPs per 2-minute alert run, no latency target), so
-performance does not decide anything — all methods are sub-microsecond. For the record
+performance does not decide anything — every method answers in well under the per-run
+budget (single-call p50 ranges from 0.33 µs for E to 3.1 µs for the scalar-numpy C path;
+all negligible against a few-IP, 2-minute workload). For the record
 (same Mac/Python, fixed seed, interleaved, median of reps):
 
 - Single-call latency p50: **E 334 ns**, D 375 ns, Bloom ~1.6 µs, C-scalar 3.1 µs
@@ -151,7 +153,10 @@ membership 10.8/10.0 MB, +percent 16.1/11.7 MB, **+percent+days 21.3/12.3 MB (ra
 Lookup verified exact. This replaces a bare `MAYBE` with, e.g.,
 `{"membership":"MATCH","percent_days_seen":96,"last_seen_days_ago":1}`.
 
-## 8. File format `L3EXACT1` / `L3EXACTM1` (`scripts/exact_index.py`)
+## 8. File format `L3EXACT1` (`scripts/exact_index.py`)
+
+(`L3EXACTM1` is not a separate format — it is the metadata **profile** of `L3EXACT1`:
+same magic and version, with `FLAG_META` set. See `docs/intel/exact-index-contract.md`.)
 
 Little-endian. 72-byte header (`<8sHHQBBHQQ32s`): magic `L3EXACT1`, version=1, flags
 (bit0 = has_metadata), entry_count, min_days (25), generated_at, reference_at,
