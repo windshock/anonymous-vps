@@ -1,0 +1,53 @@
+# Exact Index rollout — state log
+
+Tracks the Bloom → Exact IPv4 Index cutover (owner-approved 2026-12-28, E = exact +
+metadata). anonymous-vps = coordinator; ML-X = consumer. Each transition records the
+commit / data version / verification / owner. Production (Bloom, CronJob, Drive, ML-X
+contract) stays intact until all §6.3 conditions pass; INTEGRATION_COMPLETE only after a
+real ops cutover + post-validation.
+
+## State
+
+`OWNER_APPROVED → CONTRACT_PROPOSED → CONTRACT_ACCEPTED → PRODUCER_READY →
+CONSUMER_READY → DUAL_PUBLISH_READY → SHADOW_VALIDATION → EXACT_PRIMARY →
+PRODUCTION_VERIFIED → INTEGRATION_COMPLETE` (fail → FIX_AND_RETEST).
+
+| date (UTC) | state | commit / artifact | result | who |
+|---|---|---|---|---|
+| 2026-12-28 | OWNER_APPROVED | — | E adopted; scope approved | owner |
+| 2026-12-28 | CONTRACT_PROPOSED | branch `experiment/exact-ipv4-index` | contract v1 sent to ML-X | anonymous-vps |
+| 2026-12-28 | CONTRACT_ACCEPTED | `docs/intel/exact-index-contract.md` | ML-X accepted w/ conditions (reserved=0, same source_sha256, 36/72h STALE, config names, shadow jsonl) | ML-X |
+| 2026-12-28 | (producer R1–R6) | `6e36f7d` | R1 strict IPv4, R2 load-time integrity+structural, R4 aging, R6 builder checks — 115 tests pass | anonymous-vps |
+| 2026-12-28 | (sample) | `index_sha256 314c9b6b…` | sample `alwayson.exact`(+gz+feed.json) on mlxwork `/work/intel/resi-proxy/sample/` for Reader dev | anonymous-vps |
+
+## Code review (§2) — must be done before production
+
+| item | status | commit |
+|---|---|---|
+| R1 strict IPv4 validation | done | 6e36f7d |
+| R2 integrity enforced at load | done | 6e36f7d |
+| R3 unified format contract (v1 frozen) | done | (contract doc) |
+| R4 last_seen aging to query time | done | 6e36f7d |
+| R5 benchmark reproducibility (D/E/meta, P50/95/99, RSS, stage timings, env/seed) | TODO | — |
+| R6 builder validation + doc fix | done | 6e36f7d |
+
+## Cutover conditions (§6.3)
+
+- [x] R1,R2,R4,R6 ; [ ] R5
+- [x] format contract agreed (v1)
+- [ ] producer full tests ; [ ] consumer tests
+- [ ] exhaustive exact vs ground-truth ; [ ] metadata integrity
+- [ ] no Bloom-contract regression
+- [ ] dual-publish live (same source_sha256)
+- [ ] shadow validation (≥1 daily cycle, ≥24h)
+- [ ] 0 unexplained mismatches
+- [ ] within ops resource limits ; [ ] real new-data refresh observed
+- [ ] rollback verified
+
+## TODO (producer)
+
+R5 benchmark upgrade; §4 producer pipeline (refresh.py: build Bloom + exact from one
+snapshot, same source_sha256, atomic publish, manifest-last, Drive mirror of
+`alwayson.exact.gz`); §7 public CLI (`proxy_check.py` exact default + Bloom compat); §8 CI
+(`proxy-check.yml` exact builder/reader, synthetic only); DUAL_PUBLISH_READY → coordinate
+shadow with ML-X (scheduled, spans a daily cycle) → cutover → README/docs → final report.
