@@ -25,12 +25,14 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bloom
+import exact_build
 
 FEED_URL = os.environ.get("INTEL_FEED_URL", "https://api.layer3intel.com/feed/v1/residential_proxies")
 PROVIDER_MAP_URL = os.environ.get("PROVIDER_MAP_URL", "https://api.layer3intel.com/feed/v1/provider_map")
 FEED_PATH = Path(os.environ.get("FEED_PATH", "/data/feed/residential_proxies.csv.gz"))
 PROVIDER_MAP_PATH = Path(os.environ.get("PROVIDER_MAP_PATH", "/data/feed/provider_map.csv"))
 BLOOM_OUT = Path(os.environ.get("BLOOM_OUT", "/work/intel/resi-proxy/alwayson.bloom"))
+EXACT_OUT = Path(os.environ.get("EXACT_OUT", str(Path(os.environ.get("BLOOM_OUT", "/work/intel/resi-proxy/alwayson.bloom")).parent / "alwayson.exact")))
 MIN_DAYS = int(os.environ.get("MIN_DAYS", "83"))          # percent_days_seen >= 83 (~25 of 30 days)
 FPR = float(os.environ.get("FPR", "0.01"))
 MIN_INTERVAL = int(os.environ.get("MIN_INTERVAL_SEC", str(24 * 3600)))
@@ -95,6 +97,28 @@ def _publish_drive(feed: Path) -> None:
         print("drive publish 타임아웃 — 업로드만 보류", file=sys.stderr)
 
 
+def _http_to_iso(s: str | None) -> str:
+    if not s:
+        return ""
+    try:
+        import email.utils
+        dt = email.utils.parsedate_to_datetime(s)
+        return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(dt.timestamp()))
+    except Exception:  # noqa: BLE001
+        return ""
+
+
+def _build_exact(src_sha: str, slm: str) -> None:
+    """Build the exact index alongside the bloom from the same feed snapshot. Isolated:
+    a failure here never fails the refresh or the bloom (the existing contract)."""
+    try:
+        exact_build.build_exact(
+            FEED_PATH, EXACT_OUT, EXACT_OUT.parent / (EXACT_OUT.name + ".feed.json"),
+            source_sha256=src_sha, source_last_modified=slm)
+    except Exception as e:  # noqa: BLE001
+        print(f"exact index 생성 실패({type(e).__name__}: {e}) — bloom 정상, exact만 보류", file=sys.stderr)
+
+
 def _build(feed: Path, out: Path) -> int:
     added = bloom.build_bloom(feed, out, min_days=MIN_DAYS, fpr=FPR,
                               ip_field="ip", days_field="percent_days_seen")
@@ -109,6 +133,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Pull Layer3 feed (single puller) + build always-on bloom")
     ap.add_argument("--force", action="store_true", help="ignore unchanged/min-interval guards")
     ap.add_argument("--bloom-only", action="store_true", help="rebuild bloom from the existing feed, no pull")
+    ap.add_argument("--exact-only", action="store_true", help="rebuild exact index from the existing feed, no pull")
     args = ap.parse_args()
 
     meta_path = BLOOM_OUT.parent / (BLOOM_OUT.name + ".feed.json")
@@ -119,6 +144,13 @@ def main() -> int:
             print(f"feed 없음: {FEED_PATH}", file=sys.stderr)
             return 2
         return _build(FEED_PATH, BLOOM_OUT)
+
+    if args.exact_only:
+        if not FEED_PATH.exists():
+            print(f"feed 없음: {FEED_PATH}", file=sys.stderr)
+            return 2
+        _build_exact(exact_build.file_sha256(FEED_PATH), _http_to_iso(prev.get("source_last_modified")))
+        return 0
 
     headers = _headers()
     meta = _head(FEED_URL, headers)
@@ -147,8 +179,12 @@ def main() -> int:
 
     rc = _build(FEED_PATH, BLOOM_OUT)
     if rc == 0:
-        meta_path.write_text(json.dumps({**meta, "pulled_at": time.time()}))
+        src_sha = exact_build.file_sha256(FEED_PATH)   # same snapshot for bloom + exact
+        slm = _http_to_iso(meta.get("last_modified"))
+        meta_path.write_text(json.dumps({**meta, "pulled_at": time.time(),
+                                         "source_sha256": src_sha, "source_last_modified": slm}))
         _publish_drive(FEED_PATH)   # opt-in; failure here doesn't fail the refresh
+        _build_exact(src_sha, slm)  # additive; isolated from bloom/refresh success
     return rc
 
 
