@@ -22,9 +22,17 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import exact_index as X  # noqa: E402
 
-MIN_PCT = int(os.environ.get("MIN_DAYS", "83"))     # percent_days_seen >= 83 (canonical)
-MIN_OBSERVED_DAYS = 25
+MIN_PCT = int(os.environ.get("MIN_DAYS", "83"))     # percent_days_seen >= 83 (canonical always-on)
 WINDOW = 30
+
+
+def _observed_days(min_pct: int) -> int:
+    """Header min_days annotation: the percent floor expressed in feed-days over WINDOW
+    (83% -> 25, 17% -> 5). Purely informational; selection is on percent_days_seen."""
+    return round(min_pct * WINDOW / 100)
+
+
+MIN_OBSERVED_DAYS = _observed_days(MIN_PCT)          # 25, kept for importers
 
 
 def _ip4(s: str):
@@ -47,10 +55,15 @@ def file_sha256(path: Path) -> str:
 
 
 def build_exact(feed: Path, out: Path, feedjson: Path, *, source_sha256: str,
-                source_last_modified: str = "", generated_at: int | None = None) -> dict:
-    """Stream the feed, select pct>=MIN_PCT, and write out (L3EXACT1 metadata profile),
-    out.gz, and feedjson. Returns the feed.json metadata dict."""
+                source_last_modified: str = "", generated_at: int | None = None,
+                min_pct: int = MIN_PCT) -> dict:
+    """Stream the feed, select pct>=min_pct, and write out (L3EXACT1 metadata profile),
+    out.gz, and feedjson. Returns the feed.json metadata dict. min_pct defaults to the
+    canonical always-on floor (83); pass a lower floor (e.g. 17) to build the wider
+    residential index — the per-IP percent_days_seen metadata lets a reader label bands."""
     import numpy as np
+
+    min_observed = _observed_days(min_pct)
 
     sel_ip = array("I")
     sel_pct = array("B")
@@ -69,7 +82,7 @@ def build_exact(feed: Path, out: Path, feedjson: Path, *, source_sha256: str,
                 pct = int(float(p[2]))
             except ValueError:
                 continue
-            if pct < MIN_PCT:
+            if pct < min_pct:
                 continue
             try:
                 ls = int(float(p[1])) & 0xFFFFFFFF
@@ -81,7 +94,7 @@ def build_exact(feed: Path, out: Path, feedjson: Path, *, source_sha256: str,
 
     ip = np.frombuffer(sel_ip, dtype=np.uint32)
     if ip.size == 0:
-        raise ValueError(f"no entries passed selection (percent_days_seen >= {MIN_PCT}); field/format?")
+        raise ValueError(f"no entries passed selection (percent_days_seen >= {min_pct}); field/format?")
     order = np.argsort(ip, kind="stable")
     ip_s = ip[order]
     # the feed is deduplicated, but dedup defensively so build() never rejects
@@ -95,7 +108,7 @@ def build_exact(feed: Path, out: Path, feedjson: Path, *, source_sha256: str,
     days_ago = np.clip((np.uint32(ref) - last_s) // 86400, 0, 255).astype(np.uint8)
     gen = int(time.time()) if generated_at is None else int(generated_at)
 
-    X.build(ip_s, out, min_days=MIN_OBSERVED_DAYS, generated_at=gen, reference_at=ref,
+    X.build(ip_s, out, min_days=min_observed, generated_at=gen, reference_at=ref,
             src_sha256=bytes.fromhex(source_sha256), percent=pct_s, days_ago=days_ago,
             window_days=WINDOW)
 
@@ -110,8 +123,8 @@ def build_exact(feed: Path, out: Path, feedjson: Path, *, source_sha256: str,
     meta = {
         "schema_version": 1, "format": "L3EXACT1", "profile": "L3EXACTM1", "has_metadata": True,
         "source": "Layer3 Intel", "address_family": "IPv4", "entry_count": int(ip_s.size),
-        "observation_window_days": WINDOW, "min_percent_days_seen": MIN_PCT,
-        "min_observed_days": MIN_OBSERVED_DAYS,
+        "observation_window_days": WINDOW, "min_percent_days_seen": min_pct,
+        "min_observed_days": min_observed,
         "reference_at": _iso(ref), "generated_at": _iso(gen),
         "source_last_modified": source_last_modified or _iso(ref),
         "source_sha256": source_sha256, "index_sha256": idx_sha,

@@ -66,3 +66,26 @@ def test_empty_selection_raises(tmp_path):
     with pytest.raises(ValueError):
         EB.build_exact(feed, tmp_path / "o.exact", tmp_path / "o.json",
                        source_sha256="00" * 32)
+
+
+def test_build_exact_lower_floor_residential(tmp_path):
+    ref = 1_798_000_000
+    rows = [
+        ("10.0.0.1", ref, 100),   # always-on
+        ("10.0.0.2", ref, 60),    # frequent  -> in >=17, absent from >=83
+        ("10.0.0.3", ref, 30),    # occasional-> in >=17, absent from >=83
+        ("10.0.0.4", ref, 10),    # rare      -> below the 17 floor, absent from both
+    ]
+    feed = _feed(tmp_path, rows)
+    out = tmp_path / "residential.exact"
+    meta = EB.build_exact(feed, out, tmp_path / "residential.exact.feed.json",
+                          source_sha256="00" * 32, min_pct=17)
+    assert meta["entry_count"] == 3                   # 100, 60, 30 pass; 10 does not
+    assert meta["min_percent_days_seen"] == 17
+    assert meta["min_observed_days"] == 5             # round(17 * 30 / 100)
+
+    idx = X.ExactIndex(out)
+    assert idx.lookup("10.0.0.2", now=ref)["percent_days_seen"] == 60   # frequent, present
+    assert idx.lookup("10.0.0.3", now=ref)["percent_days_seen"] == 30   # occasional, present
+    assert idx.lookup("10.0.0.4", now=ref)["membership"] == "NO"        # below the floor
+    idx.close()

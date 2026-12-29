@@ -134,8 +134,15 @@ spec:
                 - { name: PROVIDER_MAP_PATH, value: /data/feed/provider_map.csv }
                 - { name: BLOOM_OUT, value: /work/intel/resi-proxy/alwayson.bloom }
                 - { name: EXACT_OUT, value: /work/intel/resi-proxy/alwayson.exact }
+                - { name: RESIDENTIAL_OUT, value: /work/intel/resi-proxy/residential.exact }
                 - { name: MIN_DAYS, value: "83" }
+                - { name: RESIDENTIAL_MIN_PCT, value: "17" }
                 - { name: FPR, value: "0.01" }
+              # Bloom + always-on exact write first (ML-X's critical artifacts); the wider
+              # residential build (>=17% is a subset of the ~80M-row feed, no feed strings)
+              # peaks well under this. Headroom so the residential build can never OOM-kill
+              # the container after the critical artifacts are already on NFS.
+              resources: { requests: { cpu: "250m", memory: "1Gi" }, limits: { cpu: "2", memory: "4Gi" } }
               volumeMounts:
                 - { name: code, mountPath: /srv/app }
                 - { name: feed, mountPath: /data/feed }
@@ -157,9 +164,13 @@ spec:
                     EXACT=/work/intel/resi-proxy/alwayson.exact
                     [ -f "$EXACT.gz" ] && $C copyto "$EXACT.gz" gdrive:resi-proxy/alwayson.exact.gz
                     [ -f "$EXACT.feed.json" ] && $C copyto "$EXACT.feed.json" gdrive:resi-proxy/alwayson.exact.feed.json
+                    RESI=/work/intel/resi-proxy/residential.exact
+                    [ -f "$RESI.gz" ] && $C copyto "$RESI.gz" gdrive:resi-proxy/residential.exact.gz
+                    [ -f "$RESI.feed.json" ] && $C copyto "$RESI.feed.json" gdrive:resi-proxy/residential.exact.feed.json
                     echo PUBLIC_LINK_FEED:; $C link gdrive:resi-proxy/residential_proxies.csv.gz
                     echo PUBLIC_LINK_BLOOM:; $C link gdrive:resi-proxy/alwayson.bloom
                     echo PUBLIC_LINK_EXACT:; $C link gdrive:resi-proxy/alwayson.exact.gz
+                    echo PUBLIC_LINK_RESIDENTIAL:; $C link gdrive:resi-proxy/residential.exact.gz
                     touch "$MARK"
                   else
                     echo "feed unchanged since last Drive upload; skip"

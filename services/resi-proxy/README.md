@@ -14,20 +14,24 @@ Globalping relay-egress set).
 
 Save [proxy_check.py](../../scripts/proxy_check.py) and the exact index [alwayson.exact](https://drive.google.com/open?id=19Eau09h4pjmMT9q-hcYDAjYqHL5p3HHp) (decompressed) in the same folder — or run `python3 proxy_check.py --update` to download it. Use Python 3.10+ and the standard library. No API key, full CSV feed or running server is required.
 
+The default `alwayson.exact` is the **always-on** band only (seen on ≥83% of the last 30 days). To match exits across every band — e.g. to find attacker IPs that are only occasional residential proxies — add `--residential`, which uses the wider `residential.exact` index (floor ≥17%, ~27 M IP, ~78 MB): `python3 proxy_check.py --residential --update` once, then `--residential` on each query.
+
 Open a terminal in that folder. Replace the documentation address below with the IPv4 address you want to investigate.
 
 ```bash
 python3 proxy_check.py --info
 python3 proxy_check.py 192.0.2.1
 python3 proxy_check.py 192.0.2.1 192.0.2.2 --json
+python3 proxy_check.py --residential --file ips.txt   # all bands (occasional and up)
 ```
 
 On Windows use `py -3` in place of `python3`. The legacy Bloom filter still works with `--bloom /path/to/alwayson.bloom`.
 
 ### Read the result
 
-- **MATCH** means the address is in the published snapshot of frequent exits. The JSON carries `percent_days_seen`, an estimated `observed_days` (e.g. "29 of 30"), `last_seen_days_ago` (aged to the query time, day granularity), and `data_status` (FRESH/STALE). Exact membership against the published snapshot, with no Bloom-filter false positives.
-- **NO** means the address is absent from this subset for a valid snapshot. It could still be a recent or occasional proxy.
+- **MATCH** means the address is in the published snapshot. The JSON carries `percent_days_seen`, a `frequency_band`, an estimated `observed_days` (e.g. "29 of 30"), `last_seen_days_ago` (aged to the query time, day granularity), and `data_status` (FRESH/STALE). Exact membership against the published snapshot, with no Bloom-filter false positives.
+  - **`frequency_band`** reports how often the exit was seen over the 30-day window: `always-on` (≥83%), `frequent` (50–82%), `occasional` (17–49%), `rare` (<17%). It is **context, not severity** — a higher band only means more days seen, never "more malicious".
+- **NO** means the address is absent from **this** index/snapshot — **not** proof it is not a proxy. The default `alwayson.exact` holds only the `always-on` band, so a frequent/occasional exit reads NO against it. Run with `--residential` (the `residential.exact` index, floor ≥17%) to see the lower bands; an address can still be a rarer or brand-new proxy below even that floor.
 - **INVALID** means the input could not be parsed. **UNSUPPORTED** means IPv6.
 - With `--bloom`, a possible match is **MAYBE** (target false-positive rate 1% among nonmembers), not MATCH.
 
@@ -84,8 +88,10 @@ Layer3 feed (api.layer3intel.com)  ──daily pull (single puller)──▶  re
   provider_map.csv                                                   └─ always-on bloom file ─▶ shared NFS ─▶ ML-X alert pod (reads file, every 2 min)
 ```
 
-- `app/refresh.py` — single daily puller; keeps the feed, builds the always-on bloom. HEAD/ETag
-  skip, 24 h min-interval, 429-safe (keeps existing data on any failure).
+- `app/refresh.py` — single daily puller; keeps the feed, builds the always-on bloom and, from the
+  same snapshot (same `source_sha256`), two exact indexes: `alwayson.exact` (≥83%) and the wider
+  `residential.exact` (≥17%, all bands). HEAD/ETag skip, 24 h min-interval, 429-safe (keeps existing
+  data on any failure); the exact builds are isolated — a failure never fails the bloom or the refresh.
 - `app/server.py` — loads the feed into compact sorted arrays (numpy); `GET /lookup?ip=`,
   `/healthz`, `/stats`; reloads when the feed mtime changes.
 - `app/bloom.py` — `L3BLOOM1` builder (`percent_days_seen >= 83`, FP 0.01, blake2b double-hash).
@@ -129,8 +135,10 @@ The files are **overwritten in place**, so these links are stable and always poi
 | `residential_proxies.csv.gz` | https://drive.google.com/open?id=1LpNebS3QoQnrQs0uuacKIVTl7XiNszJE | raw Layer3 residential-proxy feed (gzip CSV: `ip,last_seen,percent_days_seen,data_sources`) |
 | `alwayson.bloom` | https://drive.google.com/open?id=120dUDbjjPvqZD3zRmj5F7OXmf33I6yzA | always-on bloom filter (format below) |
 | `alwayson.bloom.feed.json` | https://drive.google.com/open?id=1jgypdbtNnDifWK8nMgXNvx44JrFPI0PK | bloom metadata (source feed `last_modified`, record count, params) |
-| `alwayson.exact.gz` | https://drive.google.com/open?id=19Eau09h4pjmMT9q-hcYDAjYqHL5p3HHp | exact IPv4 index + observation metadata (L3EXACT1, gzip) — the default for `proxy_check.py` |
+| `alwayson.exact.gz` | https://drive.google.com/open?id=19Eau09h4pjmMT9q-hcYDAjYqHL5p3HHp | exact IPv4 index + observation metadata (L3EXACT1, gzip) — the default for `proxy_check.py` (always-on band, `percent_days_seen >= 83`, ~5.26 M IP, ~12 MB) |
 | `alwayson.exact.feed.json` | https://drive.google.com/open?id=1xS20yXVaso6igRg9T4cSOBTO0ph_hWV2 | exact index metadata (`source_sha256`, `reference_at`, counts) |
+| `residential.exact.gz` | https://drive.google.com/open?id=1lS-q1x2odgi3SrRvTY5Lskyd1YEML2aY | **wider** exact index (L3EXACT1, gzip): same format, lower floor (`percent_days_seen >= 17`, ~27.1 M IP, ~78 MB). Covers the frequent/occasional bands the always-on index omits — use with `proxy_check.py --residential` |
+| `residential.exact.feed.json` | https://drive.google.com/open?id=1HmkR0707sqM2WCf_n9AW_JRESjowpGni | residential index metadata (same `source_sha256` as the always-on pair) |
 
 - **Cadence:** refreshed **once per day**; a published file can lag the Layer3 source by up to
   **~24 h** (single daily pull, and on a pull failure the previous data is kept).

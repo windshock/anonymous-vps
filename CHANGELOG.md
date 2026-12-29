@@ -3,6 +3,20 @@
 All notable changes to the Anonymous VPS Intelligence dataset and tooling.
 Format loosely follows [Keep a Changelog](https://keepachangelog.com/).
 
+## [Unreleased] — 2026-12-29
+
+### Added
+- **Wider residential index + frequency bands.** Alongside the always-on `alwayson.exact`
+  (`percent_days_seen >= 83`), the producer now publishes `residential.exact` — the same
+  L3EXACT1 format with a lower floor (`>= 17`, ~27.1 M IP, ~78 MB compressed), built from the
+  **same feed snapshot and `source_sha256`**. `proxy_check.py --residential` uses it, and every
+  MATCH now reports a `frequency_band`: `always-on` (≥83%), `frequent` (50–82%), `occasional`
+  (17–49%), `rare` (<17%) — context, not severity. The help/output also make explicit that a
+  `NO` means "absent from **this** index", not "not a proxy" (the default always-on index omits
+  the lower bands). The always-on index, the Bloom, and the ML-X contract are unchanged;
+  `exact_build.build_exact(..., min_pct=)` and `refresh.py --residential-only` drive the second
+  build, isolated so it can never fail the bloom or the always-on exact.
+
 ## [Unreleased] — 2026-12-16
 
 ### Added

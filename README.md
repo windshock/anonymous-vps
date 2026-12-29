@@ -14,23 +14,29 @@ and no third-party Python dependency for lookups.
 
 ```bash
 curl -fsSLO https://raw.githubusercontent.com/windshock/anonymous-vps/main/scripts/proxy_check.py
-python3 proxy_check.py --update          # ~12.3 MB download (public Google Drive)
+python3 proxy_check.py --update              # ~12.3 MB download (public Google Drive)
 python3 proxy_check.py 192.0.2.1
+python3 proxy_check.py --residential --update # wider index, all bands (~78 MB)
 ```
 
 Only `--update` contacts the network; queries stay on your machine. For offline setup, put
 [alwayson.exact](https://drive.google.com/open?id=19Eau09h4pjmMT9q-hcYDAjYqHL5p3HHp) (decompressed)
 beside the script.
 
-- **MATCH** — in the published snapshot, with `percent_days_seen` (e.g. "observed 29 of the last
-  30 days") and `last_seen_days_ago`. Exact membership checks against the published snapshot, with
-  no Bloom-filter false positives. It is still infrastructure, not a verdict — verify the observation
-  time and request behavior before acting.
-- **NO** — absent from this snapshot's frequent-exit subset (occasional proxy use is still possible).
+- **MATCH** — in the published snapshot, with `percent_days_seen`, a `frequency_band`, an estimate
+  of days observed, and `last_seen_days_ago`. Exact membership checks against the published snapshot,
+  with no Bloom-filter false positives. The band — `always-on` (≥83% of days), `frequent` (50–82%),
+  `occasional` (17–49%), `rare` (<17%) — is context, not severity. It is still infrastructure, not a
+  verdict — verify the observation time and request behavior before acting; a match is never grounds
+  for an automatic block.
+- **NO** — absent from **this** index, which is not proof the IP is not a proxy. The default index
+  holds only the `always-on` band, so lower-band exits read NO there; add `--residential` to check
+  the wider index (all bands, floor ≥17%) when you need to match occasional proxies too.
 
-The snapshot holds **5.27 million residential-proxy entries (~12.3 MB compressed)**, selecting IPv4
-addresses observed on at least 83% of the last 30 days, refreshed daily; counts and dates change with
-each snapshot (`--info` shows the reference time). The filter cannot identify a user or confirm
+The default snapshot holds **5.27 million always-on entries (~12.3 MB compressed)**, IPv4 addresses
+observed on at least 83% of the last 30 days; `--residential` adds a wider index of **~27 million
+entries (~78 MB)** down to 17%. Both refresh daily from the same feed snapshot; counts and dates
+change with each one (`--info` shows the reference time). The filter cannot identify a user or confirm
 malicious activity, and reflects one dated snapshot. The legacy Bloom filter still works with
 `--bloom alwayson.bloom` (returns MAYBE for a possible match).
 

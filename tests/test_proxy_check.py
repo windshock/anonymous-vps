@@ -73,6 +73,24 @@ class TestProxyCheck(unittest.TestCase):
             self.assertEqual(idx.lookup(ipi("1.2.3.4"), now=self.ref)["data_status"], "FRESH")
             self.assertEqual(idx.lookup(ipi("1.2.3.4"), now=self.ref + 5 * 86400)["data_status"], "STALE")
 
+    def test_frequency_bands(self):
+        import tempfile
+        self.assertEqual(pc.frequency_band(100), "always-on")
+        self.assertEqual(pc.frequency_band(83), "always-on")
+        self.assertEqual(pc.frequency_band(82), "frequent")
+        self.assertEqual(pc.frequency_band(50), "frequent")
+        self.assertEqual(pc.frequency_band(49), "occasional")
+        self.assertEqual(pc.frequency_band(17), "occasional")
+        self.assertEqual(pc.frequency_band(16), "rare")
+        ents = sorted([(ipi("1.2.3.4"), 100, 0), (ipi("5.6.7.8"), 60, 2), (ipi("9.9.9.9"), 30, 4)])
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "residential.exact"
+            p.write_bytes(build_exact(ents, self.ref))
+            idx = pc.load(p)
+            self.assertEqual(idx.lookup(ipi("1.2.3.4"), now=self.ref)["frequency_band"], "always-on")
+            self.assertEqual(idx.lookup(ipi("5.6.7.8"), now=self.ref)["frequency_band"], "frequent")
+            self.assertEqual(idx.lookup(ipi("9.9.9.9"), now=self.ref)["frequency_band"], "occasional")
+
     def test_strict_ipv4(self):
         self.assertEqual(pc.parse_ipv4("127.1"), (None, "INVALID"))
         self.assertEqual(pc.parse_ipv4("0"), (None, "INVALID"))

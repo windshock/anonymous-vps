@@ -9,8 +9,15 @@ Pull discipline (Layer3 allows one pull / 24 h, shared with ML-X until transitio
 HEAD first (free) to skip unchanged feeds, honor a 24 h min-interval, and on any
 download failure (e.g. 429 inside ML-X's window) keep existing data and exit 0.
 
+From the same snapshot it also builds two exact indexes (L3EXACT1): the always-on
+exact (percent_days_seen >= MIN_DAYS, ML-X's signal — unchanged) and a wider
+residential index (>= RESIDENTIAL_MIN_PCT) whose per-IP metadata lets a reader label
+observation-frequency bands. Both exact builds are isolated: a failure never fails the
+refresh or the bloom.
+
 Env: LAYER3_INTEL_API_KEY, INTEL_FEED_URL, PROVIDER_MAP_URL, FEED_PATH,
-PROVIDER_MAP_PATH, BLOOM_OUT, MIN_DAYS(=83), FPR(=0.01), MIN_INTERVAL_SEC(=86400).
+PROVIDER_MAP_PATH, BLOOM_OUT, EXACT_OUT, RESIDENTIAL_OUT, MIN_DAYS(=83),
+RESIDENTIAL_MIN_PCT(=17), FPR(=0.01), MIN_INTERVAL_SEC(=86400).
 """
 from __future__ import annotations
 
@@ -33,7 +40,9 @@ FEED_PATH = Path(os.environ.get("FEED_PATH", "/data/feed/residential_proxies.csv
 PROVIDER_MAP_PATH = Path(os.environ.get("PROVIDER_MAP_PATH", "/data/feed/provider_map.csv"))
 BLOOM_OUT = Path(os.environ.get("BLOOM_OUT", "/work/intel/resi-proxy/alwayson.bloom"))
 EXACT_OUT = Path(os.environ.get("EXACT_OUT", str(Path(os.environ.get("BLOOM_OUT", "/work/intel/resi-proxy/alwayson.bloom")).parent / "alwayson.exact")))
+RESIDENTIAL_OUT = Path(os.environ.get("RESIDENTIAL_OUT", str(EXACT_OUT.parent / "residential.exact")))
 MIN_DAYS = int(os.environ.get("MIN_DAYS", "83"))          # percent_days_seen >= 83 (~25 of 30 days)
+RESIDENTIAL_MIN_PCT = int(os.environ.get("RESIDENTIAL_MIN_PCT", "17"))   # wider floor: occasional and up
 FPR = float(os.environ.get("FPR", "0.01"))
 MIN_INTERVAL = int(os.environ.get("MIN_INTERVAL_SEC", str(24 * 3600)))
 TIMEOUT = int(os.environ.get("HTTP_TIMEOUT", "900"))
@@ -109,14 +118,26 @@ def _http_to_iso(s: str | None) -> str:
 
 
 def _build_exact(src_sha: str, slm: str) -> None:
-    """Build the exact index alongside the bloom from the same feed snapshot. Isolated:
-    a failure here never fails the refresh or the bloom (the existing contract)."""
+    """Build the always-on exact index alongside the bloom from the same feed snapshot.
+    Isolated: a failure here never fails the refresh or the bloom (the existing contract)."""
     try:
         exact_build.build_exact(
             FEED_PATH, EXACT_OUT, EXACT_OUT.parent / (EXACT_OUT.name + ".feed.json"),
             source_sha256=src_sha, source_last_modified=slm)
     except Exception as e:  # noqa: BLE001
         print(f"exact index 생성 실패({type(e).__name__}: {e}) — bloom 정상, exact만 보류", file=sys.stderr)
+
+
+def _build_residential(src_sha: str, slm: str) -> None:
+    """Build the wider residential index (percent_days_seen >= RESIDENTIAL_MIN_PCT) with band
+    metadata, from the SAME feed snapshot/source_sha256 as the bloom + always-on exact.
+    Isolated: a failure here never fails the refresh, the bloom, or the always-on exact."""
+    try:
+        exact_build.build_exact(
+            FEED_PATH, RESIDENTIAL_OUT, RESIDENTIAL_OUT.parent / (RESIDENTIAL_OUT.name + ".feed.json"),
+            source_sha256=src_sha, source_last_modified=slm, min_pct=RESIDENTIAL_MIN_PCT)
+    except Exception as e:  # noqa: BLE001
+        print(f"residential index 생성 실패({type(e).__name__}: {e}) — bloom/always-on 정상, residential만 보류", file=sys.stderr)
 
 
 def _build(feed: Path, out: Path) -> int:
@@ -133,7 +154,8 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Pull Layer3 feed (single puller) + build always-on bloom")
     ap.add_argument("--force", action="store_true", help="ignore unchanged/min-interval guards")
     ap.add_argument("--bloom-only", action="store_true", help="rebuild bloom from the existing feed, no pull")
-    ap.add_argument("--exact-only", action="store_true", help="rebuild exact index from the existing feed, no pull")
+    ap.add_argument("--exact-only", action="store_true", help="rebuild the always-on exact index from the existing feed, no pull")
+    ap.add_argument("--residential-only", action="store_true", help="rebuild the wider residential index from the existing feed, no pull")
     args = ap.parse_args()
 
     meta_path = BLOOM_OUT.parent / (BLOOM_OUT.name + ".feed.json")
@@ -150,6 +172,13 @@ def main() -> int:
             print(f"feed 없음: {FEED_PATH}", file=sys.stderr)
             return 2
         _build_exact(exact_build.file_sha256(FEED_PATH), _http_to_iso(prev.get("source_last_modified")))
+        return 0
+
+    if args.residential_only:
+        if not FEED_PATH.exists():
+            print(f"feed 없음: {FEED_PATH}", file=sys.stderr)
+            return 2
+        _build_residential(exact_build.file_sha256(FEED_PATH), _http_to_iso(prev.get("source_last_modified")))
         return 0
 
     headers = _headers()
@@ -183,8 +212,9 @@ def main() -> int:
         slm = _http_to_iso(meta.get("last_modified"))
         meta_path.write_text(json.dumps({**meta, "pulled_at": time.time(),
                                          "source_sha256": src_sha, "source_last_modified": slm}))
-        _publish_drive(FEED_PATH)   # opt-in; failure here doesn't fail the refresh
-        _build_exact(src_sha, slm)  # additive; isolated from bloom/refresh success
+        _publish_drive(FEED_PATH)      # opt-in; failure here doesn't fail the refresh
+        _build_exact(src_sha, slm)     # additive; isolated from bloom/refresh success
+        _build_residential(src_sha, slm)  # additive; isolated from bloom/always-on/refresh
     return rc
 
 
