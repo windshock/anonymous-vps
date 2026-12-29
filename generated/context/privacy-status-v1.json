@@ -1,27 +1,27 @@
 {
  "schema_version": 1,
- "checked_at_utc": "2026-12-28T13:42:24Z",
- "dataset_version": "630dfb64bb947f857d9351b1f486bbcee95bffcdfa1f6a8e5fb4bc58a3064e6f",
- "manifest_sha256": "4c0e0491e17a2fcae70a898c17db49fa0a8f4f5556f651a49f8e12867bc11c34",
+ "checked_at_utc": "2026-12-29T13:06:12Z",
+ "dataset_version": "31ab0d8ad44ca8b584b169b836c7e6027ad6f32c4bf2dc0670fb7cae2e9a4713",
+ "manifest_sha256": "6f6d822565f7fed4fc948aa87756f71c81d91e8b1aa0653459a8a8ba57d0a175",
  "sources": [
   {
    "source": "cf_geofeed",
-   "last_attempt_at_utc": "2026-12-28T13:42:24Z",
-   "last_success_at_utc": "2026-12-28T13:42:24Z",
+   "last_attempt_at_utc": "2026-12-29T13:06:12Z",
+   "last_success_at_utc": "2026-12-29T13:06:12Z",
    "success": true,
-   "sha256": "94a6e1aa6ca66750f27ac82a1434b213b64402c02e08188c97d1a4f1018f9ec8"
+   "sha256": "f4fa0a044ebaa9f341f5ce3f64c260ef179d30485c16effec77a837446e64dfb"
   },
   {
    "source": "apple_relay",
-   "last_attempt_at_utc": "2026-12-28T13:42:24Z",
-   "last_success_at_utc": "2026-12-28T13:42:24Z",
+   "last_attempt_at_utc": "2026-12-29T13:06:12Z",
+   "last_success_at_utc": "2026-12-29T13:06:12Z",
    "success": true,
    "sha256": "19a3bdc1605756e86c479d989b41649be0d65419d45ed3f4d9a7488af676afe7"
   },
   {
    "source": "cf_proxy",
-   "last_attempt_at_utc": "2026-12-28T13:42:24Z",
-   "last_success_at_utc": "2026-12-28T13:42:24Z",
+   "last_attempt_at_utc": "2026-12-29T13:06:12Z",
+   "last_success_at_utc": "2026-12-29T13:06:12Z",
    "success": true,
    "sha256": [
     "f02c6d83bc01ab0ae8577160e036d700c7455359bce054df884e5d7d9e4e9e7b",
@@ -30,10 +30,10 @@
   },
   {
    "source": "as13335",
-   "last_attempt_at_utc": "2026-12-28T13:42:24Z",
-   "last_success_at_utc": "2026-12-28T13:42:24Z",
+   "last_attempt_at_utc": "2026-12-29T13:06:12Z",
+   "last_success_at_utc": "2026-12-29T13:06:12Z",
    "success": true,
-   "sha256": "35e614cc2e829847b33e73ecf8efa0e84b721cecc7daac95c712ef70c208c369"
+   "sha256": "a815f635fc0710adf7e421f7c11c3e6a15857a2740a2d8e92875c66b3db2df86"
   }
  ]
 }
