@@ -1,5 +1,25 @@
 [
   {
+    "domain": "0x.cloud",
+    "status": "discovered",
+    "sources": [
+      {
+        "id": "cryptohostradar",
+        "url": "https://cryptohostradar.com/providers"
+      }
+    ],
+    "directory_signals": [
+      "crypto",
+      "vps"
+    ],
+    "source_links": [
+      "https://0x.cloud/"
+    ],
+    "labels": [
+      "Visit site"
+    ]
+  },
+  {
     "domain": "0xcloud.io",
     "status": "discovered",
     "sources": [
@@ -740,6 +760,26 @@
     ]
   },
   {
+    "domain": "captainhosting.com",
+    "status": "discovered",
+    "sources": [
+      {
+        "id": "cryptohostradar",
+        "url": "https://cryptohostradar.com/providers"
+      }
+    ],
+    "directory_signals": [
+      "crypto",
+      "vps"
+    ],
+    "source_links": [
+      "https://captainhosting.com/en"
+    ],
+    "labels": [
+      "Visit site"
+    ]
+  },
+  {
     "domain": "casbay.com",
     "status": "discovered",
     "sources": [
@@ -1059,6 +1099,26 @@
     ]
   },
   {
+    "domain": "dedimetal.com",
+    "status": "discovered",
+    "sources": [
+      {
+        "id": "cryptohostradar",
+        "url": "https://cryptohostradar.com/providers"
+      }
+    ],
+    "directory_signals": [
+      "crypto",
+      "vps"
+    ],
+    "source_links": [
+      "https://dedimetal.com/"
+    ],
+    "labels": [
+      "Visit site"
+    ]
+  },
+  {
     "domain": "dedistart.com",
     "status": "discovered",
     "sources": [
@@ -1307,6 +1367,26 @@
     ]
   },
   {
+    "domain": "fasting.host",
+    "status": "discovered",
+    "sources": [
+      {
+        "id": "cryptohostradar",
+        "url": "https://cryptohostradar.com/providers"
+      }
+    ],
+    "directory_signals": [
+      "crypto",
+      "vps"
+    ],
+    "source_links": [
+      "https://fasting.host/"
+    ],
+    "labels": [
+      "Visit site"
+    ]
+  },
+  {
     "domain": "foobar.net",
     "status": "discovered",
     "sources": [
@@ -1460,6 +1540,26 @@
     ],
     "source_links": [
       "https://gossdhosting.com/"
+    ],
+    "labels": [
+      "Visit site"
+    ]
+  },
+  {
+    "domain": "gpupier.com",
+    "status": "discovered",
+    "sources": [
+      {
+        "id": "cryptohostradar",
+        "url": "https://cryptohostradar.com/providers"
+      }
+    ],
+    "directory_signals": [
+      "crypto",
+      "vps"
+    ],
+    "source_links": [
+      "https://gpupier.com/"
     ],
     "labels": [
       "Visit site"
@@ -2803,6 +2903,26 @@
     ]
   },
   {
+    "domain": "nokyvps.com",
+    "status": "discovered",
+    "sources": [
+      {
+        "id": "cryptohostradar",
+        "url": "https://cryptohostradar.com/providers"
+      }
+    ],
+    "directory_signals": [
+      "crypto",
+      "vps"
+    ],
+    "source_links": [
+      "https://nokyvps.com/"
+    ],
+    "labels": [
+      "Visit site"
+    ]
+  },
+  {
     "domain": "nordvpn.com",
     "status": "discovered",
     "sources": [
@@ -3366,6 +3486,86 @@
     ]
   },
   {
+    "domain": "qyrax.net",
+    "status": "discovered",
+    "sources": [
+      {
+        "id": "cryptohostradar",
+        "url": "https://cryptohostradar.com/providers"
+      }
+    ],
+    "directory_signals": [
+      "crypto",
+      "vps"
+    ],
+    "source_links": [
+      "https://qyrax.net/"
+    ],
+    "labels": [
+      "Visit site"
+    ]
+  },
+  {
+    "domain": "racktrek.com",
+    "status": "discovered",
+    "sources": [
+      {
+        "id": "cryptohostradar",
+        "url": "https://cryptohostradar.com/providers"
+      }
+    ],
+    "directory_signals": [
+      "crypto",
+      "vps"
+    ],
+    "source_links": [
+      "https://racktrek.com/"
+    ],
+    "labels": [
+      "Visit site"
+    ]
+  },
+  {
+    "domain": "rackvela.com",
+    "status": "discovered",
+    "sources": [
+      {
+        "id": "cryptohostradar",
+        "url": "https://cryptohostradar.com/providers"
+      }
+    ],
+    "directory_signals": [
+      "crypto",
+      "vps"
+    ],
+    "source_links": [
+      "https://rackvela.com/"
+    ],
+    "labels": [
+      "Visit site"
+    ]
+  },
+  {
+    "domain": "rackvey.com",
+    "status": "discovered",
+    "sources": [
+      {
+        "id": "cryptohostradar",
+        "url": "https://cryptohostradar.com/providers"
+      }
+    ],
+    "directory_signals": [
+      "crypto",
+      "vps"
+    ],
+    "source_links": [
+      "https://rackvey.com/"
+    ],
+    "labels": [
+      "Visit site"
+    ]
+  },
+  {
     "domain": "radwebhosting.com",
     "status": "discovered",
     "sources": [
@@ -3440,6 +3640,26 @@
     ],
     "source_links": [
       "https://rdp.sh/"
+    ],
+    "labels": [
+      "Visit site"
+    ]
+  },
+  {
+    "domain": "rdp.vision",
+    "status": "discovered",
+    "sources": [
+      {
+        "id": "cryptohostradar",
+        "url": "https://cryptohostradar.com/providers"
+      }
+    ],
+    "directory_signals": [
+      "crypto",
+      "vps"
+    ],
+    "source_links": [
+      "https://rdp.vision/"
     ],
     "labels": [
       "Visit site"
@@ -4245,6 +4465,26 @@
     ]
   },
   {
+    "domain": "tohou.io",
+    "status": "discovered",
+    "sources": [
+      {
+        "id": "cryptohostradar",
+        "url": "https://cryptohostradar.com/providers"
+      }
+    ],
+    "directory_signals": [
+      "crypto",
+      "vps"
+    ],
+    "source_links": [
+      "https://tohou.io/"
+    ],
+    "labels": [
+      "Visit site"
+    ]
+  },
+  {
     "domain": "toolquix.com",
     "status": "discovered",
     "sources": [
@@ -4421,6 +4661,26 @@
     ]
   },
   {
+    "domain": "ufo.hosting",
+    "status": "discovered",
+    "sources": [
+      {
+        "id": "cryptohostradar",
+        "url": "https://cryptohostradar.com/providers"
+      }
+    ],
+    "directory_signals": [
+      "crypto",
+      "vps"
+    ],
+    "source_links": [
+      "https://ufo.hosting/"
+    ],
+    "labels": [
+      "Visit site"
+    ]
+  },
+  {
     "domain": "unitelist.com",
     "status": "discovered",
     "sources": [
@@ -4478,6 +4738,26 @@
     ],
     "labels": [
       "Visit Virtualine →"
+    ]
+  },
+  {
+    "domain": "vmcove.com",
+    "status": "discovered",
+    "sources": [
+      {
+        "id": "cryptohostradar",
+        "url": "https://cryptohostradar.com/providers"
+      }
+    ],
+    "directory_signals": [
+      "crypto",
+      "vps"
+    ],
+    "source_links": [
+      "https://vmcove.com/"
+    ],
+    "labels": [
+      "Visit site"
     ]
   },
   {
@@ -4701,6 +4981,46 @@
     ]
   },
   {
+    "domain": "vpsnokyc.com",
+    "status": "discovered",
+    "sources": [
+      {
+        "id": "cryptohostradar",
+        "url": "https://cryptohostradar.com/providers"
+      }
+    ],
+    "directory_signals": [
+      "crypto",
+      "vps"
+    ],
+    "source_links": [
+      "https://vpsnokyc.com/"
+    ],
+    "labels": [
+      "Visit site"
+    ]
+  },
+  {
+    "domain": "vramix.com",
+    "status": "discovered",
+    "sources": [
+      {
+        "id": "cryptohostradar",
+        "url": "https://cryptohostradar.com/providers"
+      }
+    ],
+    "directory_signals": [
+      "crypto",
+      "vps"
+    ],
+    "source_links": [
+      "https://vramix.com/"
+    ],
+    "labels": [
+      "Visit site"
+    ]
+  },
+  {
     "domain": "web4africa.net",
     "status": "discovered",
     "sources": [
@@ -4895,6 +5215,26 @@
     ],
     "source_links": [
       "https://xitheon.com/"
+    ],
+    "labels": [
+      "Visit site"
+    ]
+  },
+  {
+    "domain": "zagrosvps.com",
+    "status": "discovered",
+    "sources": [
+      {
+        "id": "cryptohostradar",
+        "url": "https://cryptohostradar.com/providers"
+      }
+    ],
+    "directory_signals": [
+      "crypto",
+      "vps"
+    ],
+    "source_links": [
+      "https://www.zagrosvps.com/"
     ],
     "labels": [
       "Visit site"
