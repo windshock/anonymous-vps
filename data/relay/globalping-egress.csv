@@ -71,6 +71,7 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 41.66.122.53,AS51265,Mass Response Service,AT,Strobl,eyeball,,2026-12-30T02:59:37Z,2E3aqpKVF3YBf5DS100021mIV,globalping http measurement -> https://checkip.amazonaws.com/
 185.126.236.229,AS136258,BrainStorm Network,AT,Vienna,datacenter,gbzret4d,2026-12-19T18:50:19Z,2WCEzuMp5p7EXMiyq00021iQN,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 185.126.236.40,AS136258,BrainStorm Network,AT,Vienna,datacenter,,2026-12-19T18:50:19Z,2WCEzuMp5p7EXMiyq00021iQN,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+141.227.165.94,AS16276,OVH,AT,Vienna,datacenter,jsdelivr,2026-12-31T18:10:31Z,2XpvVUiqd6EMwbDHz00021muR,globalping http measurement -> https://checkip.amazonaws.com/
 152.53.109.16,AS197540,netcup,AT,Vienna,eyeball,Decicus,2026-12-19T08:33:56Z,27w9W9UAyzcOO93C600021iGQ,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 152.53.112.56,AS197540,netcup,AT,Vienna,datacenter,PascM,2026-12-19T08:33:56Z,27w9W9UAyzcOO93C600021iGQ,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 152.53.50.28,AS197540,netcup,AT,Vienna,datacenter,Pingger,2026-12-19T08:33:56Z,27w9W9UAyzcOO93C600021iGQ,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
@@ -129,6 +130,7 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 58.168.228.31,AS1221,Telstra,AU,Melbourne,eyeball,jsdelivr,2026-12-30T02:59:37Z,2um7RLFODRkUdletW00021mIV,globalping http measurement -> https://checkip.amazonaws.com/
 203.57.115.22,AS133159,Mammoth Media,AU,Melbourne,datacenter,zGato,2026-12-19T23:30:29Z,2GGUDbRe55FE076cx00021iUt,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 43.224.180.116,AS133159,Mammoth Media,AU,Melbourne,datacenter,,2026-12-19T23:30:29Z,2GGUDbRe55FE076cx00021iUt,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+16.50.207.17,AS16509,Amazon.com,AU,Melbourne,datacenter,jsdelivr,2026-12-31T18:10:31Z,2XpvVUiqd6EMwbDHz00021muR,globalping http measurement -> https://checkip.amazonaws.com/
 139.84.195.238,AS20473,The Constant Company,AU,Melbourne,datacenter,jimaek,2026-12-19T23:30:29Z,2GGUDbRe55FE076cx00021iUt,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 67.219.104.199,AS20473,The Constant Company,AU,Melbourne,datacenter,splitice,2026-12-19T23:30:29Z,2GGUDbRe55FE076cx00021iUt,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 158.179.24.203,AS31898,Oracle,AU,Melbourne,datacenter,xiliourt,2026-12-19T23:30:29Z,2GGUDbRe55FE076cx00021iUt,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
@@ -337,13 +339,12 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 200.7.170.61,AS27828,UNIVERSIDAD MAYOR DE SAN ANDRES,BO,La Paz,eyeball,,2026-12-15T22:52:13Z,2JZiL5zwnDUt3H2IH00021gzM,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 166.114.112.21,AS6568,EMPRESA NACIONAL DE TELECOMUNICACIONES,BO,La Paz,eyeball,,2026-12-28T19:25:45Z,2no2EG9D5jbtSCYes00021lnx,globalping http measurement -> https://checkip.amazonaws.com/
 166.114.131.154,AS6568,EMPRESA NACIONAL DE TELECOMUNICACIONES,BO,La Paz,eyeball,,2026-12-28T19:25:45Z,2no2EG9D5jbtSCYes00021lnx,globalping http measurement -> https://checkip.amazonaws.com/
-45.225.75.8,AS26210,AXS Bolivia,BO,Santa Cruz de la Sierra,eyeball,,2026-12-24T17:26:45Z,2UZWcr0HNgBXlOmZF00021kH8,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+45.225.75.8,AS26210,AXS Bolivia,BO,Santa Cruz de la Sierra,eyeball,,2026-12-31T18:10:31Z,2AEAttRyjh0gdPWm900021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 138.36.20.182,AS263026,IBL Banda Larga Internet Informatica,BR,Acailandia,eyeball,ronaltibruno,2026-12-27T06:33:25Z,2DzEQhHgyFGS98sKQ00021lEH,globalping http measurement -> https://checkip.amazonaws.com/
 187.86.96.134,AS28220,ALARES INTERNET,BR,Alfenas,eyeball,alares-infra,2026-12-30T02:59:37Z,2zvcmKUuiAFbpyiej00021mIV,globalping http measurement -> https://checkip.amazonaws.com/
 177.130.250.92,AS28343,UNIFIQUE TELECOMUNICACOES,BR,Balneario Camboriu,eyeball,diogoribeiro131,2026-12-15T22:52:13Z,2JZiL5zwnDUt3H2IH00021gzM,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 186.225.239.160,AS53175,Unetvale Servicos e Equipamentos,BR,Balneario Camboriu,eyeball,,2026-12-30T02:59:37Z,2zvcmKUuiAFbpyiej00021mIV,globalping http measurement -> https://checkip.amazonaws.com/
 181.191.174.38,AS267444,"CENTRO.COM - INTERNET, COMPUTADORES E SERVICOS",BR,Bananeiras,eyeball,vianocsolucoes,2026-12-30T02:59:37Z,2zvcmKUuiAFbpyiej00021mIV,globalping http measurement -> https://checkip.amazonaws.com/
-177.185.64.13,AS52928,NORTETEL TELECOMUNICACOES,BR,Barreiro do Jaiba,eyeball,,2026-12-28T19:25:45Z,2no2EG9D5jbtSCYes00021lnx,globalping http measurement -> https://checkip.amazonaws.com/
 187.45.58.90,AS268323,AZZA_TELECOM_SERVICOS_EM_TELECOMUNICACOES_LTDA,BR,Barueri,eyeball,alares-infra,2026-12-18T20:48:00Z,209dFbs1Cl0IfaaQJ00021i52,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 206.84.47.170,AS265175,SISTEMAS,BR,Belem,eyeball,,2026-12-30T02:59:37Z,2zvcmKUuiAFbpyiej00021mIV,globalping http measurement -> https://checkip.amazonaws.com/
 138.59.48.179,AS264597,Via Sul Provedor de Acesso a Internet,BR,Bento Goncalves,eyeball,,2026-12-30T02:59:37Z,2zvcmKUuiAFbpyiej00021mIV,globalping http measurement -> https://checkip.amazonaws.com/
@@ -356,7 +357,7 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 177.86.111.137,AS262903,Tubaron Telecom,BR,Butia,eyeball,,2026-12-30T02:59:37Z,2zvcmKUuiAFbpyiej00021mIV,globalping http measurement -> https://checkip.amazonaws.com/
 168.227.139.19,AS263526,NEW TECNOLOGIA DA INFORMACAO,BR,Cachoeiro de Itapemirim,eyeball,,2026-12-30T02:59:37Z,2zvcmKUuiAFbpyiej00021mIV,globalping http measurement -> https://checkip.amazonaws.com/
 45.226.104.6,AS267013,INTERNET SOLUTION PROVIDER TELECOM. LTDA,BR,Camacari,eyeball,vianocsolucoes,2026-12-23T02:54:59Z,2wWabJjNDAb0oDjlb00021jfr,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-177.152.65.22,AS262773,PROXXIMA TELECOMUNICACOES,BR,Campina Grande,eyeball,,2026-12-24T17:26:45Z,2QKP6ddkybyOAABBO00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+177.152.65.22,AS262773,PROXXIMA TELECOMUNICACOES,BR,Campina Grande,eyeball,,2026-12-31T18:10:31Z,2AEAttRyjh0gdPWm900021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 177.10.200.100,AS263025,ISPTEC Sistemas de Comunicacao,BR,Campina Grande,eyeball,vianocsolucoes,2026-12-30T02:59:37Z,2zvcmKUuiAFbpyiej00021mIV,globalping http measurement -> https://checkip.amazonaws.com/
 187.112.59.85,AS18881,Telefonica,BR,Campinas,eyeball,th14g0cps,2026-12-28T07:23:22Z,2sf0pLBLevDoVevI600021lcJ,globalping http measurement -> https://checkip.amazonaws.com/
 187.59.146.140,AS273480,NOW FIBRA PROVEDOR DE INTERNET,BR,Campinas,eyeball,th14g0cps,2026-12-26T23:26:35Z,2or2fTzlnYMJ2n2Gv00021l7O,globalping http measurement -> https://checkip.amazonaws.com/
@@ -367,7 +368,7 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 187.53.117.6,AS47583,Hostinger Operations,BR,Campinas,datacenter,RiadVargas,2026-12-20T05:38:31Z,2w6zCGoQVQV7UIH7F00021iap,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 200.141.23.171,AS47583,Hostinger Operations,BR,Campinas,datacenter,,2026-12-20T05:38:31Z,2w6zCGoQVQV7UIH7F00021iap,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 72.61.30.144,AS47583,Hostinger Operations,BR,Campinas,datacenter,,2026-12-20T05:38:31Z,2w6zCGoQVQV7UIH7F00021iap,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-177.92.48.242,AS14868,LIGGA SERVICOS EM TELECOM,BR,Campo Mourao,eyeball,gkzcorpsolutions,2026-12-23T02:54:59Z,2wWabJjNDAb0oDjlb00021jfr,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+177.220.178.203,AS14868,LIGGA SERVICOS EM TELECOM,BR,Campo Mourao,eyeball,gkzcorpsolutions,2026-12-31T18:10:31Z,2AEAttRyjh0gdPWm900021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 191.250.124.47,AS18881,Telefonica,BR,Campo Mourao,eyeball,gkzcorpsolutions,2026-12-24T23:14:41Z,2PJwfBKrK9YpZM3wb00021kMk,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 181.77.110.92,AS26615,TIM,BR,Campo Mourao,eyeball,gkzcorpsolutions,2026-12-30T02:59:37Z,2zvcmKUuiAFbpyiej00021mIV,globalping http measurement -> https://checkip.amazonaws.com/
 187.56.229.140,AS27699,Telefonica,BR,Campo Mourao,eyeball,gkzcorpsolutions,2026-12-23T02:54:59Z,2wWabJjNDAb0oDjlb00021jfr,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
@@ -409,9 +410,10 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 138.94.220.70,AS28670,CST-REDEL SERVICOS DE TELECOMUNICACOES,BR,Itajai,eyeball,,2026-12-30T02:59:37Z,2zvcmKUuiAFbpyiej00021mIV,globalping http measurement -> https://checkip.amazonaws.com/
 191.55.72.214,AS53006,ALGAR TELECOM,BR,Iturama,eyeball,,2026-12-30T02:59:37Z,2zvcmKUuiAFbpyiej00021mIV,globalping http measurement -> https://checkip.amazonaws.com/
 45.186.196.156,AS269435,SISTEL FIBRA SERVICOS DE COMUNICACAO MULTIMIDIA,BR,Jaboticabal,eyeball,,2026-12-30T02:59:37Z,2zvcmKUuiAFbpyiej00021mIV,globalping http measurement -> https://checkip.amazonaws.com/
+177.185.64.13,AS52928,NORTETEL TELECOMUNICACOES,BR,Janauba,eyeball,,2026-12-31T18:10:31Z,2AEAttRyjh0gdPWm900021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 192.144.66.221,AS266178,C2M SERVICOS DE INFORMATICA E TELECOMUNICACOES,BR,Ji Parana,eyeball,,2026-12-30T02:59:37Z,2zvcmKUuiAFbpyiej00021mIV,globalping http measurement -> https://checkip.amazonaws.com/
 186.227.192.92,AS53055,DIMENOC SERVICOS DE INFORMATICA,BR,Joao Pessoa,datacenter,luccAbreu,2026-12-20T05:38:31Z,2w6zCGoQVQV7UIH7F00021iap,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-200.217.1.187,AS7738,V tal,BR,Joao Pessoa,eyeball,,2026-12-24T17:26:45Z,2QKP6ddkybyOAABBO00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+200.217.1.187,AS7738,V tal,BR,Joao Pessoa,eyeball,,2026-12-31T18:10:31Z,2AEAttRyjh0gdPWm900021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 179.222.238.90,AS28573,Claro NXT Telecomunicacoes,BR,Joinville,eyeball,,2026-12-17T18:03:25Z,2Mv04Q9uphdtPb8O300021hf9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 191.6.251.1,AS263302,TORPEDOLINK TELECOM,BR,Juiz de Fora,eyeball,vianocsolucoes,2026-12-30T02:59:37Z,2zvcmKUuiAFbpyiej00021mIV,globalping http measurement -> https://checkip.amazonaws.com/
 179.222.164.5,AS28573,Claro NXT Telecomunicacoes,BR,Jundiai,eyeball,,2026-12-23T02:54:59Z,2wWabJjNDAb0oDjlb00021jfr,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
@@ -486,7 +488,7 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 179.228.126.14,AS26599,Telefonica,BR,Sao Paulo,eyeball,CTassisF,2026-12-28T19:25:45Z,24X0gVCVJawX0pqiK00021lnx,globalping http measurement -> https://checkip.amazonaws.com/
 187.90.186.8,AS26599,Telefonica,BR,Sao Paulo,eyeball,hemersonfds,2026-12-28T19:25:45Z,24X0gVCVJawX0pqiK00021lnx,globalping http measurement -> https://checkip.amazonaws.com/
 191.204.231.127,AS26599,Telefonica,BR,Sao Paulo,eyeball,zezinhoadm3-netizen,2026-12-28T19:25:45Z,24X0gVCVJawX0pqiK00021lnx,globalping http measurement -> https://checkip.amazonaws.com/
-189.40.73.114,AS26615,TIM,BR,Sao Paulo,eyeball,hemersonfds,2026-12-24T17:26:45Z,2QKP6ddkybyOAABBO00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+181.77.188.151,AS26615,TIM,BR,Sao Paulo,eyeball,hemersonfds,2026-12-31T18:10:31Z,2AEAttRyjh0gdPWm900021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 45.225.24.21,AS266927,BINARIO CLOUD SER DE COMPUTACAO E INFORMATICA,BR,Sao Paulo,datacenter,,2026-12-20T12:51:46Z,2QCMs2NWdCZKIkZBA00021iho,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 164.163.220.20,AS267455,FIBRACOM TELECOMUNICACOES E SERVICOS,BR,Sao Paulo,eyeball,wiltec2010,2026-12-26T02:38:10Z,2m87kFfXyvLbyp5ql00021knG,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 149.78.185.192,AS268581,QNAX,BR,Sao Paulo,eyeball,,2026-12-30T02:59:37Z,20W2nTcWhQOA3xZa000021mIV,globalping http measurement -> https://checkip.amazonaws.com/
@@ -584,10 +586,10 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 208.81.17.139,AS399337,Netcrawler,CA,Kitchener,eyeball,ALEX8642,2026-12-30T12:16:02Z,2Q6Axk0jFXuYm6n8j00021mRU,globalping http measurement -> https://checkip.amazonaws.com/
 198.89.188.37,AS4508,NeuStyle,CA,Kitchener,datacenter,,2026-12-20T12:51:46Z,2QCMs2NWdCZKIkZBA00021iho,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 24.212.140.220,AS5645,TekSavvy Solutions,CA,Kitchener,eyeball,K0rvius,2026-12-30T12:16:02Z,2Q6Axk0jFXuYm6n8j00021mRU,globalping http measurement -> https://checkip.amazonaws.com/
-69.159.9.166,AS577,Bell,CA,Kitchener,eyeball,,2026-12-31T09:50:59Z,2N9QfJRUQ52Jdt2sB00021mmM,globalping http measurement -> https://checkip.amazonaws.com/
+69.159.9.166,AS812,Rogers Communications,CA,Kitchener,eyeball,,2026-12-31T18:10:31Z,2AEAttRyjh0gdPWm900021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 207.81.239.218,AS852,TELUS Communications,CA,Langley,eyeball,leanoliv,2026-12-30T12:16:02Z,2Q6Axk0jFXuYm6n8j00021mRU,globalping http measurement -> https://checkip.amazonaws.com/
-209.216.99.243,AS394710,TelMAX,CA,Markham,eyeball,jimaek,2026-12-24T17:26:45Z,20vQ2HE0AouvvZshs00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-209.216.99.244,AS394710,TelMAX,CA,Markham,eyeball,jimaek,2026-12-24T17:26:45Z,20vQ2HE0AouvvZshs00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+209.216.99.242,AS394710,TelMAX,CA,Markham,eyeball,jsdelivr,2026-12-31T18:10:31Z,2AEAttRyjh0gdPWm900021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+209.216.99.243,AS394710,TelMAX,CA,Markham,eyeball,jsdelivr,2026-12-31T18:10:31Z,2AEAttRyjh0gdPWm900021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 75.154.162.69,AS852,TELUS Communications,CA,Matane,eyeball,jimaek,2026-12-23T11:50:02Z,28hsail48hdTTUSNe00021joU,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 99.246.212.146,AS812,Rogers Communications,CA,Mississauga,eyeball,,2026-12-30T12:16:02Z,2Q6Axk0jFXuYm6n8j00021mRU,globalping http measurement -> https://checkip.amazonaws.com/
 103.247.28.11,AS967,VMISS,CA,Mississauga,datacenter,,2026-12-20T12:51:46Z,2QCMs2NWdCZKIkZBA00021iho,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
@@ -780,6 +782,7 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 144.225.188.178,AS149440,Evoxt,CH,Zurich,datacenter,K0rvius,2026-12-20T18:49:37Z,24eDM51pMXq1c5OcD00021ina,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 141.227.158.105,AS16276,OVH,CH,Zurich,datacenter,herr-nandez,2026-12-20T18:49:37Z,24eDM51pMXq1c5OcD00021ina,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 141.227.158.118,AS16276,OVH,CH,Zurich,datacenter,herr-nandez,2026-12-20T18:49:37Z,24eDM51pMXq1c5OcD00021ina,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+16.62.133.42,AS16509,Amazon.com,CH,Zurich,datacenter,jsdelivr,2026-12-31T18:10:31Z,2XpvVUiqd6EMwbDHz00021muR,globalping http measurement -> https://checkip.amazonaws.com/
 185.109.243.101,AS204082,Philippe Bonvin,CH,Zurich,datacenter,galphanet,2026-12-20T18:49:37Z,24eDM51pMXq1c5OcD00021ina,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 185.136.122.31,AS204631,Vivanet,CH,Zurich,datacenter,idagroup,2026-12-20T18:49:37Z,24eDM51pMXq1c5OcD00021ina,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 45.138.104.25,AS208414,WEDOS Internet,CH,Zurich,datacenter,nocwedos,2026-12-20T18:49:37Z,24eDM51pMXq1c5OcD00021ina,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
@@ -860,7 +863,7 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 112.35.70.139,AS9808,China Mobile Communications Group,CN,Beijing,eyeball,FengLing02,2026-12-31T01:19:06Z,2CXtgfYzwmozJi8ol00021me7,globalping http measurement -> https://checkip.amazonaws.com/
 111.226.206.233,AS4134,Chinanet Backbone,CN,Cangzhou,eyeball,NovaEchoLiu,2026-12-31T09:50:59Z,2N9QfJRUQ52Jdt2sB00021mmM,globalping http measurement -> https://checkip.amazonaws.com/
 223.159.210.222,AS4134,Chinanet Backbone,CN,Changsha,eyeball,Woomou,2026-12-28T00:15:39Z,2xFt5BLYUVB8syV7y00021lVP,globalping http measurement -> https://checkip.amazonaws.com/
-120.228.85.112,AS4837,CHINA UNICOM China169 Backbone,CN,Changsha,eyeball,Kusabier,2026-12-31T01:19:06Z,2CXtgfYzwmozJi8ol00021me7,globalping http measurement -> https://checkip.amazonaws.com/
+120.228.85.112,AS4837,CHINA UNICOM China169 Backbone,CN,Changsha,eyeball,Kusabier,2026-12-31T18:10:31Z,2seXmDkj5snWKzwc300021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 116.128.247.174,AS56047,China Mobile Communications,CN,Changsha,eyeball,Kusabier,2026-12-27T13:58:01Z,2wKu2jw0UnKBqFOVB00021lLS,globalping http measurement -> https://checkip.amazonaws.com/
 223.104.132.16,AS56047,China Mobile Communications,CN,Changsha,eyeball,chaos-999,2026-12-27T13:58:01Z,2wKu2jw0UnKBqFOVB00021lLS,globalping http measurement -> https://checkip.amazonaws.com/
 47.109.42.219,AS37963,Hangzhou Alibaba Advertising,CN,Chengdu,datacenter,,2026-12-27T00:01:44Z,2kWfUbnxIA7szbmuT00021l7x,globalping http measurement -> https://checkip.amazonaws.com/
@@ -873,7 +876,6 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 119.127.170.188,AS4134,Chinanet Backbone,CN,Dongguan,eyeball,,2026-12-26T23:26:35Z,2or2fTzlnYMJ2n2Gv00021l7O,globalping http measurement -> https://checkip.amazonaws.com/
 211.97.165.45,AS4837,CHINA UNICOM China169 Backbone,CN,Fuzhou,eyeball,,2026-12-26T23:26:35Z,2or2fTzlnYMJ2n2Gv00021l7O,globalping http measurement -> https://checkip.amazonaws.com/
 8.134.124.205,AS37963,Hangzhou Alibaba Advertising,CN,Guangzhou,datacenter,,2026-12-27T00:01:44Z,2kWfUbnxIA7szbmuT00021l7x,globalping http measurement -> https://checkip.amazonaws.com/
-182.90.218.160,AS4134,Chinanet Backbone,CN,Guangzhou,eyeball,shuangzhijinghua,2026-12-31T09:50:59Z,2mmB4D1ZqxBe2oh1600021mmN,globalping http measurement -> https://checkip.amazonaws.com/
 1.12.253.57,AS45090,Shenzhen Tencent Computer Systems Company,CN,Guangzhou,datacenter,vincehulei,2026-12-27T00:01:44Z,2kWfUbnxIA7szbmuT00021l7x,globalping http measurement -> https://checkip.amazonaws.com/
 119.91.46.187,AS45090,Shenzhen Tencent Computer Systems Company,CN,Guangzhou,datacenter,jimaek,2026-12-27T00:01:44Z,2kWfUbnxIA7szbmuT00021l7x,globalping http measurement -> https://checkip.amazonaws.com/
 43.138.205.233,AS45090,Shenzhen Tencent Computer Systems Company,CN,Guangzhou,datacenter,zifsy,2026-12-27T00:01:44Z,2kWfUbnxIA7szbmuT00021l7x,globalping http measurement -> https://checkip.amazonaws.com/
@@ -892,12 +894,13 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 183.55.161.242,AS4134,Chinanet Backbone,CN,Meikeng,eyeball,,2026-12-26T23:26:35Z,2or2fTzlnYMJ2n2Gv00021l7O,globalping http measurement -> https://checkip.amazonaws.com/
 221.229.212.116,AS4134,Chinanet Backbone,CN,Nanjing,eyeball,ZeokZqom,2026-12-27T00:01:44Z,2wf4hEQtpDaJltnGU00021l7x,globalping http measurement -> https://checkip.amazonaws.com/
 175.27.133.59,AS45090,Shenzhen Tencent Computer Systems Company,CN,Nanjing,datacenter,jimaek,2026-12-27T00:01:44Z,2kWfUbnxIA7szbmuT00021l7x,globalping http measurement -> https://checkip.amazonaws.com/
-182.91.7.146,AS4837,CHINA UNICOM China169 Backbone,CN,Nanning,eyeball,shuangzhijinghua,2026-12-29T21:33:10Z,2CZmv8GW3pEnjK4wP00021mDF,globalping http measurement -> https://checkip.amazonaws.com/
+182.90.218.160,AS4837,CHINA UNICOM China169 Backbone,CN,Nanning,datacenter,shuangzhijinghua,2026-12-31T18:10:31Z,2seXmDkj5snWKzwc300021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+182.91.7.146,AS4837,CHINA UNICOM China169 Backbone,CN,Nanning,eyeball,shuangzhijinghua,2026-12-31T18:10:31Z,2seXmDkj5snWKzwc300021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 110.42.32.113,AS136188,"NINGBO, ZHEJIANG Province, P.R.China.",CN,Ningbo,datacenter,FengLing02,2026-12-27T06:33:25Z,2DzEQhHgyFGS98sKQ00021lEH,globalping http measurement -> https://checkip.amazonaws.com/
 114.66.32.180,AS136188,"NINGBO, ZHEJIANG Province, P.R.China.",CN,Ningbo,eyeball,choudoufu520,2026-12-27T06:33:25Z,2DzEQhHgyFGS98sKQ00021lEH,globalping http measurement -> https://checkip.amazonaws.com/
-39.187.66.131,AS56041,China Mobile Communications,CN,Ningbo,eyeball,FengLing02,2026-12-31T01:19:06Z,2vouaJ5vhDk7aHeJe00021me7,globalping http measurement -> https://checkip.amazonaws.com/
+39.187.66.131,AS207529,NYANLOLI,CN,Ningbo,datacenter,FengLing02,2026-12-31T18:10:31Z,2XpvVUiqd6EMwbDHz00021muR,globalping http measurement -> https://checkip.amazonaws.com/
 39.187.195.214,AS56041,China Mobile Communications,CN,Puyang,eyeball,,2026-12-26T23:26:35Z,2or2fTzlnYMJ2n2Gv00021l7O,globalping http measurement -> https://checkip.amazonaws.com/
-223.166.220.88,AS17621,China Unicom Shanghai network,CN,Shanghai,eyeball,,2026-12-31T09:50:59Z,2mmB4D1ZqxBe2oh1600021mmN,globalping http measurement -> https://checkip.amazonaws.com/
+223.166.220.88,AS17621,China Unicom Shanghai network,CN,Shanghai,eyeball,,2026-12-31T18:10:31Z,2seXmDkj5snWKzwc300021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 139.196.54.208,AS37963,Hangzhou Alibaba Advertising,CN,Shanghai,datacenter,Moitr,2026-12-27T19:08:56Z,2uWZRM8hqB5yvTThZ00021lQT,globalping http measurement -> https://checkip.amazonaws.com/
 116.1.111.71,AS4134,Chinanet Backbone,CN,Shanghai,eyeball,shuangzhijinghua,2026-12-28T00:15:39Z,2xFt5BLYUVB8syV7y00021lVP,globalping http measurement -> https://checkip.amazonaws.com/
 210.16.173.47,AS4134,Chinanet Backbone,CN,Shanghai,eyeball,helloxz,2026-12-28T00:15:39Z,2xFt5BLYUVB8syV7y00021lVP,globalping http measurement -> https://checkip.amazonaws.com/
@@ -954,6 +957,7 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 193.85.180.85,AS13036,T-Mobile,CZ,Liberec,eyeball,wewerak47,2026-12-30T12:16:02Z,2I41wYRnhe9UTwAZX00021mRU,globalping http measurement -> https://checkip.amazonaws.com/
 86.49.238.190,AS16019,Vodafone,CZ,Ostrava,eyeball,,2026-12-30T19:53:47Z,2Z0LsdekvSFZSP27k00021mYr,globalping http measurement -> https://checkip.amazonaws.com/
 194.8.238.108,AS206683,Moravskoslezske inovacni centrum Ostrava,CZ,Ostrava,eyeball,,2026-12-30T12:16:02Z,2I41wYRnhe9UTwAZX00021mRU,globalping http measurement -> https://checkip.amazonaws.com/
+193.165.232.190,AS30764,PODA,CZ,Ostrava,eyeball,,2026-12-31T18:10:31Z,2AEAttRyjh0gdPWm900021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 178.72.200.35,AS41046,O2,CZ,Ostrava,eyeball,,2026-12-30T12:16:02Z,2I41wYRnhe9UTwAZX00021mRU,globalping http measurement -> https://checkip.amazonaws.com/
 193.86.100.180,AS13036,T-Mobile,CZ,Prague,eyeball,,2026-12-26T23:26:35Z,2uJN496JzG7ELVk4U00021l7P,globalping http measurement -> https://checkip.amazonaws.com/
 212.47.6.152,AS13036,T-Mobile,CZ,Prague,datacenter,nocwedos,2026-12-26T23:26:35Z,2uJN496JzG7ELVk4U00021l7P,globalping http measurement -> https://checkip.amazonaws.com/
@@ -975,7 +979,6 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 149.33.38.113,AS9009,M247,CZ,Prague,datacenter,ishosting,2026-12-21T06:18:13Z,2IwmNqFWwdCKWA7WX00021iyh,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 38.180.14.24,AS9009,M247,CZ,Prague,datacenter,,2026-12-21T06:18:13Z,2IwmNqFWwdCKWA7WX00021iyh,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 91.205.195.249,AS199059,Maurice Ward,CZ,Stenovice,eyeball,,2026-12-30T12:16:02Z,2I41wYRnhe9UTwAZX00021mRU,globalping http measurement -> https://checkip.amazonaws.com/
-193.165.232.190,AS30764,PODA,CZ,Zdar nad Sazavou,eyeball,,2026-12-26T16:39:14Z,2Ow3MMKMaYISG0Y1M00021l0p,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 85.163.168.227,AS28725,CETIN,CZ,Zelesice,eyeball,cincuranet,2026-12-30T12:16:02Z,2I41wYRnhe9UTwAZX00021mRU,globalping http measurement -> https://checkip.amazonaws.com/
 85.93.10.164,AS214639,TAKEHOST,DE,Aachen,datacenter,whodafak,2026-12-21T06:18:13Z,2IwmNqFWwdCKWA7WX00021iyh,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 194.117.224.219,AS216063,24fire,DE,Aachen,datacenter,AlexanderWagnerDev,2026-12-21T06:18:13Z,2IwmNqFWwdCKWA7WX00021iyh,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
@@ -1031,13 +1034,14 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 89.245.118.71,AS8881,1&1 Versatel,DE,Dortmund,eyeball,IAmKonni,2026-12-31T09:50:59Z,2N9QfJRUQ52Jdt2sB00021mmM,globalping http measurement -> https://checkip.amazonaws.com/
 87.174.137.145,AS3320,Deutsche Telekom,DE,Duren,eyeball,,2026-12-30T12:16:02Z,279EKtB3b7ZPuZJ1E00021mRU,globalping http measurement -> https://checkip.amazonaws.com/
 44.30.216.6,AS201445,Zerval Network,DE,Dusseldorf,datacenter,,2026-12-21T06:18:13Z,2IwmNqFWwdCKWA7WX00021iyh,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+37.114.58.108,AS202119,Malthe Kragh Tankred,DE,Dusseldorf,datacenter,guldkage,2026-12-31T18:10:31Z,2XpvVUiqd6EMwbDHz00021muR,globalping http measurement -> https://checkip.amazonaws.com/
 153.76.12.19,AS205941,Lungu Stefan Gabriel,DE,Dusseldorf,datacenter,rejsik99,2026-12-21T06:18:13Z,2IwmNqFWwdCKWA7WX00021iyh,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 118.91.184.85,AS207196,Luca Heidemann,DE,Dusseldorf,datacenter,lheidem-edu,2026-12-21T06:18:13Z,2L8dauNBElFqpUBob00021iyh,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 185.119.17.250,AS207252,Realtox Media,DE,Dusseldorf,datacenter,DIJIWEB-BV,2026-12-21T06:18:13Z,2L8dauNBElFqpUBob00021iyh,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-37.114.58.108,AS207252,Realtox Media,DE,Dusseldorf,datacenter,guldkage,2026-12-21T06:18:13Z,2L8dauNBElFqpUBob00021iyh,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 37.114.58.134,AS207252,Realtox Media,DE,Dusseldorf,datacenter,sipe,2026-12-21T06:18:13Z,2L8dauNBElFqpUBob00021iyh,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 77.90.12.189,AS207252,Realtox Media,DE,Dusseldorf,datacenter,whodafak,2026-12-21T06:18:13Z,2L8dauNBElFqpUBob00021iyh,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 77.90.12.56,AS207252,Realtox Media,DE,Dusseldorf,datacenter,Decicus,2026-12-21T06:18:13Z,2L8dauNBElFqpUBob00021iyh,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+142.249.174.147,AS214757,Jakub Krsa,DE,Dusseldorf,datacenter,rejsik99,2026-12-31T18:10:31Z,2XpvVUiqd6EMwbDHz00021muR,globalping http measurement -> https://checkip.amazonaws.com/
 46.20.46.183,AS24961,WIIT,DE,Dusseldorf,datacenter,4QH-Server-Sponsoring,2026-12-21T06:18:13Z,2IwmNqFWwdCKWA7WX00021iyh,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 84.119.5.146,AS3209,Vodafone,DE,Dusseldorf,eyeball,DasBrin,2026-12-26T16:39:14Z,2Kj2kUm2USINldRKD00021l0p,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 92.208.20.144,AS3209,Vodafone,DE,Dusseldorf,eyeball,,2026-12-26T16:39:14Z,2Kj2kUm2USINldRKD00021l0p,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
@@ -1135,10 +1139,10 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 179.254.161.100,AS200203,GLOBAL DATA BRIDGE INTERNATIONAL,DE,Frankfurt,datacenter,Endocryne-22,2026-12-27T00:01:44Z,2mimIkphjpaFssIDv00021l7y,globalping http measurement -> https://checkip.amazonaws.com/
 185.252.141.129,AS200249,Products Up,DE,Frankfurt,eyeball,Charlie-Root,2026-12-30T19:53:47Z,2Z0LsdekvSFZSP27k00021mYr,globalping http measurement -> https://checkip.amazonaws.com/
 185.194.190.227,AS200315,NetConnect Innovations,DE,Frankfurt,datacenter,Ariankeshavarz,2026-12-27T00:01:44Z,2mimIkphjpaFssIDv00021l7y,globalping http measurement -> https://checkip.amazonaws.com/
-185.23.5.137,AS200461,Ian David Klemm,DE,Frankfurt,eyeball,Decicus,2026-12-31T09:50:59Z,2tuyh4mOQ6iAM43pX00021mmN,globalping http measurement -> https://checkip.amazonaws.com/
-185.23.5.191,AS200461,Ian David Klemm,DE,Frankfurt,eyeball,zGato,2026-12-31T09:50:59Z,2tuyh4mOQ6iAM43pX00021mmN,globalping http measurement -> https://checkip.amazonaws.com/
-185.23.5.193,AS200461,Ian David Klemm,DE,Frankfurt,eyeball,nghialele,2026-12-31T09:50:59Z,2tuyh4mOQ6iAM43pX00021mmN,globalping http measurement -> https://checkip.amazonaws.com/
-185.23.5.200,AS200461,Ian David Klemm,DE,Frankfurt,eyeball,su-haris,2026-12-31T09:50:59Z,2tuyh4mOQ6iAM43pX00021mmN,globalping http measurement -> https://checkip.amazonaws.com/
+185.23.5.137,AS200461,Ian David Klemm,DE,Frankfurt,eyeball,Decicus,2026-12-31T18:10:31Z,2oy7uncrF2uVsFpSp00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+185.23.5.191,AS200461,Ian David Klemm,DE,Frankfurt,eyeball,zGato,2026-12-31T18:10:31Z,2oy7uncrF2uVsFpSp00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+185.23.5.193,AS200461,Ian David Klemm,DE,Frankfurt,eyeball,nghialele,2026-12-31T18:10:31Z,2oy7uncrF2uVsFpSp00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+185.23.5.200,AS200461,Ian David Klemm,DE,Frankfurt,eyeball,su-haris,2026-12-31T18:10:31Z,2oy7uncrF2uVsFpSp00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 45.86.125.220,AS200462,ETH-Services,DE,Frankfurt,datacenter,gbzret4d,2026-12-27T00:01:44Z,2mimIkphjpaFssIDv00021l7y,globalping http measurement -> https://checkip.amazonaws.com/
 45.86.153.213,AS200950,Calibour,DE,Frankfurt,datacenter,SleepyPeko,2026-12-27T00:01:44Z,2mimIkphjpaFssIDv00021l7y,globalping http measurement -> https://checkip.amazonaws.com/
 45.86.153.9,AS200950,Calibour,DE,Frankfurt,datacenter,alyx161,2026-12-27T00:01:44Z,2mimIkphjpaFssIDv00021l7y,globalping http measurement -> https://checkip.amazonaws.com/
@@ -1196,14 +1200,13 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 85.93.9.24,AS214902,PFWeb Solutions,DE,Frankfurt,datacenter,,2026-12-19T14:37:59Z,2kIvZPHQkl5EJNEXU00021iMI,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 85.93.9.81,AS214902,PFWeb Solutions,DE,Frankfurt,datacenter,Decicus,2026-12-19T14:37:59Z,2kIvZPHQkl5EJNEXU00021iMI,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 85.93.9.97,AS214902,PFWeb Solutions,DE,Frankfurt,datacenter,su-haris,2026-12-19T14:37:59Z,2kIvZPHQkl5EJNEXU00021iMI,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-77.90.15.120,AS215365,Tom Gewiese,DE,Frankfurt,datacenter,joeg2023,2026-12-31T01:19:06Z,2PNOFp4UF6UE9wYes00021me7,globalping http measurement -> https://checkip.amazonaws.com/
 212.80.7.10,AS215439,PLAY2GO INTERNATIONAL,DE,Frankfurt,datacenter,play2go,2026-12-27T00:01:44Z,2zar2FbMvA17l3oca00021l7y,globalping http measurement -> https://checkip.amazonaws.com/
 31.59.58.16,AS215703,FREAKHOSTING,DE,Frankfurt,datacenter,,2026-12-27T00:01:44Z,2zar2FbMvA17l3oca00021l7y,globalping http measurement -> https://checkip.amazonaws.com/
-144.31.125.245,AS215730,H2NEXUS CLOUD SERVICES - FZCO,DE,Frankfurt,eyeball,,2026-12-31T09:50:59Z,2tuyh4mOQ6iAM43pX00021mmN,globalping http measurement -> https://checkip.amazonaws.com/
-179.254.140.215,AS215730,H2NEXUS CLOUD SERVICES - FZCO,DE,Frankfurt,datacenter,,2026-12-31T09:50:59Z,2tuyh4mOQ6iAM43pX00021mmN,globalping http measurement -> https://checkip.amazonaws.com/
-179.254.146.151,AS215730,H2NEXUS CLOUD SERVICES - FZCO,DE,Frankfurt,datacenter,zGato,2026-12-31T09:50:59Z,2tuyh4mOQ6iAM43pX00021mmN,globalping http measurement -> https://checkip.amazonaws.com/
-179.254.151.244,AS215730,H2NEXUS CLOUD SERVICES - FZCO,DE,Frankfurt,datacenter,kukuhpe,2026-12-31T09:50:59Z,2tuyh4mOQ6iAM43pX00021mmN,globalping http measurement -> https://checkip.amazonaws.com/
-179.254.155.155,AS215730,H2NEXUS CLOUD SERVICES - FZCO,DE,Frankfurt,datacenter,drlololowka,2026-12-31T09:50:59Z,2tuyh4mOQ6iAM43pX00021mmN,globalping http measurement -> https://checkip.amazonaws.com/
+144.31.125.245,AS215730,H2NEXUS CLOUD SERVICES - FZCO,DE,Frankfurt,eyeball,,2026-12-31T18:10:31Z,2oy7uncrF2uVsFpSp00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+179.254.140.215,AS215730,H2NEXUS CLOUD SERVICES - FZCO,DE,Frankfurt,datacenter,,2026-12-31T18:10:31Z,2oy7uncrF2uVsFpSp00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+179.254.146.151,AS215730,H2NEXUS CLOUD SERVICES - FZCO,DE,Frankfurt,datacenter,zGato,2026-12-31T18:10:31Z,2oy7uncrF2uVsFpSp00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+179.254.151.244,AS215730,H2NEXUS CLOUD SERVICES - FZCO,DE,Frankfurt,datacenter,kukuhpe,2026-12-31T18:10:31Z,2oy7uncrF2uVsFpSp00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+179.254.155.155,AS215730,H2NEXUS CLOUD SERVICES - FZCO,DE,Frankfurt,datacenter,drlololowka,2026-12-31T18:10:31Z,2oy7uncrF2uVsFpSp00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 77.90.25.254,AS215828,TMW Global Networks,DE,Frankfurt,datacenter,Tizian-Maxime-Weigt,2026-12-27T00:01:44Z,2zar2FbMvA17l3oca00021l7y,globalping http measurement -> https://checkip.amazonaws.com/
 31.57.40.11,AS216129,SEBEK,DE,Frankfurt,datacenter,,2026-12-27T00:01:44Z,2zar2FbMvA17l3oca00021l7y,globalping http measurement -> https://checkip.amazonaws.com/
 31.76.111.126,AS218239,AntiDDoS Networks,DE,Frankfurt,datacenter,,2026-12-27T00:01:44Z,2zar2FbMvA17l3oca00021l7y,globalping http measurement -> https://checkip.amazonaws.com/
@@ -1215,6 +1218,7 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 212.95.58.165,AS28753,LeaseWeb,DE,Frankfurt,datacenter,,2026-12-23T11:50:02Z,2X2sclF5jH3xJmNRc00021joU,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 78.159.111.29,AS28753,LeaseWeb,DE,Frankfurt,datacenter,zGato,2026-12-23T11:50:02Z,2X2sclF5jH3xJmNRc00021joU,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 208.87.129.94,AS29802,Hivelocity,DE,Frankfurt,datacenter,zaybon,2026-12-22T21:40:44Z,2bwsSCIzIk8lxX71500021jan,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+5.187.78.178,AS30058,FDCservers.net,DE,Frankfurt,datacenter,Shandeika,2026-12-31T18:10:31Z,2XpvVUiqd6EMwbDHz00021muR,globalping http measurement -> https://checkip.amazonaws.com/
 50.31.197.67,AS30081,CacheFly,DE,Frankfurt,datacenter,l00d3r,2026-12-22T21:40:44Z,2bwsSCIzIk8lxX71500021jan,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 129.159.195.128,AS31898,Oracle,DE,Frankfurt,datacenter,,2026-12-23T19:17:55Z,2FEJVmkDE3T5q9Brl00021jvi,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 129.159.219.171,AS31898,Oracle,DE,Frankfurt,datacenter,,2026-12-23T19:17:55Z,2FEJVmkDE3T5q9Brl00021jvi,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
@@ -1333,7 +1337,9 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 195.181.174.240,AS60068,Datacamp,DE,Frankfurt,eyeball,nocwedos,2026-12-16T04:55:05Z,25k7beBhYjzHBrE0u00021h5D,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 194.182.171.220,AS61098,Akenes,DE,Frankfurt,datacenter,jimaek,2026-12-27T00:01:44Z,2mimIkphjpaFssIDv00021l7y,globalping http measurement -> https://checkip.amazonaws.com/
 45.196.97.126,AS61112,AkileCloud Network,DE,Frankfurt,datacenter,wuwuwu223,2026-12-27T00:01:44Z,2mimIkphjpaFssIDv00021l7y,globalping http measurement -> https://checkip.amazonaws.com/
+37.46.199.71,AS6206,Netrouting,DE,Frankfurt,datacenter,,2026-12-31T18:10:31Z,2XpvVUiqd6EMwbDHz00021muR,globalping http measurement -> https://checkip.amazonaws.com/
 91.199.118.198,AS62240,Clouvider,DE,Frankfurt,datacenter,,2026-12-27T00:01:44Z,2mimIkphjpaFssIDv00021l7y,globalping http measurement -> https://checkip.amazonaws.com/
+89.127.3.192,AS62610,Zenlayer,DE,Frankfurt,datacenter,stellaron-x,2026-12-31T18:10:31Z,2XpvVUiqd6EMwbDHz00021muR,globalping http measurement -> https://checkip.amazonaws.com/
 143.42.26.134,AS63949,Akamai Connected Cloud,DE,Frankfurt,eyeball,,2026-12-23T19:17:55Z,2sXKtneKUQrVB8EFU00021jvi,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 172.105.246.131,AS63949,Akamai Connected Cloud,DE,Frankfurt,datacenter,,2026-12-23T19:17:55Z,2sXKtneKUQrVB8EFU00021jvi,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 172.236.203.165,AS63949,Akamai Connected Cloud,DE,Frankfurt,datacenter,,2026-12-23T19:17:55Z,2sXKtneKUQrVB8EFU00021jvi,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
@@ -1348,7 +1354,7 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 85.121.53.57,AS9009,M247,DE,Frankfurt,datacenter,gbzret4d,2026-12-23T11:50:02Z,2X2sclF5jH3xJmNRc00021joU,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 103.199.99.26,AS931,Hyonix,DE,Frankfurt,datacenter,as931,2026-12-22T21:40:44Z,2bwsSCIzIk8lxX71500021jan,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 135.136.150.233,AS931,Hyonix,DE,Frankfurt,datacenter,as931,2026-12-22T21:40:44Z,2bwsSCIzIk8lxX71500021jan,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-79.228.205.199,AS3320,Deutsche Telekom,DE,Fulda,eyeball,,2026-12-23T19:17:55Z,2sXKtneKUQrVB8EFU00021jvi,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+79.228.205.199,AS3320,Deutsche Telekom,DE,Fulda,eyeball,,2026-12-31T18:10:31Z,2AEAttRyjh0gdPWm900021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 94.142.183.50,AS20677,imos Gesellschaft fuer Internet-Marketing und Online-Services mbH,DE,Goppingen,datacenter,,2026-12-27T00:01:44Z,2zar2FbMvA17l3oca00021l7y,globalping http measurement -> https://checkip.amazonaws.com/
 109.230.233.69,AS197071,active 1,DE,Hamburg,eyeball,,2026-12-30T19:53:47Z,2Z0LsdekvSFZSP27k00021mYr,globalping http measurement -> https://checkip.amazonaws.com/
 89.144.2.67,AS212341,CSN-Solutions,DE,Hamburg,datacenter,zGato,2026-12-27T00:01:44Z,2zar2FbMvA17l3oca00021l7y,globalping http measurement -> https://checkip.amazonaws.com/
@@ -1413,6 +1419,7 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 87.152.159.22,AS3320,Deutsche Telekom,DE,Mainz,eyeball,doklages,2026-12-30T19:53:47Z,2RljOQDsKqZN2rU2y00021mYr,globalping http measurement -> https://checkip.amazonaws.com/
 88.153.212.181,AS3209,Vodafone,DE,Mannheim,eyeball,,2026-12-30T19:53:47Z,2RljOQDsKqZN2rU2y00021mYr,globalping http measurement -> https://checkip.amazonaws.com/
 88.130.195.65,AS8881,1&1 Versatel,DE,Mannheim,eyeball,,2026-12-22T16:09:18Z,2BCGQsCx1pU89ZoQy00021jVR,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+185.187.154.67,AS48014,Albanian Hosting,DE,Meiningen,datacenter,minoplhy,2026-12-31T18:10:31Z,2XpvVUiqd6EMwbDHz00021muR,globalping http measurement -> https://checkip.amazonaws.com/
 84.119.196.74,AS3209,Vodafone,DE,Mimmenhausen,eyeball,kohlsalem,2026-12-30T19:53:47Z,2RljOQDsKqZN2rU2y00021mYr,globalping http measurement -> https://checkip.amazonaws.com/
 138.246.3.138,AS12816,Leibniz-Rechenzentrum,DE,Munich,eyeball,rutkk,2026-12-30T19:53:47Z,2RljOQDsKqZN2rU2y00021mYr,globalping http measurement -> https://checkip.amazonaws.com/
 138.246.3.198,AS12816,Leibniz-Rechenzentrum,DE,Munich,eyeball,,2026-12-30T19:53:47Z,2RljOQDsKqZN2rU2y00021mYr,globalping http measurement -> https://checkip.amazonaws.com/
@@ -1573,13 +1580,13 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 85.120.84.6,AS9009,M247,DK,Copenhagen,datacenter,zGato,2026-12-27T06:33:25Z,2XZ7zHhUYZmFSAmvG00021lEH,globalping http measurement -> https://checkip.amazonaws.com/
 91.132.92.81,AS9009,M247,DK,Copenhagen,datacenter,jimaek,2026-12-27T06:33:25Z,2XZ7zHhUYZmFSAmvG00021lEH,globalping http measurement -> https://checkip.amazonaws.com/
 85.218.216.35,AS213320,Norlys Telco,DK,Esbjerg,eyeball,,2026-12-30T19:53:47Z,2RljOQDsKqZN2rU2y00021mYr,globalping http measurement -> https://checkip.amazonaws.com/
-87.62.98.224,AS3292,TDC Holding,DK,Hobro,eyeball,VindRaabye,2026-12-26T23:26:35Z,2or2fTzlnYMJ2n2Gv00021l7O,globalping http measurement -> https://checkip.amazonaws.com/
 87.52.104.139,AS3292,TDC Holding,DK,Hornsyld,eyeball,mclc,2026-12-30T19:53:47Z,2RljOQDsKqZN2rU2y00021mYr,globalping http measurement -> https://checkip.amazonaws.com/
 93.161.42.42,AS3292,TDC Holding,DK,Klinteby Frihed,eyeball,jsdelivr,2026-12-30T19:53:47Z,2RljOQDsKqZN2rU2y00021mYr,globalping http measurement -> https://checkip.amazonaws.com/
 80.208.17.20,AS44869,FIBIA,DK,Klinteby Frihed,eyeball,jsdelivr,2026-12-30T19:53:47Z,2RljOQDsKqZN2rU2y00021mYr,globalping http measurement -> https://checkip.amazonaws.com/
 80.208.17.23,AS44869,FIBIA,DK,Klinteby Frihed,eyeball,jsdelivr,2026-12-30T19:53:47Z,2RljOQDsKqZN2rU2y00021mYr,globalping http measurement -> https://checkip.amazonaws.com/
 193.181.214.27,AS44803,Webdock.io,DK,Kolding,datacenter,ankitsinghrkt,2026-12-27T06:33:25Z,2XZ7zHhUYZmFSAmvG00021lEH,globalping http measurement -> https://checkip.amazonaws.com/
 77.213.66.84,AS9158,Telenor,DK,Naestved,eyeball,,2026-12-30T19:53:47Z,2RljOQDsKqZN2rU2y00021mYr,globalping http measurement -> https://checkip.amazonaws.com/
+87.62.98.224,AS3292,TDC Holding,DK,Norager,eyeball,VindRaabye,2026-12-31T18:10:31Z,2AEAttRyjh0gdPWm900021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 87.52.105.33,AS3292,TDC Holding,DK,Odense,eyeball,,2026-12-30T19:53:47Z,2RljOQDsKqZN2rU2y00021mYr,globalping http measurement -> https://checkip.amazonaws.com/
 5.186.69.130,AS44869,FIBIA,DK,Odense,eyeball,guldkage,2026-12-30T19:53:47Z,2RljOQDsKqZN2rU2y00021mYr,globalping http measurement -> https://checkip.amazonaws.com/
 87.49.44.46,AS3292,TDC Holding,DK,Skjern,eyeball,UnoSite,2026-12-30T19:53:47Z,2RljOQDsKqZN2rU2y00021mYr,globalping http measurement -> https://checkip.amazonaws.com/
@@ -1592,7 +1599,7 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 181.196.73.19,AS28006,CORPORACION NACIONAL DE TELECOMUNICACIONES - CNT,EC,Quito,eyeball,,2026-12-16T11:56:30Z,2LTjRnvVwc7s8SzNO00021hC0,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 5.45.126.247,AS198068,CLOUD.DOG,EE,Johvi,datacenter,zGato,2026-12-27T06:33:25Z,2XZ7zHhUYZmFSAmvG00021lEH,globalping http measurement -> https://checkip.amazonaws.com/
 46.131.84.168,AS3249,Telia,EE,Palamuse,eyeball,meelislubi,2026-12-30T19:53:47Z,2RljOQDsKqZN2rU2y00021mYr,globalping http measurement -> https://checkip.amazonaws.com/
-78.28.82.44,AS1257,Tele2,EE,Tallinn,eyeball,jsdelivr,2026-12-31T09:50:59Z,2tuyh4mOQ6iAM43pX00021mmN,globalping http measurement -> https://checkip.amazonaws.com/
+78.28.82.44,AS1257,Tele2,EE,Tallinn,eyeball,jsdelivr,2026-12-31T18:10:31Z,2oy7uncrF2uVsFpSp00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 31.56.187.51,AS197574,ExpressHost,EE,Tallinn,datacenter,,2026-12-27T06:33:25Z,2XZ7zHhUYZmFSAmvG00021lEH,globalping http measurement -> https://checkip.amazonaws.com/
 193.5.250.182,AS200823,MHost,EE,Tallinn,datacenter,,2026-12-27T06:33:25Z,2XZ7zHhUYZmFSAmvG00021lEH,globalping http measurement -> https://checkip.amazonaws.com/
 82.47.22.231,AS207083,HostSlim,EE,Tallinn,datacenter,gbzret4d,2026-12-27T06:33:25Z,2XZ7zHhUYZmFSAmvG00021lEH,globalping http measurement -> https://checkip.amazonaws.com/
@@ -1617,7 +1624,7 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 80.235.127.244,AS3249,Telia,EE,Tartu,eyeball,,2026-12-30T19:53:47Z,2p63KYEgbuMF9U8Dd00021mYr,globalping http measurement -> https://checkip.amazonaws.com/
 84.50.138.122,AS3249,Telia,EE,Tartu,eyeball,,2026-12-30T19:53:47Z,2p63KYEgbuMF9U8Dd00021mYr,globalping http measurement -> https://checkip.amazonaws.com/
 90.190.68.84,AS3249,Telia,EE,Tartu,eyeball,meelislubi,2026-12-30T19:53:47Z,2p63KYEgbuMF9U8Dd00021mYr,globalping http measurement -> https://checkip.amazonaws.com/
-41.38.34.240,AS8452,TE-AS,EG,Alexandria,eyeball,,2026-12-24T17:26:45Z,2QKP6ddkybyOAABBO00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+41.38.34.240,AS8452,TE-AS,EG,Alexandria,eyeball,,2026-12-31T18:10:31Z,2AEAttRyjh0gdPWm900021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 101.46.67.196,AS136907,HUAWEI CLOUDS,EG,Cairo,datacenter,moonteach,2026-12-27T06:33:25Z,2XZ7zHhUYZmFSAmvG00021lEH,globalping http measurement -> https://checkip.amazonaws.com/
 101.46.70.165,AS136907,HUAWEI CLOUDS,EG,Cairo,datacenter,moonteach,2026-12-27T06:33:25Z,2XZ7zHhUYZmFSAmvG00021lEH,globalping http measurement -> https://checkip.amazonaws.com/
 38.60.226.85,AS154177,LIGHT NODE,EG,Cairo,datacenter,,2026-12-27T06:33:25Z,2XZ7zHhUYZmFSAmvG00021lEH,globalping http measurement -> https://checkip.amazonaws.com/
@@ -1651,7 +1658,7 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 93.93.112.155,AS8560,IONOS,ES,Logrono,datacenter,deep2web,2026-12-29T13:03:44Z,2jjfSrZ8zE1vzeTgl00021m51,globalping http measurement -> https://checkip.amazonaws.com/
 94.143.140.61,AS8560,IONOS,ES,Logrono,datacenter,,2026-12-29T13:03:44Z,2jjfSrZ8zE1vzeTgl00021m51,globalping http measurement -> https://checkip.amazonaws.com/
 91.242.144.52,AS200845,AVATEL TELECOM,ES,Lucena,eyeball,,2026-12-29T13:03:44Z,2jjfSrZ8zE1vzeTgl00021m51,globalping http measurement -> https://checkip.amazonaws.com/
-95.21.190.250,AS12479,Orange,ES,Madrid,eyeball,maesoser,2026-12-31T09:50:59Z,2tuyh4mOQ6iAM43pX00021mmN,globalping http measurement -> https://checkip.amazonaws.com/
+95.21.190.250,AS12479,Orange,ES,Madrid,eyeball,maesoser,2026-12-31T18:10:31Z,2oy7uncrF2uVsFpSp00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 37.143.130.199,AS136258,BrainStorm Network,ES,Madrid,datacenter,gbzret4d,2026-12-27T06:33:25Z,2vrnBk4wXkBv2QinZ00021lEH,globalping http measurement -> https://checkip.amazonaws.com/
 207.188.142.162,AS15704,XFERA Moviles,ES,Madrid,eyeball,,2026-12-29T21:33:10Z,2AS0ifkUGqGi98eDh00021mDF,globalping http measurement -> https://checkip.amazonaws.com/
 95.169.229.250,AS15704,XFERA Moviles,ES,Madrid,eyeball,,2026-12-29T21:33:10Z,2AS0ifkUGqGi98eDh00021mDF,globalping http measurement -> https://checkip.amazonaws.com/
@@ -1838,7 +1845,7 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 89.117.60.128,AS51167,Contabo,FR,Lauterbourg,datacenter,tradmangh,2026-12-24T00:47:58Z,2d3BqeyZepYoJJM4U00021k12,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 194.32.78.210,AS202448,MVPS,FR,Lille,datacenter,gbzret4d,2026-12-27T13:58:01Z,2w3NsZPv7g8sRMWO700021lLS,globalping http measurement -> https://checkip.amazonaws.com/
 86.223.194.200,AS3215,Orange,FR,Lille,eyeball,,2026-12-31T01:19:06Z,2vouaJ5vhDk7aHeJe00021me7,globalping http measurement -> https://checkip.amazonaws.com/
-37.66.59.231,AS15557,Societe Francaise Du Radiotelephone - SFR,FR,Lyon,eyeball,gradientc,2026-12-31T09:50:59Z,2tuyh4mOQ6iAM43pX00021mmN,globalping http measurement -> https://checkip.amazonaws.com/
+37.66.59.231,AS15557,Societe Francaise Du Radiotelephone - SFR,FR,Lyon,eyeball,gradientc,2026-12-31T18:10:31Z,2oy7uncrF2uVsFpSp00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 45.13.104.29,AS2027,MilkyWan,FR,Lyon,eyeball,jguerder,2026-12-31T01:19:06Z,2vouaJ5vhDk7aHeJe00021me7,globalping http measurement -> https://checkip.amazonaws.com/
 193.106.119.111,AS34019,Hivane,FR,Lyon,datacenter,,2026-12-27T13:58:01Z,2w3NsZPv7g8sRMWO700021lLS,globalping http measurement -> https://checkip.amazonaws.com/
 82.22.77.160,AS198825,VERYCLOUD,FR,Magny-les-Hameaux,datacenter,Kiriyashiki,2026-12-27T13:58:01Z,2w3NsZPv7g8sRMWO700021lLS,globalping http measurement -> https://checkip.amazonaws.com/
@@ -1869,15 +1876,15 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 82.66.25.77,AS12322,Free,FR,Paris,eyeball,,2026-12-28T07:23:22Z,2sf0pLBLevDoVevI600021lcJ,globalping http measurement -> https://checkip.amazonaws.com/
 82.67.178.61,AS12322,Free,FR,Paris,eyeball,GauthierPoulain,2026-12-28T07:23:22Z,2sf0pLBLevDoVevI600021lcJ,globalping http measurement -> https://checkip.amazonaws.com/
 82.67.41.119,AS12322,Free,FR,Paris,eyeball,Ciran28,2026-12-28T07:23:22Z,2sf0pLBLevDoVevI600021lcJ,globalping http measurement -> https://checkip.amazonaws.com/
-163.172.154.13,AS12876,SCALEWAY,FR,Paris,datacenter,altertek,2026-12-31T09:50:59Z,2tuyh4mOQ6iAM43pX00021mmN,globalping http measurement -> https://checkip.amazonaws.com/
-163.172.51.211,AS12876,SCALEWAY,FR,Paris,datacenter,,2026-12-31T09:50:59Z,2tuyh4mOQ6iAM43pX00021mmN,globalping http measurement -> https://checkip.amazonaws.com/
-195.154.113.157,AS12876,SCALEWAY,FR,Paris,eyeball,,2026-12-31T09:50:59Z,2tuyh4mOQ6iAM43pX00021mmN,globalping http measurement -> https://checkip.amazonaws.com/
-195.154.249.236,AS12876,SCALEWAY,FR,Paris,datacenter,,2026-12-31T09:50:59Z,2tuyh4mOQ6iAM43pX00021mmN,globalping http measurement -> https://checkip.amazonaws.com/
-212.47.232.39,AS12876,SCALEWAY,FR,Paris,datacenter,gradientc,2026-12-31T09:50:59Z,2tuyh4mOQ6iAM43pX00021mmN,globalping http measurement -> https://checkip.amazonaws.com/
-51.15.191.174,AS12876,SCALEWAY,FR,Paris,datacenter,vuanhson,2026-12-31T09:50:59Z,2tuyh4mOQ6iAM43pX00021mmN,globalping http measurement -> https://checkip.amazonaws.com/
-51.15.213.102,AS12876,SCALEWAY,FR,Paris,datacenter,obeone,2026-12-31T09:50:59Z,2tuyh4mOQ6iAM43pX00021mmN,globalping http measurement -> https://checkip.amazonaws.com/
-51.158.62.141,AS12876,SCALEWAY,FR,Paris,datacenter,triton086,2026-12-31T09:50:59Z,2tuyh4mOQ6iAM43pX00021mmN,globalping http measurement -> https://checkip.amazonaws.com/
-51.159.210.200,AS12876,SCALEWAY,FR,Paris,datacenter,altertek,2026-12-31T09:50:59Z,2tuyh4mOQ6iAM43pX00021mmN,globalping http measurement -> https://checkip.amazonaws.com/
+163.172.154.13,AS12876,SCALEWAY,FR,Paris,datacenter,altertek,2026-12-31T18:10:31Z,2oy7uncrF2uVsFpSp00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+163.172.51.211,AS12876,SCALEWAY,FR,Paris,datacenter,,2026-12-31T18:10:31Z,2oy7uncrF2uVsFpSp00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+195.154.113.157,AS12876,SCALEWAY,FR,Paris,eyeball,,2026-12-31T18:10:31Z,2oy7uncrF2uVsFpSp00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+195.154.249.236,AS12876,SCALEWAY,FR,Paris,datacenter,,2026-12-31T18:10:31Z,2oy7uncrF2uVsFpSp00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+212.47.232.39,AS12876,SCALEWAY,FR,Paris,datacenter,gradientc,2026-12-31T18:10:31Z,2oy7uncrF2uVsFpSp00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+51.15.191.174,AS12876,SCALEWAY,FR,Paris,datacenter,vuanhson,2026-12-31T18:10:31Z,2oy7uncrF2uVsFpSp00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+51.15.213.102,AS12876,SCALEWAY,FR,Paris,datacenter,obeone,2026-12-31T18:10:31Z,2oy7uncrF2uVsFpSp00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+51.158.62.141,AS12876,SCALEWAY,FR,Paris,datacenter,triton086,2026-12-31T18:10:31Z,2oy7uncrF2uVsFpSp00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+51.159.210.200,AS12876,SCALEWAY,FR,Paris,datacenter,altertek,2026-12-31T18:10:31Z,2oy7uncrF2uVsFpSp00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 132.227.123.81,AS1307,Renater,FR,Paris,eyeball,jsdelivr,2026-12-31T01:19:06Z,2vouaJ5vhDk7aHeJe00021me7,globalping http measurement -> https://checkip.amazonaws.com/
 132.227.123.82,AS1307,Renater,FR,Paris,eyeball,jsdelivr,2026-12-31T01:19:06Z,2vouaJ5vhDk7aHeJe00021me7,globalping http measurement -> https://checkip.amazonaws.com/
 104.168.10.246,AS136258,BrainStorm Network,FR,Paris,datacenter,gbzret4d,2026-12-27T13:58:01Z,2w3NsZPv7g8sRMWO700021lLS,globalping http measurement -> https://checkip.amazonaws.com/
@@ -2014,6 +2021,7 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 96.9.215.116,AS199741,TransitX BYOIP,GB,Coventry,datacenter,,2026-12-27T19:08:56Z,2uWZRM8hqB5yvTThZ00021lQT,globalping http measurement -> https://checkip.amazonaws.com/
 194.63.145.107,AS202448,MVPS,GB,Coventry,datacenter,gbzret4d,2026-12-27T19:08:56Z,2uWZRM8hqB5yvTThZ00021lQT,globalping http measurement -> https://checkip.amazonaws.com/
 207.2.121.3,AS216382,LAYER MARKETING SERVICES,GB,Coventry,datacenter,myrsk,2026-12-27T19:08:56Z,2uWZRM8hqB5yvTThZ00021lQT,globalping http measurement -> https://checkip.amazonaws.com/
+45.159.248.76,AS29182,IOT,GB,Coventry,datacenter,andreaspfeil,2026-12-31T18:10:31Z,2XpvVUiqd6EMwbDHz00021muR,globalping http measurement -> https://checkip.amazonaws.com/
 45.155.37.153,AS395092,Shock Hosting,GB,Coventry,datacenter,gbzret4d,2026-12-27T19:08:56Z,2uWZRM8hqB5yvTThZ00021lQT,globalping http measurement -> https://checkip.amazonaws.com/
 185.109.168.24,AS42831,UK Dedicated Servers,GB,Coventry,datacenter,K0rvius,2026-12-27T19:08:56Z,2uWZRM8hqB5yvTThZ00021lQT,globalping http measurement -> https://checkip.amazonaws.com/
 77.74.199.149,AS42831,UK Dedicated Servers,GB,Coventry,datacenter,zGato,2026-12-27T19:08:56Z,2uWZRM8hqB5yvTThZ00021lQT,globalping http measurement -> https://checkip.amazonaws.com/
@@ -2024,7 +2032,7 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 87.75.183.87,AS25310,Vodafone,GB,Gloucester,eyeball,BEMZ01,2026-12-24T00:47:58Z,2lkICP7Gp5ARli1TH00021k12,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 77.68.35.78,AS8560,IONOS,GB,Gloucester,eyeball,,2026-12-22T07:01:39Z,2tKfbzKQLIew22qO700021jMc,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 79.99.44.97,AS8560,IONOS,GB,Gloucester,datacenter,,2026-12-22T07:01:39Z,2tKfbzKQLIew22qO700021jMc,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-87.114.164.213,AS6871,Plusnet,GB,Grimsby,eyeball,sq4ind,2026-12-18T20:48:00Z,209dFbs1Cl0IfaaQJ00021i52,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+87.114.164.198,AS6871,Plusnet,GB,Grimsby,eyeball,sq4ind,2026-12-31T18:10:31Z,2AEAttRyjh0gdPWm900021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 90.244.127.57,AS5378,Vodafone,GB,Horsham,eyeball,,2026-12-31T01:19:06Z,2hc0yuKKkMsnDFVCg00021me7,globalping http measurement -> https://checkip.amazonaws.com/
 91.151.245.122,AS48101,Trooli,GB,Ipswich,eyeball,,2026-12-31T01:19:06Z,2hc0yuKKkMsnDFVCg00021me7,globalping http measurement -> https://checkip.amazonaws.com/
 5.181.58.145,AS205847,GoFibre Holdings,GB,Kelso,eyeball,,2026-12-31T01:19:06Z,2hc0yuKKkMsnDFVCg00021me7,globalping http measurement -> https://checkip.amazonaws.com/
@@ -2083,7 +2091,7 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 23.81.37.171,AS205544,LeaseWeb,GB,London,datacenter,forest479,2026-12-27T19:08:56Z,2HfFEB35jiXlH060v00021lQT,globalping http measurement -> https://checkip.amazonaws.com/
 94.197.96.247,AS206067,Hutchison 3G UK,GB,London,eyeball,,2026-12-24T23:14:41Z,2PJwfBKrK9YpZM3wb00021kMk,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 185.139.7.212,AS207108,AH CLOUD,GB,London,datacenter,,2026-12-27T19:08:56Z,2HfFEB35jiXlH060v00021lQT,globalping http measurement -> https://checkip.amazonaws.com/
-185.86.10.253,AS207645,F & W Networks,GB,London,eyeball,,2026-12-24T17:26:45Z,2UZWcr0HNgBXlOmZF00021kH8,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+185.86.10.253,AS207645,F & W Networks,GB,London,eyeball,,2026-12-31T18:10:31Z,2AEAttRyjh0gdPWm900021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 45.138.104.57,AS208414,WEDOS Internet,GB,London,datacenter,nocwedos,2026-12-27T19:08:56Z,2HfFEB35jiXlH060v00021lQT,globalping http measurement -> https://checkip.amazonaws.com/
 109.122.1.213,AS20860,IOMART CLOUD SERVICES,GB,London,datacenter,whodafak,2026-12-27T19:08:56Z,2HfFEB35jiXlH060v00021lQT,globalping http measurement -> https://checkip.amazonaws.com/
 46.226.162.199,AS210644,Aeza Group,GB,London,datacenter,,2026-12-27T19:08:56Z,2HfFEB35jiXlH060v00021lQT,globalping http measurement -> https://checkip.amazonaws.com/
@@ -2198,9 +2206,9 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 2.98.94.39,AS13285,Telecomms Remainco,GB,Stoke-on-Trent,eyeball,BEMZ01,2026-12-26T23:26:35Z,2or2fTzlnYMJ2n2Gv00021l7O,globalping http measurement -> https://checkip.amazonaws.com/
 86.23.64.25,AS5089,Virgin Media,GB,Stoke-on-Trent,eyeball,aderrose,2026-12-31T01:19:06Z,2CXtgfYzwmozJi8ol00021me7,globalping http measurement -> https://checkip.amazonaws.com/
 82.68.121.182,AS13037,Zen Internet,GB,Stratford-upon-Avon,eyeball,rleeden,2026-12-31T01:19:06Z,2CXtgfYzwmozJi8ol00021me7,globalping http measurement -> https://checkip.amazonaws.com/
-81.187.84.162,AS20712,Andrews & Arnold,GB,Swindon,eyeball,flyncodes,2026-12-24T17:26:45Z,2QKP6ddkybyOAABBO00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+81.187.84.162,AS20712,Andrews & Arnold,GB,Swindon,eyeball,flyncodes,2026-12-31T18:10:31Z,2AEAttRyjh0gdPWm900021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 217.172.139.4,AS45014,nLighten nConnect,GB,Swindon,datacenter,,2026-12-27T19:08:56Z,2ynhkVxJuHHay3VGJ00021lQT,globalping http measurement -> https://checkip.amazonaws.com/
-88.97.251.195,AS212655,YouFibre,GB,Tipton,eyeball,MrLyallCSIT,2026-12-24T17:26:45Z,2UZWcr0HNgBXlOmZF00021kH8,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+88.97.251.195,AS212655,YouFibre,GB,Tipton,eyeball,MrLyallCSIT,2026-12-31T18:10:31Z,2AEAttRyjh0gdPWm900021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 51.241.193.69,AS212683,Olilo UK & Ireland,GB,Woking,eyeball,,2026-12-24T00:47:58Z,25MnHIvxXojI4IFRW00021k12,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 194.169.156.10,AS205378,"Yellow Dinosaur, Unip",GB,Wolverhampton,datacenter,,2026-12-27T19:08:56Z,2ynhkVxJuHHay3VGJ00021lQT,globalping http measurement -> https://checkip.amazonaws.com/
 5.231.32.82,AS214199,Johnathan Hine,GB,Wolverhampton,datacenter,heyitslumi,2026-12-29T03:12:45Z,2QrewCSHbUgkcuqYK00021lvU,globalping http measurement -> https://checkip.amazonaws.com/
@@ -2330,11 +2338,12 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 103.243.164.89,AS59217,Azonne,HK,Hong Kong,datacenter,,2026-12-28T00:15:39Z,2WMdwECQpBYNWF8sD00021lVQ,globalping http measurement -> https://checkip.amazonaws.com/
 95.173.197.176,AS60068,Datacamp,HK,Hong Kong,eyeball,nocwedos,2026-12-16T21:23:21Z,25YJCmldfW7SLtfk800021hLA,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 95.173.197.208,AS60068,Datacamp,HK,Hong Kong,eyeball,gbzret4d,2026-12-16T21:23:21Z,25YJCmldfW7SLtfk800021hLA,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-141.11.148.141,AS61112,AkileCloud Network,HK,Hong Kong,datacenter,wuwuwu223,2026-12-31T09:50:59Z,24yLx9rSCvb9k8TUV00021mmN,globalping http measurement -> https://checkip.amazonaws.com/
-154.83.85.34,AS61112,AkileCloud Network,HK,Hong Kong,datacenter,JohnFilch123,2026-12-31T09:50:59Z,24yLx9rSCvb9k8TUV00021mmN,globalping http measurement -> https://checkip.amazonaws.com/
-156.226.168.107,AS61112,AkileCloud Network,HK,Hong Kong,datacenter,elvis1,2026-12-31T09:50:59Z,24yLx9rSCvb9k8TUV00021mmN,globalping http measurement -> https://checkip.amazonaws.com/
-45.39.198.236,AS61112,AkileCloud Network,HK,Hong Kong,datacenter,zifsy,2026-12-31T09:50:59Z,24yLx9rSCvb9k8TUV00021mmN,globalping http measurement -> https://checkip.amazonaws.com/
-91.229.132.130,AS61112,AkileCloud Network,HK,Hong Kong,eyeball,zGato,2026-12-31T09:50:59Z,24yLx9rSCvb9k8TUV00021mmN,globalping http measurement -> https://checkip.amazonaws.com/
+141.11.148.141,AS61112,AkileCloud Network,HK,Hong Kong,datacenter,wuwuwu223,2026-12-31T18:10:31Z,2oy7uncrF2uVsFpSp00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+154.83.85.34,AS61112,AkileCloud Network,HK,Hong Kong,datacenter,JohnFilch123,2026-12-31T18:10:31Z,2oy7uncrF2uVsFpSp00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+156.226.168.107,AS61112,AkileCloud Network,HK,Hong Kong,datacenter,elvis1,2026-12-31T18:10:31Z,2oy7uncrF2uVsFpSp00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+38.6.219.92,AS61112,AkileCloud Network,HK,Hong Kong,datacenter,su-haris,2026-12-31T18:10:31Z,2oy7uncrF2uVsFpSp00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+45.39.198.236,AS61112,AkileCloud Network,HK,Hong Kong,datacenter,zifsy,2026-12-31T18:10:31Z,2oy7uncrF2uVsFpSp00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+91.229.132.130,AS61112,AkileCloud Network,HK,Hong Kong,eyeball,zGato,2026-12-31T18:10:31Z,2oy7uncrF2uVsFpSp00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 38.207.132.142,AS6134,XNNET,HK,Hong Kong,datacenter,,2026-12-28T00:15:39Z,22XlmAqnYNRTvgZRJ00021lVP,globalping http measurement -> https://checkip.amazonaws.com/
 103.219.195.112,AS63150,BAGE CLOUD,HK,Hong Kong,datacenter,,2026-12-28T00:15:39Z,2WMdwECQpBYNWF8sD00021lVQ,globalping http measurement -> https://checkip.amazonaws.com/
 167.148.203.235,AS63286,AS63286 Zouter,HK,Hong Kong,datacenter,,2026-12-28T00:15:39Z,2WMdwECQpBYNWF8sD00021lVQ,globalping http measurement -> https://checkip.amazonaws.com/
@@ -2427,7 +2436,7 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 103.79.155.140,AS131111,Mora Telematika Indonesia,ID,Jakarta,eyeball,,2026-12-31T09:50:59Z,24yLx9rSCvb9k8TUV00021mmN,globalping http measurement -> https://checkip.amazonaws.com/
 103.19.108.227,AS132641,Netciti Persada,ID,Jakarta,eyeball,,2026-12-31T09:50:59Z,24yLx9rSCvb9k8TUV00021mmN,globalping http measurement -> https://checkip.amazonaws.com/
 103.19.111.245,AS132641,Netciti Persada,ID,Jakarta,eyeball,laskarputih,2026-12-31T09:50:59Z,24yLx9rSCvb9k8TUV00021mmN,globalping http measurement -> https://checkip.amazonaws.com/
-103.76.201.114,AS135480,Arjuna Global Teknologi Indonesia,ID,Jakarta,eyeball,,2026-12-24T17:26:45Z,2UZWcr0HNgBXlOmZF00021kH8,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+103.76.201.114,AS135480,Arjuna Global Teknologi Indonesia,ID,Jakarta,eyeball,,2026-12-31T18:10:31Z,2u1iLcUQcZkW650OU00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 167.150.101.223,AS136258,BrainStorm Network,ID,Jakarta,datacenter,gbzret4d,2026-12-28T07:23:22Z,2QdsfPVn6FfXRqCzL00021lcJ,globalping http measurement -> https://checkip.amazonaws.com/
 167.150.101.75,AS136258,BrainStorm Network,ID,Jakarta,datacenter,gbzret4d,2026-12-28T07:23:22Z,2QdsfPVn6FfXRqCzL00021lcJ,globalping http measurement -> https://checkip.amazonaws.com/
 110.239.69.47,AS136907,HUAWEI CLOUDS,ID,Jakarta,datacenter,moonteach,2026-12-28T07:23:22Z,2QdsfPVn6FfXRqCzL00021lcJ,globalping http measurement -> https://checkip.amazonaws.com/
@@ -2513,27 +2522,28 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 199.180.128.95,AS58381,Wow Internet Indonesia,ID,Surabaya,datacenter,wowindonoc,2026-12-28T07:23:22Z,2QdsfPVn6FfXRqCzL00021lcJ,globalping http measurement -> https://checkip.amazonaws.com/
 202.65.123.152,AS23951,JEMBATAN CITRA NUSANTARA,ID,Surakarta,eyeball,Shichigatsujin,2026-12-31T09:50:59Z,2eXTaGaISZksEReTJ00021mmN,globalping http measurement -> https://checkip.amazonaws.com/
 103.80.80.176,AS64300,JARINGANKU SARANA NUSANTARA,ID,Tanjungagung,eyeball,ragilakimoto,2026-12-31T09:50:59Z,2eXTaGaISZksEReTJ00021mmN,globalping http measurement -> https://checkip.amazonaws.com/
-82.158.129.131,AS9341,Indonesia Comnets Plus,ID,Wonosari,eyeball,sptrnd,2026-12-24T17:26:45Z,2QKP6ddkybyOAABBO00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+82.158.129.131,AS9341,Indonesia Comnets Plus,ID,Wonosari,eyeball,sptrnd,2026-12-31T18:10:31Z,2u1iLcUQcZkW650OU00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 103.123.18.22,AS138069,CITRAWEB DIGITAL MULTISOLUSI,ID,Yogyakarta,datacenter,,2026-12-28T07:23:22Z,2QdsfPVn6FfXRqCzL00021lcJ,globalping http measurement -> https://checkip.amazonaws.com/
 103.222.255.182,AS151505,Iktiar Doa Tawakal,ID,Yogyakarta,eyeball,nucther,2026-12-24T09:21:19Z,2xwvrAUR7jcwbDblO00021k9J,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 45.248.185.130,AS155006,Centris Data Indo,ID,Yogyakarta,datacenter,,2026-12-28T07:23:22Z,2QdsfPVn6FfXRqCzL00021lcJ,globalping http measurement -> https://checkip.amazonaws.com/
 182.8.227.229,AS23693,Telekomunikasi Selular,ID,Yogyakarta,eyeball,,2026-12-31T09:50:59Z,2eXTaGaISZksEReTJ00021mmN,globalping http measurement -> https://checkip.amazonaws.com/
 202.152.135.122,AS23951,JEMBATAN CITRA NUSANTARA,ID,Yogyakarta,eyeball,fhmingr-hub,2026-12-31T09:50:59Z,2eXTaGaISZksEReTJ00021mmN,globalping http measurement -> https://checkip.amazonaws.com/
 202.56.164.122,AS45305,Lintas Data Prima,ID,Yogyakarta,eyeball,,2026-12-31T09:50:59Z,2eXTaGaISZksEReTJ00021mmN,globalping http measurement -> https://checkip.amazonaws.com/
-202.145.6.144,AS55666,Media Sarana Data,ID,Yogyakarta,eyeball,harleydica,2026-12-31T09:50:59Z,2eXTaGaISZksEReTJ00021mmN,globalping http measurement -> https://checkip.amazonaws.com/
+202.145.6.144,AS55666,Media Sarana Data,ID,Yogyakarta,eyeball,harleydica,2026-12-31T18:10:31Z,2oy7uncrF2uVsFpSp00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 103.210.35.160,AS59151,Diskominfo DIY,ID,Yogyakarta,eyeball,fzzzn,2026-12-31T09:50:59Z,2eXTaGaISZksEReTJ00021mmN,globalping http measurement -> https://checkip.amazonaws.com/
 84.203.120.183,AS31122,Digiweb,IE,Clonakilty,eyeball,,2026-12-31T09:50:59Z,2eXTaGaISZksEReTJ00021mmN,globalping http measurement -> https://checkip.amazonaws.com/
 51.37.150.51,AS15502,Vodafone,IE,Cork,eyeball,barbaros,2026-12-31T09:50:59Z,2eXTaGaISZksEReTJ00021mmN,globalping http measurement -> https://checkip.amazonaws.com/
 83.125.133.87,AS13237,euNetworks,IE,Dublin,datacenter,,2026-12-28T07:23:22Z,2QdsfPVn6FfXRqCzL00021lcJ,globalping http measurement -> https://checkip.amazonaws.com/
 46.16.131.48,AS136258,BrainStorm Network,IE,Dublin,datacenter,gbzret4d,2026-12-28T07:23:22Z,2podkjXxLI280yI4900021lcJ,globalping http measurement -> https://checkip.amazonaws.com/
 119.8.214.16,AS136907,HUAWEI CLOUDS,IE,Dublin,datacenter,moonteach,2026-12-28T07:23:22Z,2podkjXxLI280yI4900021lcJ,globalping http measurement -> https://checkip.amazonaws.com/
-194.36.59.115,AS14593,Space Exploration Technologies,IE,Dublin,eyeball,,2026-12-26T09:05:25Z,2D7xDhmp5j9pst2Ff00021ktV,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 93.107.150.201,AS15502,Vodafone,IE,Dublin,eyeball,jsdelivr,2026-12-31T09:50:59Z,2eXTaGaISZksEReTJ00021mmN,globalping http measurement -> https://checkip.amazonaws.com/
+18.202.195.205,AS16509,Amazon.com,IE,Dublin,datacenter,jsdelivr,2026-12-31T18:10:31Z,2XpvVUiqd6EMwbDHz00021muR,globalping http measurement -> https://checkip.amazonaws.com/
 91.250.249.133,AS202448,MVPS,IE,Dublin,datacenter,gbzret4d,2026-12-28T07:23:22Z,2podkjXxLI280yI4900021lcJ,globalping http measurement -> https://checkip.amazonaws.com/
 202.8.10.146,AS20326,TeraSwitch Networks,IE,Dublin,datacenter,nzurku,2026-12-28T07:23:22Z,2QdsfPVn6FfXRqCzL00021lcJ,globalping http measurement -> https://checkip.amazonaws.com/
 64.130.61.5,AS20326,TeraSwitch Networks,IE,Dublin,datacenter,nzurku,2026-12-28T07:23:22Z,2QdsfPVn6FfXRqCzL00021lcJ,globalping http measurement -> https://checkip.amazonaws.com/
 45.138.104.137,AS208414,WEDOS Internet,IE,Dublin,datacenter,nocwedos,2026-12-28T07:23:22Z,2podkjXxLI280yI4900021lcJ,globalping http measurement -> https://checkip.amazonaws.com/
 31.57.56.233,AS213900,RS Computers,IE,Dublin,datacenter,,2026-12-28T07:23:22Z,2podkjXxLI280yI4900021lcJ,globalping http measurement -> https://checkip.amazonaws.com/
+194.36.59.115,AS215733,Blacknight Internet Solutions,IE,Dublin,datacenter,,2026-12-31T18:10:31Z,2XpvVUiqd6EMwbDHz00021muR,globalping http measurement -> https://checkip.amazonaws.com/
 166.1.221.5,AS26383,Baxet Group,IE,Dublin,datacenter,zGato,2026-12-28T07:23:22Z,2QdsfPVn6FfXRqCzL00021lcJ,globalping http measurement -> https://checkip.amazonaws.com/
 194.87.245.165,AS26383,Baxet Group,IE,Dublin,datacenter,zGato,2026-12-28T07:23:22Z,2QdsfPVn6FfXRqCzL00021lcJ,globalping http measurement -> https://checkip.amazonaws.com/
 45.150.240.138,AS35487,Misaka Network,IE,Dublin,datacenter,NullTheInternet,2026-12-28T07:23:22Z,2QdsfPVn6FfXRqCzL00021lcJ,globalping http measurement -> https://checkip.amazonaws.com/
@@ -2593,7 +2603,8 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 160.191.183.88,AS153393,RACKVOLT CLOUD SOLUTIONS,IN,Bengaluru,datacenter,su-haris,2026-12-28T07:23:22Z,2podkjXxLI280yI4900021lcJ,globalping http measurement -> https://checkip.amazonaws.com/
 139.84.137.220,AS20473,The Constant Company,IN,Bengaluru,datacenter,jimaek,2026-12-28T07:23:22Z,2podkjXxLI280yI4900021lcJ,globalping http measurement -> https://checkip.amazonaws.com/
 49.204.147.247,AS24309,Atria Convergence Technologies Pvt. Ltd. Broadband Internet Service Provider INDIA,IN,Bengaluru,eyeball,,2026-12-28T00:15:39Z,2xFt5BLYUVB8syV7y00021lVP,globalping http measurement -> https://checkip.amazonaws.com/
-171.76.82.242,AS24560,"Bharti Airtel Ltd., Telemedia Services",IN,Bengaluru,eyeball,,2026-12-29T03:12:45Z,2Wa1SYAB2fkZmiFvW00021lvU,globalping http measurement -> https://checkip.amazonaws.com/
+106.222.202.135,AS24560,"Bharti Airtel Ltd., Telemedia Services",IN,Bengaluru,eyeball,egunda,2026-12-31T18:10:31Z,2seXmDkj5snWKzwc300021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+171.76.83.153,AS24560,"Bharti Airtel Ltd., Telemedia Services",IN,Bengaluru,eyeball,,2026-12-31T18:10:31Z,2seXmDkj5snWKzwc300021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 106.192.228.33,AS45609,Bharti Airtel Ltd. AS for GPRS Service,IN,Bengaluru,eyeball,,2026-12-31T09:50:59Z,2N9QfJRUQ52Jdt2sB00021mmM,globalping http measurement -> https://checkip.amazonaws.com/
 103.127.187.231,AS136342,Winux Communications,IN,Bhopal,datacenter,praveengite,2026-12-28T07:23:22Z,2podkjXxLI280yI4900021lcJ,globalping http measurement -> https://checkip.amazonaws.com/
 163.128.112.11,AS132322,Good Domain Registry,IN,Chennai,eyeball,herr-nandez,2026-12-31T09:50:59Z,2eXTaGaISZksEReTJ00021mmN,globalping http measurement -> https://checkip.amazonaws.com/
@@ -2623,16 +2634,18 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 163.52.57.204,AS152586,Kuroit,IN,Jalandhar,datacenter,Decicus,2026-12-28T07:23:22Z,27zEwCyHI49XZlXVb00021lcJ,globalping http measurement -> https://checkip.amazonaws.com/
 122.161.243.227,AS24560,"Bharti Airtel Ltd., Telemedia Services",IN,Jammu,eyeball,,2026-12-26T09:05:25Z,29DzBH7NAovfluBmI00021ktV,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 117.242.38.13,AS9829,National Internet Backbone,IN,Jammu,eyeball,,2026-12-31T09:50:59Z,2mmB4D1ZqxBe2oh1600021mmN,globalping http measurement -> https://checkip.amazonaws.com/
-116.68.107.163,AS17465,Cable ISP in India,IN,Kanayannur,eyeball,alfredjophy,2026-12-31T09:50:59Z,2mmB4D1ZqxBe2oh1600021mmN,globalping http measurement -> https://checkip.amazonaws.com/
+116.68.107.163,AS17465,Cable ISP in India,IN,Kanayannur,eyeball,alfredjophy,2026-12-31T18:10:31Z,2oy7uncrF2uVsFpSp00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 59.93.62.172,AS9829,National Internet Backbone,IN,Kanayannur,eyeball,,2026-12-25T21:36:19Z,2BwcFLXopurTxuHbu00021kiO,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 103.127.184.129,AS136342,Winux Communications,IN,Khandwa,datacenter,praveengite,2026-12-28T07:23:22Z,27zEwCyHI49XZlXVb00021lcJ,globalping http measurement -> https://checkip.amazonaws.com/
 157.15.92.21,AS151732,ONREMOTE TELECOM,IN,Mathura,eyeball,nexzstep,2026-12-26T09:05:25Z,29DzBH7NAovfluBmI00021ktV,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 103.97.203.181,AS136258,BrainStorm Network,IN,Mumbai,datacenter,gbzret4d,2026-12-28T07:23:22Z,27zEwCyHI49XZlXVb00021lcJ,globalping http measurement -> https://checkip.amazonaws.com/
 206.84.227.232,AS136334,Vortex Netsol,IN,Mumbai,eyeball,divijshahh,2026-12-17T03:08:56Z,2g92ipfLlxH6bZDDs00021hQj,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 147.93.152.165,AS141995,Contabo Asia,IN,Mumbai,datacenter,herr-nandez,2026-12-28T07:23:22Z,27zEwCyHI49XZlXVb00021lcJ,globalping http measurement -> https://checkip.amazonaws.com/
-163.223.52.178,AS150623,HOSTDZIRE WEB SERVICES,IN,Mumbai,eyeball,crazyuploader,2026-12-31T09:50:59Z,2mmB4D1ZqxBe2oh1600021mmN,globalping http measurement -> https://checkip.amazonaws.com/
-163.61.30.131,AS150623,HOSTDZIRE WEB SERVICES,IN,Mumbai,eyeball,kukuhpe,2026-12-31T09:50:59Z,2mmB4D1ZqxBe2oh1600021mmN,globalping http measurement -> https://checkip.amazonaws.com/
-163.61.31.77,AS150623,HOSTDZIRE WEB SERVICES,IN,Mumbai,eyeball,su-haris,2026-12-31T09:50:59Z,2mmB4D1ZqxBe2oh1600021mmN,globalping http measurement -> https://checkip.amazonaws.com/
+163.223.52.178,AS150623,HOSTDZIRE WEB SERVICES,IN,Mumbai,eyeball,crazyuploader,2026-12-31T18:10:31Z,2oy7uncrF2uVsFpSp00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+163.223.52.76,AS150623,HOSTDZIRE WEB SERVICES,IN,Mumbai,eyeball,K0rvius,2026-12-31T18:10:31Z,2oy7uncrF2uVsFpSp00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+163.227.192.110,AS150623,HOSTDZIRE WEB SERVICES,IN,Mumbai,eyeball,JohnFilch123,2026-12-31T18:10:31Z,2oy7uncrF2uVsFpSp00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+163.61.30.131,AS150623,HOSTDZIRE WEB SERVICES,IN,Mumbai,eyeball,kukuhpe,2026-12-31T18:10:31Z,2oy7uncrF2uVsFpSp00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+163.61.31.77,AS150623,HOSTDZIRE WEB SERVICES,IN,Mumbai,eyeball,su-haris,2026-12-31T18:10:31Z,2oy7uncrF2uVsFpSp00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 148.113.13.3,AS16276,OVH,IN,Mumbai,datacenter,DebarghaXD,2026-12-28T07:23:22Z,27zEwCyHI49XZlXVb00021lcJ,globalping http measurement -> https://checkip.amazonaws.com/
 148.113.6.31,AS16276,OVH,IN,Mumbai,datacenter,DebarghaXD,2026-12-28T07:23:22Z,27zEwCyHI49XZlXVb00021lcJ,globalping http measurement -> https://checkip.amazonaws.com/
 13.126.64.218,AS16509,Amazon.com,IN,Mumbai,datacenter,,2026-12-24T09:21:19Z,2Qi7CgYTx93nxnUSZ00021k9K,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
@@ -2684,7 +2697,7 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 103.148.144.21,AS140159,Linkio Fibernet,IN,Prayagraj,eyeball,kaydee123,2026-12-31T09:50:59Z,2mmB4D1ZqxBe2oh1600021mmN,globalping http measurement -> https://checkip.amazonaws.com/
 103.148.144.4,AS140159,Linkio Fibernet,IN,Prayagraj,eyeball,kaydee123,2026-12-31T09:50:59Z,2mmB4D1ZqxBe2oh1600021mmN,globalping http measurement -> https://checkip.amazonaws.com/
 103.226.205.162,AS55352,Microscan Internet,IN,Pune,eyeball,Groot239,2026-12-31T09:50:59Z,2mmB4D1ZqxBe2oh1600021mmN,globalping http measurement -> https://checkip.amazonaws.com/
-117.250.113.141,AS9829,National Internet Backbone,IN,Shillong,eyeball,upadhyaysu,2026-12-24T09:21:19Z,2Qi7CgYTx93nxnUSZ00021k9K,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+117.250.113.141,AS9829,National Internet Backbone,IN,Shillong,eyeball,upadhyaysu,2026-12-31T18:10:31Z,2AEAttRyjh0gdPWm900021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 109.122.42.156,AS197612,UltraVM DataCenter,IN,Siliguri,datacenter,UltraVM-Datacenter,2026-12-28T19:25:45Z,2hqgj3aWEOJi7FhaJ00021lnx,globalping http measurement -> https://checkip.amazonaws.com/
 49.47.154.132,AS55836,Reliance Jio Infocomm,IN,Siliguri,eyeball,,2026-12-17T03:08:56Z,2TPxL8AYZSVutV6HI00021hQj,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 49.36.105.218,AS55836,Reliance Jio Infocomm,IN,Thane,eyeball,fyaz6194,2026-12-31T09:50:59Z,2mmB4D1ZqxBe2oh1600021mmN,globalping http measurement -> https://checkip.amazonaws.com/
@@ -2725,7 +2738,7 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 213.171.185.8,AS12637,SEEWEB,IT,Frosinone,datacenter,gabrielecaruso,2026-12-28T19:25:45Z,27VxgzWjiDyq1EKcw00021lny,globalping http measurement -> https://checkip.amazonaws.com/
 178.215.237.179,AS202448,MVPS,IT,Frosinone,datacenter,gbzret4d,2026-12-28T19:25:45Z,27VxgzWjiDyq1EKcw00021lny,globalping http measurement -> https://checkip.amazonaws.com/
 195.32.117.208,AS202870,Dimensione,IT,Macerata,eyeball,,2026-12-31T09:50:59Z,2mmB4D1ZqxBe2oh1600021mmN,globalping http measurement -> https://checkip.amazonaws.com/
-178.175.236.245,AS31263,MyNET,IT,Mantua,eyeball,Draim88,2026-12-24T17:26:45Z,2QKP6ddkybyOAABBO00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+178.175.236.245,AS31263,MyNET,IT,Mantua,eyeball,Draim88,2026-12-31T18:10:31Z,2u1iLcUQcZkW650OU00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 151.21.205.90,AS1267,WIND TRE,IT,Milan,eyeball,wiso,2026-12-31T09:50:59Z,2mmB4D1ZqxBe2oh1600021mmN,globalping http measurement -> https://checkip.amazonaws.com/
 57.131.30.209,AS16276,OVH,IT,Milan,datacenter,,2026-12-28T19:25:45Z,27VxgzWjiDyq1EKcw00021lny,globalping http measurement -> https://checkip.amazonaws.com/
 15.161.105.147,AS16509,Amazon.com,IT,Milan,datacenter,jimaek,2026-12-28T19:25:45Z,27VxgzWjiDyq1EKcw00021lny,globalping http measurement -> https://checkip.amazonaws.com/
@@ -2766,7 +2779,7 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 79.57.185.246,AS3269,Telecom Italia,IT,Parma,eyeball,,2026-12-31T09:50:59Z,2mmB4D1ZqxBe2oh1600021mmN,globalping http measurement -> https://checkip.amazonaws.com/
 79.60.51.124,AS3269,TIM,IT,Parma,eyeball,,2026-12-31T09:50:59Z,2mmB4D1ZqxBe2oh1600021mmN,globalping http measurement -> https://checkip.amazonaws.com/
 37.202.205.172,AS213791,XeniaGroup,IT,Piacenza,datacenter,forest479,2026-12-28T19:25:45Z,27VxgzWjiDyq1EKcw00021lny,globalping http measurement -> https://checkip.amazonaws.com/
-185.55.209.26,AS202870,Dimensione,IT,Pisa,eyeball,menakite,2026-12-24T17:26:45Z,20vQ2HE0AouvvZshs00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+185.55.209.26,AS202870,Dimensione,IT,Pisa,eyeball,menakite,2026-12-31T18:10:31Z,2u1iLcUQcZkW650OU00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 152.89.168.10,AS212271,Lumanex,IT,Pomezia,datacenter,lucamarinii,2026-12-28T19:25:45Z,27VxgzWjiDyq1EKcw00021lny,globalping http measurement -> https://checkip.amazonaws.com/
 195.231.78.241,AS31034,Aruba,IT,Ponte San Pietro,datacenter,gradientc,2026-12-28T19:25:45Z,27VxgzWjiDyq1EKcw00021lny,globalping http measurement -> https://checkip.amazonaws.com/
 87.11.242.87,AS3269,Telecom Italia,IT,Rimini,eyeball,,2026-12-31T01:19:06Z,2vouaJ5vhDk7aHeJe00021me7,globalping http measurement -> https://checkip.amazonaws.com/
@@ -2776,28 +2789,29 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 152.89.170.178,AS212271,Lumanex,IT,Rome,datacenter,forest479,2026-12-28T19:25:45Z,27VxgzWjiDyq1EKcw00021lny,globalping http measurement -> https://checkip.amazonaws.com/
 185.33.111.238,AS24796,NAMEX,IT,Rome,datacenter,,2026-12-28T19:25:45Z,27VxgzWjiDyq1EKcw00021lny,globalping http measurement -> https://checkip.amazonaws.com/
 79.53.22.61,AS3269,Telecom Italia,IT,Rome,eyeball,gabrielecaruso,2026-12-24T17:26:45Z,20vQ2HE0AouvvZshs00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-79.8.187.206,AS3269,Telecom Italia,IT,Salerno,eyeball,,2026-12-24T17:26:45Z,2QKP6ddkybyOAABBO00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+79.8.187.206,AS3269,Telecom Italia,IT,Salerno,eyeball,,2026-12-31T18:10:31Z,2u1iLcUQcZkW650OU00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 103.230.140.117,AS47152,FIBERSIX,IT,Salerno,datacenter,k4jh,2026-12-28T19:25:45Z,27VxgzWjiDyq1EKcw00021lny,globalping http measurement -> https://checkip.amazonaws.com/
-195.32.103.101,AS204809,Telecomunicazioni e Impianti,IT,Santo Stefano di Camastra,eyeball,,2026-12-24T17:26:45Z,20vQ2HE0AouvvZshs00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+195.32.103.101,AS204809,Telecomunicazioni e Impianti,IT,Santo Stefano di Camastra,eyeball,,2026-12-31T18:10:31Z,2u1iLcUQcZkW650OU00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 185.14.78.115,AS29050,Terrecablate Reti e Servizi,IT,Siena,datacenter,,2026-12-28T19:25:45Z,27VxgzWjiDyq1EKcw00021lny,globalping http measurement -> https://checkip.amazonaws.com/
 5.90.24.139,AS30722,Fastweb,IT,Taranto,eyeball,,2026-12-26T23:26:35Z,2via3NssD7nFPHPES00021l7O,globalping http measurement -> https://checkip.amazonaws.com/
 79.30.8.69,AS3269,Telecom Italia,IT,Taurianova,eyeball,fearlessfara,2026-12-30T19:53:47Z,2p63KYEgbuMF9U8Dd00021mYr,globalping http measurement -> https://checkip.amazonaws.com/
-2.234.152.82,AS12874,Fastweb,IT,Trieste,eyeball,davethewave1977,2026-12-24T17:26:45Z,20vQ2HE0AouvvZshs00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-2.229.201.90,AS12874,Fastweb,IT,Turin,eyeball,anatolinicolae,2026-12-24T17:26:45Z,20vQ2HE0AouvvZshs00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-195.32.125.168,AS202870,Dimensione,IT,Turin,eyeball,,2026-12-24T17:26:45Z,20vQ2HE0AouvvZshs00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+2.234.152.82,AS12874,Fastweb,IT,Trieste,eyeball,davethewave1977,2026-12-31T18:10:31Z,2u1iLcUQcZkW650OU00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+2.229.201.90,AS12874,Fastweb,IT,Turin,eyeball,anatolinicolae,2026-12-31T18:10:31Z,2u1iLcUQcZkW650OU00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+195.32.125.168,AS202870,Dimensione,IT,Turin,eyeball,,2026-12-31T18:10:31Z,2u1iLcUQcZkW650OU00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 34.17.39.112,AS396982,Google,IT,Turin,datacenter,jimaek,2026-12-28T19:25:45Z,27VxgzWjiDyq1EKcw00021lny,globalping http measurement -> https://checkip.amazonaws.com/
 158.148.135.60,AS16232,Telecom Italia,IT,Vasto,eyeball,shadow104,2026-12-22T16:09:18Z,2BCGQsCx1pU89ZoQy00021jVR,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 109.234.62.153,AS43989,Ehinet,IT,Venice,eyeball,giuseongit,2026-12-31T01:19:06Z,2vouaJ5vhDk7aHeJe00021me7,globalping http measurement -> https://checkip.amazonaws.com/
 82.134.248.91,AS30848,UNIDATA,IT,Verbania,eyeball,,2026-12-25T21:36:19Z,2I4SHu54B8basYvAU00021kiO,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-110.5.27.193,AS4685,Asahi Net,JP,Fukuoka,eyeball,,2026-12-24T17:26:45Z,20vQ2HE0AouvvZshs00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-183.76.143.97,AS4685,Asahi Net,JP,Hamamatsu,eyeball,Hoshino-Yukino,2026-12-24T17:26:45Z,20vQ2HE0AouvvZshs00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+110.5.27.193,AS4685,Asahi Net,JP,Fukuoka,eyeball,,2026-12-31T18:10:31Z,2u1iLcUQcZkW650OU00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+183.76.143.97,AS4685,Asahi Net,JP,Hamamatsu,eyeball,Hoshino-Yukino,2026-12-31T18:10:31Z,2u1iLcUQcZkW650OU00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 43.239.249.121,AS3258,xTom,JP,Ibaraki,datacenter,malhuda,2026-12-28T19:25:45Z,27VxgzWjiDyq1EKcw00021lny,globalping http measurement -> https://checkip.amazonaws.com/
 128.22.169.76,AS17511,OPTAGE,JP,Kyoto,datacenter,FengLing02,2026-12-28T19:25:45Z,27VxgzWjiDyq1EKcw00021lny,globalping http measurement -> https://checkip.amazonaws.com/
 140.235.199.26,AS214675,Hidenori Matsuo,JP,Kyoto,datacenter,GrapeApple0,2026-12-28T19:25:45Z,27VxgzWjiDyq1EKcw00021lny,globalping http measurement -> https://checkip.amazonaws.com/
-58.13.44.166,AS17506,ARTERIA Networks,JP,Matsuyama,eyeball,,2026-12-24T17:26:45Z,20vQ2HE0AouvvZshs00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+58.13.44.166,AS17506,ARTERIA Networks,JP,Matsuyama,eyeball,,2026-12-31T18:10:31Z,2u1iLcUQcZkW650OU00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 182.168.141.179,AS2527,Sony Network Communications,JP,Naha,eyeball,jimaek,2026-12-26T02:38:10Z,2SfoRY6vwjYqZBdQ000021knG,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 103.204.172.144,AS134835,Starry Network,JP,Osaka,datacenter,jimaek,2026-12-28T19:25:45Z,2ppO3UKvIeoASaCw200021lny,globalping http measurement -> https://checkip.amazonaws.com/
 166.88.100.169,AS149440,Evoxt,JP,Osaka,datacenter,,2026-12-28T19:25:45Z,2ppO3UKvIeoASaCw200021lny,globalping http measurement -> https://checkip.amazonaws.com/
+15.152.37.194,AS16509,Amazon.com,JP,Osaka,datacenter,jsdelivr,2026-12-31T18:10:31Z,2XpvVUiqd6EMwbDHz00021muR,globalping http measurement -> https://checkip.amazonaws.com/
 35.217.166.217,AS19527,Google,JP,Osaka,datacenter,,2026-12-28T19:25:45Z,27VxgzWjiDyq1EKcw00021lny,globalping http measurement -> https://checkip.amazonaws.com/
 64.176.35.173,AS20473,The Constant Company,JP,Osaka,datacenter,jimaek,2026-12-28T19:25:45Z,2ppO3UKvIeoASaCw200021lny,globalping http measurement -> https://checkip.amazonaws.com/
 64.176.38.139,AS20473,The Constant Company,JP,Osaka,datacenter,splitice,2026-12-28T19:25:45Z,2ppO3UKvIeoASaCw200021lny,globalping http measurement -> https://checkip.amazonaws.com/
@@ -2819,8 +2833,8 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 92.113.124.123,AS134677,Dromatics Systems,JP,Tokyo,datacenter,JohnFilch123,2026-12-29T03:12:45Z,2B6QziiJcBPxyZCuf00021lvV,globalping http measurement -> https://checkip.amazonaws.com/
 92.113.124.19,AS134677,Dromatics Systems,JP,Tokyo,datacenter,,2026-12-29T03:12:45Z,2B6QziiJcBPxyZCuf00021lvV,globalping http measurement -> https://checkip.amazonaws.com/
 103.27.184.27,AS134835,Starry Network,JP,Tokyo,datacenter,jimaek,2026-12-29T03:12:45Z,2B6QziiJcBPxyZCuf00021lvV,globalping http measurement -> https://checkip.amazonaws.com/
-167.148.69.130,AS135120,PROJECT ELIV,JP,Tokyo,eyeball,PROJECT-ELIV,2026-12-24T17:26:45Z,2QKP6ddkybyOAABBO00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-167.148.69.62,AS135120,PROJECT ELIV,JP,Tokyo,eyeball,PROJECT-ELIV,2026-12-24T17:26:45Z,2QKP6ddkybyOAABBO00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+167.148.69.130,AS135120,PROJECT ELIV,JP,Tokyo,eyeball,PROJECT-ELIV,2026-12-31T18:10:31Z,2u1iLcUQcZkW650OU00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+167.148.69.62,AS135120,PROJECT ELIV,JP,Tokyo,eyeball,PROJECT-ELIV,2026-12-31T18:10:31Z,2u1iLcUQcZkW650OU00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 103.106.228.167,AS136258,BrainStorm Network,JP,Tokyo,datacenter,gbzret4d,2026-12-29T03:12:45Z,2B6QziiJcBPxyZCuf00021lvV,globalping http measurement -> https://checkip.amazonaws.com/
 45.67.86.164,AS136557,Host Universal,JP,Tokyo,datacenter,jimaek,2026-12-29T03:12:45Z,2B6QziiJcBPxyZCuf00021lvV,globalping http measurement -> https://checkip.amazonaws.com/
 216.236.1.18,AS138997,Eons Data Communications,JP,Tokyo,datacenter,,2026-12-29T03:12:45Z,2B6QziiJcBPxyZCuf00021lvV,globalping http measurement -> https://checkip.amazonaws.com/
@@ -2863,10 +2877,10 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 203.138.198.83,AS2514,NTT PC Communications,JP,Tokyo,datacenter,doghouch,2026-12-28T19:25:45Z,2ppO3UKvIeoASaCw200021lny,globalping http measurement -> https://checkip.amazonaws.com/
 111.237.119.11,AS2516,KDDI,JP,Tokyo,eyeball,zyun53,2026-12-27T19:08:56Z,2oRlwjLtsW938PJup00021lQS,globalping http measurement -> https://checkip.amazonaws.com/
 114.16.196.15,AS2516,KDDI,JP,Tokyo,eyeball,HarukaMa,2026-12-27T19:08:56Z,2oRlwjLtsW938PJup00021lQS,globalping http measurement -> https://checkip.amazonaws.com/
-125.192.188.205,AS2518,BIGLOBE,JP,Tokyo,eyeball,,2026-12-24T17:26:45Z,20vQ2HE0AouvvZshs00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-133.32.129.162,AS2519,ARTERIA Networks,JP,Tokyo,eyeball,ragujp,2026-12-24T17:26:45Z,20vQ2HE0AouvvZshs00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-133.32.226.144,AS2519,ARTERIA Networks,JP,Tokyo,eyeball,ragujp,2026-12-24T17:26:45Z,20vQ2HE0AouvvZshs00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-219.104.134.24,AS2527,Sony Network Communications,JP,Tokyo,eyeball,vuanhson,2026-12-24T17:26:45Z,20vQ2HE0AouvvZshs00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+125.192.188.205,AS2518,BIGLOBE,JP,Tokyo,eyeball,,2026-12-31T18:10:31Z,2u1iLcUQcZkW650OU00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+133.32.129.162,AS2519,ARTERIA Networks,JP,Tokyo,eyeball,ragujp,2026-12-31T18:10:31Z,2u1iLcUQcZkW650OU00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+133.32.226.144,AS2519,ARTERIA Networks,JP,Tokyo,eyeball,ragujp,2026-12-31T18:10:31Z,2u1iLcUQcZkW650OU00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+219.104.134.24,AS2527,Sony Network Communications,JP,Tokyo,eyeball,vuanhson,2026-12-31T18:10:31Z,2u1iLcUQcZkW650OU00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 131.186.41.98,AS31898,Oracle,JP,Tokyo,datacenter,RednotePL,2026-12-29T03:12:45Z,2QrewCSHbUgkcuqYK00021lvU,globalping http measurement -> https://checkip.amazonaws.com/
 138.3.215.18,AS31898,Oracle,JP,Tokyo,datacenter,,2026-12-29T03:12:45Z,2QrewCSHbUgkcuqYK00021lvU,globalping http measurement -> https://checkip.amazonaws.com/
 140.238.38.65,AS31898,Oracle,JP,Tokyo,datacenter,,2026-12-29T03:12:45Z,2QrewCSHbUgkcuqYK00021lvU,globalping http measurement -> https://checkip.amazonaws.com/
@@ -2916,7 +2930,7 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 167.148.6.168,AS43969,Prinode,JP,Tokyo,datacenter,alexnjh,2026-12-29T03:12:45Z,2B6QziiJcBPxyZCuf00021lvV,globalping http measurement -> https://checkip.amazonaws.com/
 167.254.242.254,AS43969,Prinode,JP,Tokyo,datacenter,herr-nandez,2026-12-29T03:12:45Z,2B6QziiJcBPxyZCuf00021lvV,globalping http measurement -> https://checkip.amazonaws.com/
 45.124.206.206,AS4637,Telstra Global,JP,Tokyo,datacenter,flxxyz,2026-12-28T19:25:45Z,2ppO3UKvIeoASaCw200021lny,globalping http measurement -> https://checkip.amazonaws.com/
-221.113.92.64,AS4685,Asahi Net,JP,Tokyo,eyeball,,2026-12-24T17:26:45Z,20vQ2HE0AouvvZshs00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+221.113.92.64,AS4685,Asahi Net,JP,Tokyo,eyeball,,2026-12-31T18:10:31Z,2u1iLcUQcZkW650OU00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 118.7.101.132,AS4713,NTT DOCOMO BUSINESS,JP,Tokyo,eyeball,waya0125,2026-12-29T13:03:44Z,2qe2FnjFSp3qF4gjj00021m51,globalping http measurement -> https://checkip.amazonaws.com/
 153.242.229.20,AS4713,NTT DOCOMO BUSINESS,JP,Tokyo,eyeball,,2026-12-29T13:03:44Z,2qe2FnjFSp3qF4gjj00021m51,globalping http measurement -> https://checkip.amazonaws.com/
 152.175.44.79,AS49304,SAKURA LINK,JP,Tokyo,datacenter,,2026-12-29T03:12:45Z,2B6QziiJcBPxyZCuf00021lvV,globalping http measurement -> https://checkip.amazonaws.com/
@@ -2945,19 +2959,19 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 85.121.50.82,AS9009,M247,JP,Tokyo,datacenter,,2026-12-28T19:25:45Z,2ppO3UKvIeoASaCw200021lny,globalping http measurement -> https://checkip.amazonaws.com/
 103.96.81.247,AS931,Hyonix,JP,Tokyo,datacenter,as931,2026-12-28T19:25:45Z,2ppO3UKvIeoASaCw200021lny,globalping http measurement -> https://checkip.amazonaws.com/
 160.16.58.63,AS9370,SAKURA Internet,JP,Tokyo,datacenter,shuangzhijinghua,2026-12-28T19:25:45Z,2ppO3UKvIeoASaCw200021lny,globalping http measurement -> https://checkip.amazonaws.com/
-114.164.254.254,AS4713,NTT DOCOMO BUSINESS,JP,Toyohashi,eyeball,zyun53,2026-12-24T17:26:45Z,2QKP6ddkybyOAABBO00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-126.120.168.111,AS17676,SoftBank,JP,Yokohama,eyeball,waya0125,2026-12-24T17:26:45Z,2QKP6ddkybyOAABBO00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-102.206.164.15,AS207113,Wofbit Networks,KE,Nairobi,eyeball,zerosays,2026-12-24T17:26:45Z,2QKP6ddkybyOAABBO00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-102.212.230.253,AS329239,Xcobean Systems,KE,Nairobi,eyeball,,2026-12-24T17:26:45Z,2QKP6ddkybyOAABBO00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-102.204.123.61,AS329636,Imani Labs,KE,Nairobi,eyeball,,2026-12-24T17:26:45Z,2QKP6ddkybyOAABBO00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-197.157.75.21,AS37271,Workonline Communications(Pty),KE,Nairobi,eyeball,fragtion,2026-12-24T17:26:45Z,2QKP6ddkybyOAABBO00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+114.164.254.254,AS4713,NTT DOCOMO BUSINESS,JP,Toyohashi,eyeball,zyun53,2026-12-31T18:10:31Z,2u1iLcUQcZkW650OU00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+126.120.168.111,AS17676,SoftBank,JP,Yokohama,eyeball,waya0125,2026-12-31T18:10:31Z,2u1iLcUQcZkW650OU00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+102.206.164.15,AS207113,Wofbit Networks,KE,Nairobi,eyeball,zerosays,2026-12-31T18:10:31Z,2u1iLcUQcZkW650OU00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+102.212.230.253,AS329239,Xcobean Systems,KE,Nairobi,eyeball,,2026-12-31T18:10:31Z,2u1iLcUQcZkW650OU00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+102.204.123.61,AS329636,Imani Labs,KE,Nairobi,eyeball,,2026-12-31T18:10:31Z,2u1iLcUQcZkW650OU00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+197.157.75.21,AS37271,Workonline Communications(Pty),KE,Nairobi,eyeball,fragtion,2026-12-31T18:10:31Z,2u1iLcUQcZkW650OU00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 102.219.208.158,AS328856,VIJIJI CONNECT,KE,Ruiru,eyeball,,2026-12-25T21:36:19Z,2I4SHu54B8basYvAU00021kiO,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 188.240.213.18,AS50053,VDSka hosting,KG,Bishkek,datacenter,zGato,2026-12-29T03:12:45Z,2B6QziiJcBPxyZCuf00021lvV,globalping http measurement -> https://checkip.amazonaws.com/
 130.94.28.53,AS154177,LIGHT NODE,KH,Phnom Penh,datacenter,,2026-12-29T03:12:45Z,2ZmjP8tdpz6W5rocG00021lvV,globalping http measurement -> https://checkip.amazonaws.com/
 38.54.93.48,AS154177,LIGHT NODE,KH,Phnom Penh,datacenter,jimaek,2026-12-29T03:12:45Z,2ZmjP8tdpz6W5rocG00021lvV,globalping http measurement -> https://checkip.amazonaws.com/
-203.144.75.76,AS17976,CAMGSM Company,KH,Phnom Penh,eyeball,mfld-pub,2026-12-24T17:26:45Z,2QKP6ddkybyOAABBO00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-203.189.137.156,AS23673,"Cogetel Online, Cambodia, ISP",KH,Phnom Penh,eyeball,mfld-pub,2026-12-24T17:26:45Z,2QKP6ddkybyOAABBO00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-27.109.115.128,AS45498,Smart Axiata,KH,Phnom Penh,eyeball,mfld-pub,2026-12-24T17:26:45Z,2QKP6ddkybyOAABBO00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+203.144.75.76,AS17976,CAMGSM Company,KH,Phnom Penh,eyeball,mfld-pub,2026-12-31T18:10:31Z,2u1iLcUQcZkW650OU00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+203.189.137.156,AS23673,"Cogetel Online, Cambodia, ISP",KH,Phnom Penh,eyeball,mfld-pub,2026-12-31T18:10:31Z,2u1iLcUQcZkW650OU00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+27.109.115.128,AS45498,Smart Axiata,KH,Phnom Penh,eyeball,mfld-pub,2026-12-31T18:10:31Z,2u1iLcUQcZkW650OU00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 199.21.165.63,AS36290,The Cable of St. Kitts,KN,Basseterre,eyeball,mfld-pub,2026-12-17T03:08:56Z,2FPoGt176OGEVeBNs00021hQj,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 210.204.157.138,AS4766,Korea Telecom,KR,Cheonan,eyeball,gunu3371,2026-12-31T09:50:59Z,2mmB4D1ZqxBe2oh1600021mmN,globalping http measurement -> https://checkip.amazonaws.com/
 146.56.108.50,AS31898,Oracle,KR,Chuncheon,datacenter,Aoang,2026-12-17T01:45:10Z,2teSaUl3xtGk2npmE00021hPN,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
@@ -3004,13 +3018,13 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 175.223.31.126,AS4766,Korea Telecom,KR,Suwon,eyeball,soop-probe,2026-12-31T09:50:59Z,2mmB4D1ZqxBe2oh1600021mmN,globalping http measurement -> https://checkip.amazonaws.com/
 130.94.82.91,AS154177,LIGHT NODE,KW,Kuwait City,datacenter,jimaek,2026-12-29T03:12:45Z,2ZmjP8tdpz6W5rocG00021lvV,globalping http measurement -> https://checkip.amazonaws.com/
 45.136.59.56,AS208450,Megahost Kazakhstan TOO,KZ,Aktau,datacenter,gbzret4d,2026-12-29T03:12:45Z,2ZmjP8tdpz6W5rocG00021lvV,globalping http measurement -> https://checkip.amazonaws.com/
-84.252.158.104,AS200590,NLS Kazakhstan,KZ,Almaty,eyeball,koksnull,2026-12-24T17:26:45Z,2QKP6ddkybyOAABBO00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-84.252.158.62,AS200590,NLS Kazakhstan,KZ,Almaty,eyeball,koksnull,2026-12-24T17:26:45Z,2QKP6ddkybyOAABBO00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+84.252.158.104,AS200590,NLS Kazakhstan,KZ,Almaty,eyeball,koksnull,2026-12-31T18:10:31Z,2u1iLcUQcZkW650OU00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+84.252.158.62,AS200590,NLS Kazakhstan,KZ,Almaty,eyeball,koksnull,2026-12-31T18:10:31Z,2u1iLcUQcZkW650OU00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 45.80.208.218,AS202422,G-Core Labs,KZ,Almaty,datacenter,,2026-12-29T03:12:45Z,2ZmjP8tdpz6W5rocG00021lvV,globalping http measurement -> https://checkip.amazonaws.com/
 89.44.193.17,AS202422,G-Core Labs,KZ,Almaty,datacenter,,2026-12-29T03:12:45Z,2ZmjP8tdpz6W5rocG00021lvV,globalping http measurement -> https://checkip.amazonaws.com/
 89.40.51.242,AS21299,Kar-Tel,KZ,Almaty,eyeball,,2026-12-30T12:16:02Z,279EKtB3b7ZPuZJ1E00021mRU,globalping http measurement -> https://checkip.amazonaws.com/
 213.155.23.178,AS39318,Internet Company,KZ,Almaty,datacenter,,2026-12-29T03:12:45Z,2ZmjP8tdpz6W5rocG00021lvV,globalping http measurement -> https://checkip.amazonaws.com/
-89.219.11.27,AS43994,SMARTNET TOO,KZ,Almaty,eyeball,nbabich-dev,2026-12-24T17:26:45Z,2QKP6ddkybyOAABBO00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+89.219.11.27,AS43994,SMARTNET TOO,KZ,Almaty,eyeball,nbabich-dev,2026-12-31T18:10:31Z,2u1iLcUQcZkW650OU00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 109.233.109.247,AS48716,Internet Company,KZ,Almaty,datacenter,,2026-12-29T03:12:45Z,2ZmjP8tdpz6W5rocG00021lvV,globalping http measurement -> https://checkip.amazonaws.com/
 193.150.145.78,AS48716,Internet Company,KZ,Almaty,datacenter,,2026-12-29T03:12:45Z,2ZmjP8tdpz6W5rocG00021lvV,globalping http measurement -> https://checkip.amazonaws.com/
 213.155.13.200,AS49791,Newserverlife,KZ,Almaty,datacenter,,2026-12-26T23:26:35Z,2TiEhhSG1TBeL3e6N00021l7P,globalping http measurement -> https://checkip.amazonaws.com/
@@ -3020,16 +3034,16 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 38.244.206.59,AS58061,Scalaxy,KZ,Almaty,datacenter,,2026-12-29T03:12:45Z,2ZmjP8tdpz6W5rocG00021lvV,globalping http measurement -> https://checkip.amazonaws.com/
 37.150.3.50,AS9198,Kazakhtelecom,KZ,Almaty,eyeball,,2026-12-24T23:14:41Z,2YvR1rWPJKqe2QAVu00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 80.247.204.152,AS39318,Internet Company,KZ,Astana,datacenter,,2026-12-29T03:12:45Z,2ZmjP8tdpz6W5rocG00021lvV,globalping http measurement -> https://checkip.amazonaws.com/
-178.88.167.44,AS9198,Kazakhtelecom,KZ,Astana,eyeball,zGato,2026-12-24T17:26:45Z,2QKP6ddkybyOAABBO00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+178.88.167.44,AS9198,Kazakhtelecom,KZ,Astana,eyeball,zGato,2026-12-31T18:10:31Z,2u1iLcUQcZkW650OU00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 109.248.231.192,AS203087,Fedinyak Sergey Vyacheslavovich,KZ,Karagandy,datacenter,gbzret4d,2026-12-29T03:12:45Z,2ZmjP8tdpz6W5rocG00021lvV,globalping http measurement -> https://checkip.amazonaws.com/
-185.217.189.185,AS60757,Optinet,KZ,Karagandy,eyeball,,2026-12-24T17:26:45Z,2QKP6ddkybyOAABBO00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-37.99.69.5,AS21299,Kar-Tel,KZ,Oral,eyeball,midnightblvd,2026-12-24T17:26:45Z,2QKP6ddkybyOAABBO00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+185.217.189.185,AS60757,Optinet,KZ,Karagandy,eyeball,,2026-12-31T18:10:31Z,2u1iLcUQcZkW650OU00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+37.99.71.66,AS21299,Kar-Tel,KZ,Oral,eyeball,midnightblvd,2026-12-31T18:10:31Z,2u1iLcUQcZkW650OU00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 2.135.147.126,AS9198,Kazakhtelecom,KZ,Pavlodar,datacenter,zGato,2026-12-29T03:12:45Z,2ZmjP8tdpz6W5rocG00021lvV,globalping http measurement -> https://checkip.amazonaws.com/
 103.228.101.164,AS17804,Lao Data Center (LaoDC),LA,Vientiane,eyeball,olokelo,2026-12-24T17:26:45Z,2QKP6ddkybyOAABBO00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 103.228.101.175,AS17804,Lao Data Center (LaoDC),LA,Vientiane,eyeball,,2026-12-24T17:26:45Z,2QKP6ddkybyOAABBO00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 103.228.101.176,AS17804,Lao Data Center (LaoDC),LA,Vientiane,eyeball,hh-0,2026-12-24T17:26:45Z,2QKP6ddkybyOAABBO00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-194.246.91.160,AS35732,EarthLinks,LB,Sidon,eyeball,,2026-12-24T17:26:45Z,2QKP6ddkybyOAABBO00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-112.134.197.24,AS9329,Sri Lanka Telecom Internet,LK,Colombo,eyeball,,2026-12-24T17:26:45Z,2QKP6ddkybyOAABBO00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+194.246.91.160,AS35732,EarthLinks,LB,Sidon,eyeball,,2026-12-31T18:10:31Z,2u1iLcUQcZkW650OU00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+112.134.197.24,AS9329,Sri Lanka Telecom Internet,LK,Colombo,eyeball,,2026-12-31T18:10:31Z,2u1iLcUQcZkW650OU00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 93.115.26.201,AS16125,Cherry Servers,LT,Siauliai,datacenter,vidrun,2026-12-29T03:12:45Z,2ZmjP8tdpz6W5rocG00021lvV,globalping http measurement -> https://checkip.amazonaws.com/
 130.12.171.184,AS399275,Solid Systems,LT,Siauliai,datacenter,JohnFilch123,2026-12-26T16:39:14Z,2Kj2kUm2USINldRKD00021l0p,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 130.12.171.186,AS399275,Solid Systems,LT,Siauliai,datacenter,olokelo,2026-12-26T16:39:14Z,2Kj2kUm2USINldRKD00021l0p,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
@@ -3039,7 +3053,7 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 185.237.185.48,AS136258,BrainStorm Network,LT,Vilnius,datacenter,gbzret4d,2026-12-29T03:12:45Z,2ZmjP8tdpz6W5rocG00021lvV,globalping http measurement -> https://checkip.amazonaws.com/
 81.16.239.48,AS201201,Delska Lithuania,LT,Vilnius,datacenter,nocwedos,2026-12-29T03:12:45Z,2ZmjP8tdpz6W5rocG00021lvV,globalping http measurement -> https://checkip.amazonaws.com/
 147.93.76.246,AS204915,Hostinger Operations,LT,Vilnius,datacenter,,2026-12-29T03:12:45Z,2ZmjP8tdpz6W5rocG00021lvV,globalping http measurement -> https://checkip.amazonaws.com/
-212.122.95.59,AS21211,Penkiu kontinentu komunikaciju centras,LT,Vilnius,eyeball,jimaek,2026-12-24T17:26:45Z,2QKP6ddkybyOAABBO00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+212.122.95.59,AS21211,Penkiu kontinentu komunikaciju centras,LT,Vilnius,eyeball,jsdelivr,2026-12-31T18:10:31Z,2u1iLcUQcZkW650OU00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 185.5.54.72,AS212531,Interneto vizija,LT,Vilnius,datacenter,PascM,2026-12-29T03:12:45Z,2ZmjP8tdpz6W5rocG00021lvV,globalping http measurement -> https://checkip.amazonaws.com/
 89.125.248.43,AS26383,Baxet Group,LT,Vilnius,datacenter,zGato,2026-12-29T03:12:45Z,2ZmjP8tdpz6W5rocG00021lvV,globalping http measurement -> https://checkip.amazonaws.com/
 162.254.86.4,AS34689,Castlegem,LT,Vilnius,datacenter,zGato,2026-12-29T03:12:45Z,2ZmjP8tdpz6W5rocG00021lvV,globalping http measurement -> https://checkip.amazonaws.com/
@@ -3050,23 +3064,22 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 195.238.126.239,AS56630,Melbikomas,LT,Vilnius,datacenter,gbzret4d,2026-12-29T03:12:45Z,2ZmjP8tdpz6W5rocG00021lvV,globalping http measurement -> https://checkip.amazonaws.com/
 192.36.61.162,AS57169,EDIS,LT,Vilnius,datacenter,jimaek,2026-12-29T03:12:45Z,2ZmjP8tdpz6W5rocG00021lvV,globalping http measurement -> https://checkip.amazonaws.com/
 213.252.245.153,AS61272,Bacloud,LT,Vilnius,datacenter,,2026-12-29T03:12:45Z,2ZmjP8tdpz6W5rocG00021lvV,globalping http measurement -> https://checkip.amazonaws.com/
-78.60.200.65,AS8764,Telia,LT,Vilnius,eyeball,,2026-12-24T17:26:45Z,2QKP6ddkybyOAABBO00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-78.60.90.158,AS8764,Telia,LT,Vilnius,eyeball,,2026-12-24T17:26:45Z,2QKP6ddkybyOAABBO00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+78.60.200.65,AS8764,Telia,LT,Vilnius,eyeball,,2026-12-31T18:10:31Z,2u1iLcUQcZkW650OU00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+78.60.90.158,AS8764,Telia,LT,Vilnius,eyeball,,2026-12-31T18:10:31Z,2u1iLcUQcZkW650OU00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 89.221.211.0,AS208414,WEDOS Internet,LU,Luxembourg,datacenter,nocwedos,2026-12-29T03:12:45Z,2ZmjP8tdpz6W5rocG00021lvV,globalping http measurement -> https://checkip.amazonaws.com/
 89.221.211.8,AS208414,WEDOS Internet,LU,Luxembourg,datacenter,nocwedos,2026-12-29T03:12:45Z,2ZmjP8tdpz6W5rocG00021lvV,globalping http measurement -> https://checkip.amazonaws.com/
 80.92.64.88,AS24611,Datacenter Luxembourg,LU,Luxembourg,datacenter,nocwedos,2026-12-29T03:12:45Z,2ZmjP8tdpz6W5rocG00021lvV,globalping http measurement -> https://checkip.amazonaws.com/
 104.244.77.2,AS53667,FranTech Solutions,LU,Luxembourg,datacenter,dominhhieu1405,2026-12-24T17:26:45Z,2QKP6ddkybyOAABBO00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 107.189.14.124,AS53667,FranTech Solutions,LU,Luxembourg,eyeball,,2026-12-24T17:26:45Z,2QKP6ddkybyOAABBO00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 107.189.28.115,AS53667,FranTech Solutions,LU,Luxembourg,datacenter,matthewgall,2026-12-24T17:26:45Z,2QKP6ddkybyOAABBO00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-195.13.202.121,AS12578,Tet,LV,Riga,eyeball,akibukis,2026-12-24T17:26:45Z,2aGg9Lr2OPkCbKWyX00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-195.13.221.74,AS12578,Tet,LV,Riga,eyeball,,2026-12-24T17:26:45Z,2aGg9Lr2OPkCbKWyX00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-80.232.244.243,AS12578,Tet,LV,Riga,datacenter,akibukis,2026-12-24T17:26:45Z,2aGg9Lr2OPkCbKWyX00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-84.237.228.7,AS12578,Tet,LV,Riga,eyeball,MartinManT,2026-12-24T17:26:45Z,2aGg9Lr2OPkCbKWyX00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+195.13.221.74,AS12578,Tet,LV,Riga,eyeball,,2026-12-31T18:10:31Z,2u1iLcUQcZkW650OU00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+80.232.244.243,AS12578,Tet,LV,Riga,datacenter,akibukis,2026-12-31T18:10:31Z,2u1iLcUQcZkW650OU00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+84.237.228.7,AS12578,Tet,LV,Riga,eyeball,MartinManT,2026-12-31T18:10:31Z,2u1iLcUQcZkW650OU00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 179.253.85.135,AS207957,SERV.HOST GROUP,LV,Riga,datacenter,gh110919,2026-12-30T19:53:47Z,2a7fancOqLf2RFSWg00021mYs,globalping http measurement -> https://checkip.amazonaws.com/
-89.111.26.19,AS215373,DELSKA Latvia,LV,Riga,eyeball,,2026-12-24T17:26:45Z,2aGg9Lr2OPkCbKWyX00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+89.111.26.19,AS215373,DELSKA Latvia,LV,Riga,eyeball,,2026-12-31T18:10:31Z,2u1iLcUQcZkW650OU00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 188.220.205.11,AS216129,SEBEK,LV,Riga,eyeball,,2026-12-24T17:26:45Z,2aGg9Lr2OPkCbKWyX00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-83.99.248.209,AS24651,BALTICOM,LV,Riga,eyeball,laureninc,2026-12-24T17:26:45Z,2aGg9Lr2OPkCbKWyX00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-212.93.114.224,AS24921,Latvijas Mobilais Telefons,LV,Riga,eyeball,,2026-12-24T17:26:45Z,2aGg9Lr2OPkCbKWyX00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+83.99.248.209,AS24651,BALTICOM,LV,Riga,eyeball,laureninc,2026-12-31T18:10:31Z,2u1iLcUQcZkW650OU00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+212.93.114.18,AS24921,Latvijas Mobilais Telefons,LV,Riga,eyeball,,2026-12-31T18:10:31Z,2u1iLcUQcZkW650OU00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 62.76.239.49,AS26383,Baxet Group,LV,Riga,datacenter,zGato,2026-12-29T03:12:45Z,2ZmjP8tdpz6W5rocG00021lvV,globalping http measurement -> https://checkip.amazonaws.com/
 185.176.220.72,AS39845,2 Cloud,LV,Riga,datacenter,NNN706,2026-12-29T13:03:44Z,2oSr0iKyVjLb0XuUS00021m52,globalping http measurement -> https://checkip.amazonaws.com/
 5.39.250.149,AS41745,Ilia Baikov,LV,Riga,datacenter,finenumbers,2026-12-29T03:12:45Z,2ZmjP8tdpz6W5rocG00021lvV,globalping http measurement -> https://checkip.amazonaws.com/
@@ -3111,15 +3124,15 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 38.60.244.84,AS154177,LIGHT NODE,MM,Yangon,datacenter,,2026-12-29T13:03:44Z,2oSr0iKyVjLb0XuUS00021m52,globalping http measurement -> https://checkip.amazonaws.com/
 154.85.20.138,AS61112,AkileCloud Network,MO,Macau,datacenter,zGato,2026-12-29T13:03:44Z,2oSr0iKyVjLb0XuUS00021m52,globalping http measurement -> https://checkip.amazonaws.com/
 178.253.32.95,AS61112,AkileCloud Network,MO,Macau,datacenter,wuwuwu223,2026-12-29T13:03:44Z,2oSr0iKyVjLb0XuUS00021m52,globalping http measurement -> https://checkip.amazonaws.com/
-88.203.93.150,AS12709,Melita,MT,Hamrun,eyeball,jeanpauldarmanin1,2026-12-24T17:26:45Z,2aGg9Lr2OPkCbKWyX00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+88.203.93.150,AS12709,Melita,MT,Hamrun,eyeball,jeanpauldarmanin1,2026-12-31T18:10:31Z,2u1iLcUQcZkW650OU00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 185.173.227.251,AS20521,Bellnet,MT,Qormi,datacenter,gbzret4d,2026-12-29T13:03:44Z,2oSr0iKyVjLb0XuUS00021m52,globalping http measurement -> https://checkip.amazonaws.com/
-141.8.118.221,AS12709,Melita,MT,San Pawl il-Bahar,eyeball,mzaharenkov,2026-12-24T17:26:45Z,2aGg9Lr2OPkCbKWyX00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-77.25.151.112,AS33874,EPIC Communications,MT,San Pawl il-Bahar,eyeball,,2026-12-24T17:26:45Z,2aGg9Lr2OPkCbKWyX00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+141.8.118.221,AS12709,Melita,MT,San Pawl il-Bahar,eyeball,mzaharenkov,2026-12-31T18:10:31Z,2u1iLcUQcZkW650OU00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+77.25.151.112,AS33874,EPIC Communications,MT,San Pawl il-Bahar,eyeball,,2026-12-31T18:10:31Z,2u1iLcUQcZkW650OU00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 141.8.47.18,AS12709,Melita,MT,Valletta,eyeball,jeanpauldarmanin1,2026-12-25T06:57:11Z,20gDoS0hMpICI8pr000021kUD,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 216.183.215.183,AS55944,Ooredoo,MV,Male,eyeball,bash-net,2026-12-29T13:03:44Z,2sbQ6AzRQ1GFmZI1700021m51,globalping http measurement -> https://checkip.amazonaws.com/
 216.183.223.202,AS55944,Ooredoo,MV,Male,eyeball,CustomIcon,2026-12-29T13:03:44Z,2sbQ6AzRQ1GFmZI1700021m51,globalping http measurement -> https://checkip.amazonaws.com/
-124.195.201.70,AS7642,DHIVEHI RAAJJEYGE GULHUN,MV,Male,eyeball,,2026-12-24T17:26:45Z,2aGg9Lr2OPkCbKWyX00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-177.239.82.35,AS28509,Cablemas Telecomunicaciones,MX,Cuauhtemoc,eyeball,worm91,2026-12-24T17:26:45Z,2aGg9Lr2OPkCbKWyX00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+124.195.201.70,AS7642,DHIVEHI RAAJJEYGE GULHUN,MV,Male,eyeball,,2026-12-31T18:10:31Z,2u1iLcUQcZkW650OU00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+177.239.82.35,AS28509,Cablemas Telecomunicaciones,MX,Cuauhtemoc,eyeball,worm91,2026-12-31T18:10:31Z,2u1iLcUQcZkW650OU00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 38.165.235.112,AS263812,SONDATECH,MX,Guadalajara,datacenter,nocwedos,2026-12-29T13:03:44Z,2oSr0iKyVjLb0XuUS00021m52,globalping http measurement -> https://checkip.amazonaws.com/
 200.188.106.98,AS11172,Alestra,MX,Mexico City,eyeball,hukitan,2026-12-29T21:33:10Z,2AS0ifkUGqGi98eDh00021mDF,globalping http measurement -> https://checkip.amazonaws.com/
 147.78.1.54,AS136258,BrainStorm Network,MX,Mexico City,datacenter,gbzret4d,2026-12-29T13:03:44Z,2oSr0iKyVjLb0XuUS00021m52,globalping http measurement -> https://checkip.amazonaws.com/
@@ -3128,10 +3141,10 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 187.190.190.223,AS17072,TOTAL PLAY TELECOMUNICACIONES,MX,Mexico City,eyeball,uribecastagne,2026-12-28T19:25:45Z,2no2EG9D5jbtSCYes00021lnx,globalping http measurement -> https://checkip.amazonaws.com/
 187.191.38.41,AS17072,TOTAL PLAY TELECOMUNICACIONES,MX,Mexico City,eyeball,Kissadevre,2026-12-28T19:25:45Z,2no2EG9D5jbtSCYes00021lnx,globalping http measurement -> https://checkip.amazonaws.com/
 190.103.179.192,AS263812,SONDATECH,MX,Mexico City,datacenter,nocwedos,2026-12-30T12:16:02Z,2hvS6sYs6hyNRtSon00021mRU,globalping http measurement -> https://checkip.amazonaws.com/
-189.217.192.195,AS28548,Cablevision,MX,Mexico City,eyeball,,2026-12-24T17:26:45Z,20vQ2HE0AouvvZshs00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-138.99.148.3,AS28398,INTERNET TELEFONIA Y TV DE MICHOACAN,MX,Morelia,eyeball,,2026-12-24T17:26:45Z,2aGg9Lr2OPkCbKWyX00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-138.99.151.41,AS28398,INTERNET TELEFONIA Y TV DE MICHOACAN,MX,Morelia,eyeball,,2026-12-24T17:26:45Z,2aGg9Lr2OPkCbKWyX00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-187.212.50.31,AS8151,Uninet,MX,Puebla,eyeball,marianord,2026-12-24T17:26:45Z,2aGg9Lr2OPkCbKWyX00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+189.217.192.195,AS28548,Cablevision,MX,Mexico City,eyeball,hukitan,2026-12-31T18:10:31Z,2seXmDkj5snWKzwc300021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+138.99.148.3,AS28398,INTERNET TELEFONIA Y TV DE MICHOACAN,MX,Morelia,eyeball,,2026-12-31T18:10:31Z,2seXmDkj5snWKzwc300021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+138.99.151.41,AS28398,INTERNET TELEFONIA Y TV DE MICHOACAN,MX,Morelia,eyeball,,2026-12-31T18:10:31Z,2seXmDkj5snWKzwc300021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+187.212.50.31,AS8151,Uninet,MX,Puebla,eyeball,marianord,2026-12-31T18:10:31Z,2seXmDkj5snWKzwc300021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 78.13.114.143,AS16509,Amazon.com,MX,Queretaro,eyeball,jimaek,2026-12-24T17:26:45Z,2aGg9Lr2OPkCbKWyX00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 185.163.1.69,AS202422,G-Core Labs,MX,Queretaro,datacenter,,2026-12-29T13:03:44Z,2oSr0iKyVjLb0XuUS00021m52,globalping http measurement -> https://checkip.amazonaws.com/
 216.238.68.60,AS20473,The Constant Company,MX,Queretaro,datacenter,mfld-pub,2026-12-24T17:26:45Z,2aGg9Lr2OPkCbKWyX00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
@@ -3158,11 +3171,11 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 45.249.91.121,AS137552,Terabix,MY,Johor Bahru,datacenter,JohnFilch123,2026-12-29T13:03:44Z,2oSr0iKyVjLb0XuUS00021m52,globalping http measurement -> https://checkip.amazonaws.com/
 45.249.91.146,AS137552,Terabix,MY,Johor Bahru,datacenter,zGato,2026-12-29T13:03:44Z,2oSr0iKyVjLb0XuUS00021m52,globalping http measurement -> https://checkip.amazonaws.com/
 5.182.120.55,AS400810,BreezeHost,MY,Johor Bahru,datacenter,,2026-12-29T13:03:44Z,2oSr0iKyVjLb0XuUS00021m52,globalping http measurement -> https://checkip.amazonaws.com/
-180.72.188.22,AS4788,TM TECHNOLOGY SERVICES,MY,Johor Bahru,eyeball,,2026-12-24T17:26:45Z,2aGg9Lr2OPkCbKWyX00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+180.72.188.22,AS4788,TM TECHNOLOGY SERVICES,MY,Johor Bahru,eyeball,,2026-12-31T18:10:31Z,2seXmDkj5snWKzwc300021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 115.133.21.172,AS4788,TM TECHNOLOGY SERVICES,MY,Kota Kinabalu,eyeball,pen-ringan,2026-12-24T17:26:45Z,2aGg9Lr2OPkCbKWyX00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 124.13.46.68,AS4788,TM TECHNOLOGY SERVICES,MY,Kota Kinabalu,eyeball,pen-ringan,2026-12-24T17:26:45Z,2aGg9Lr2OPkCbKWyX00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 103.75.116.158,AS136258,BrainStorm Network,MY,Kuala Lumpur,datacenter,gbzret4d,2026-12-29T13:03:44Z,2gtXeJIhxVNfbNn9Z00021m52,globalping http measurement -> https://checkip.amazonaws.com/
-27.125.249.116,AS38466,U Mobile,MY,Kuala Lumpur,eyeball,itsmemusicchilly,2026-12-24T17:26:45Z,2aGg9Lr2OPkCbKWyX00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+27.125.246.217,AS38466,U Mobile,MY,Kuala Lumpur,eyeball,itsmemusicchilly,2026-12-31T18:10:31Z,2seXmDkj5snWKzwc300021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 103.40.207.218,AS45352,IP ServerOne Solutions,MY,Kuala Lumpur,datacenter,,2026-12-29T13:03:44Z,2oSr0iKyVjLb0XuUS00021m52,globalping http measurement -> https://checkip.amazonaws.com/
 210.5.42.123,AS45352,IP ServerOne Solutions,MY,Kuala Lumpur,datacenter,,2026-12-29T13:03:44Z,2oSr0iKyVjLb0XuUS00021m52,globalping http measurement -> https://checkip.amazonaws.com/
 31.97.0.217,AS47583,Hostinger Operations,MY,Kuala Lumpur,datacenter,,2026-12-29T13:03:44Z,2oSr0iKyVjLb0XuUS00021m52,globalping http measurement -> https://checkip.amazonaws.com/
@@ -3177,7 +3190,7 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 60.51.17.254,AS4788,TM TECHNOLOGY SERVICES,MY,Kuala Lumpur,eyeball,,2026-12-26T09:05:25Z,2eCllUhc5Fi51XZ5J00021ktW,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 115.164.33.88,AS4818,DiGi Telecommunications,MY,Kuala Lumpur,eyeball,,2026-12-24T17:26:45Z,2aGg9Lr2OPkCbKWyX00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 103.4.46.157,AS9534,Binariang,MY,Kuala Lumpur,eyeball,pen-ringan,2026-12-24T17:26:45Z,2aGg9Lr2OPkCbKWyX00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-192.228.236.220,AS9930,TTNet,MY,Kuala Lumpur,eyeball,,2026-12-24T17:26:45Z,2aGg9Lr2OPkCbKWyX00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+192.228.236.220,AS9930,TTNet,MY,Kuala Lumpur,eyeball,,2026-12-31T18:10:31Z,2seXmDkj5snWKzwc300021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 27.131.59.66,AS23678,Enterprise Managed Services,MY,Kuantan,datacenter,pen-ringan,2026-12-29T13:03:44Z,2gtXeJIhxVNfbNn9Z00021m52,globalping http measurement -> https://checkip.amazonaws.com/
 27.131.59.67,AS23678,Enterprise Managed Services,MY,Kuantan,datacenter,pen-ringan,2026-12-29T13:03:44Z,2gtXeJIhxVNfbNn9Z00021m52,globalping http measurement -> https://checkip.amazonaws.com/
 14.192.71.111,AS45352,IP ServerOne Solutions,MY,Kuching,datacenter,MatrixEvo,2026-12-29T13:03:44Z,2gtXeJIhxVNfbNn9Z00021m52,globalping http measurement -> https://checkip.amazonaws.com/
@@ -3186,36 +3199,37 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 202.188.9.231,AS4788,TM TECHNOLOGY SERVICES,MY,Kuching,eyeball,pen-ringan,2026-12-26T16:39:14Z,2Kj2kUm2USINldRKD00021l0p,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 14.102.147.73,AS45352,IP ServerOne Solutions,MY,Petaling Jaya,datacenter,,2026-12-29T13:03:44Z,2gtXeJIhxVNfbNn9Z00021m52,globalping http measurement -> https://checkip.amazonaws.com/
 60.49.165.176,AS4788,TM TECHNOLOGY SERVICES,MY,Sandakan,eyeball,,2026-12-23T11:50:02Z,22invTkYN8vRflFHP00021joU,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-210.195.111.146,AS4788,TM TECHNOLOGY SERVICES,MY,Sepang,eyeball,,2026-12-24T17:26:45Z,2aGg9Lr2OPkCbKWyX00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+210.195.111.146,AS4788,TM TECHNOLOGY SERVICES,MY,Sepang,eyeball,,2026-12-31T18:10:31Z,2seXmDkj5snWKzwc300021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 175.136.190.16,AS4788,TM TECHNOLOGY SERVICES,MY,Seremban,eyeball,pen-ringan,2026-12-17T11:15:25Z,27h1Z7gDZiQaCL5Ou00021hYZ,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-160.242.100.201,AS33763,Paratus Telecommunications,NA,Windhoek,eyeball,,2026-12-24T17:26:45Z,2aGg9Lr2OPkCbKWyX00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-103.2.186.203,AS45345,Nautile,NC,Noumea,eyeball,ebzao,2026-12-24T17:26:45Z,2v7VVC4maQNVVQNF900021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-103.2.186.234,AS45345,Nautile,NC,Noumea,eyeball,ebzao,2026-12-24T17:26:45Z,2v7VVC4maQNVVQNF900021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+160.242.100.201,AS33763,Paratus Telecommunications,NA,Windhoek,eyeball,,2026-12-31T18:10:31Z,2seXmDkj5snWKzwc300021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+103.2.186.203,AS45345,Nautile,NC,Noumea,eyeball,ebzao,2026-12-31T18:10:31Z,2seXmDkj5snWKzwc300021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+103.2.186.234,AS45345,Nautile,NC,Noumea,eyeball,ebzao,2026-12-31T18:10:31Z,2seXmDkj5snWKzwc300021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 2.27.252.16,AS209179,AfriCloud,NG,Lagos,datacenter,africloudllc,2026-12-29T13:03:44Z,2gtXeJIhxVNfbNn9Z00021m52,globalping http measurement -> https://checkip.amazonaws.com/
 102.205.44.109,AS214354,SiteHUB Agency,NG,Lagos,datacenter,gbzret4d,2026-12-29T13:03:44Z,2gtXeJIhxVNfbNn9Z00021m52,globalping http measurement -> https://checkip.amazonaws.com/
 102.205.44.250,AS214354,SiteHUB Agency,NG,Lagos,datacenter,olokelo,2026-12-29T13:03:44Z,2gtXeJIhxVNfbNn9Z00021m52,globalping http measurement -> https://checkip.amazonaws.com/
 102.205.44.36,AS214354,SiteHUB Agency,NG,Lagos,datacenter,forest479,2026-12-29T13:03:44Z,2gtXeJIhxVNfbNn9Z00021m52,globalping http measurement -> https://checkip.amazonaws.com/
 102.205.44.5,AS214354,SiteHUB Agency,NG,Lagos,datacenter,zGato,2026-12-29T13:03:44Z,2gtXeJIhxVNfbNn9Z00021m52,globalping http measurement -> https://checkip.amazonaws.com/
 167.88.51.244,AS214354,SiteHUB Agency,NG,Lagos,datacenter,JohnFilch123,2026-12-29T13:03:44Z,2gtXeJIhxVNfbNn9Z00021m52,globalping http measurement -> https://checkip.amazonaws.com/
-197.157.75.36,AS37271,Workonline Communications(Pty),NG,Lagos,eyeball,fragtion,2026-12-24T17:26:45Z,2v7VVC4maQNVVQNF900021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+197.157.75.36,AS37271,Workonline Communications(Pty),NG,Lagos,eyeball,fragtion,2026-12-31T18:10:31Z,2seXmDkj5snWKzwc300021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 103.97.91.26,AS8849,Melbikomas,NG,Lagos,datacenter,gbzret4d,2026-12-29T13:03:44Z,2gtXeJIhxVNfbNn9Z00021m52,globalping http measurement -> https://checkip.amazonaws.com/
-94.157.84.238,AS50266,Odido,NL,'s-Gravenzande,eyeball,,2026-12-24T17:26:45Z,2v7VVC4maQNVVQNF900021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+94.157.84.238,AS50266,Odido,NL,'s-Gravenzande,eyeball,,2026-12-31T18:10:31Z,2seXmDkj5snWKzwc300021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 192.145.59.94,AS201290,BlackGATE,NL,Akersloot,eyeball,osxy,2026-12-24T17:26:45Z,2v7VVC4maQNVVQNF900021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-149.143.66.15,AS15435,DELTA Fiber,NL,Almelo,eyeball,,2026-12-24T17:26:45Z,2v7VVC4maQNVVQNF900021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+149.143.66.15,AS15435,DELTA Fiber,NL,Almelo,eyeball,,2026-12-31T18:10:31Z,2seXmDkj5snWKzwc300021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 151.248.16.219,AS41960,Nextpertise,NL,Almelo,datacenter,TomBuyvoets,2026-12-29T13:03:44Z,2gtXeJIhxVNfbNn9Z00021m52,globalping http measurement -> https://checkip.amazonaws.com/
 45.139.163.45,AS44103,The Mastermind Holding,NL,Almelo,datacenter,,2026-12-29T13:03:44Z,2gtXeJIhxVNfbNn9Z00021m52,globalping http measurement -> https://checkip.amazonaws.com/
 86.93.219.240,AS1136,KPN,NL,Almere Buiten,eyeball,DunkieGaming-docker,2026-12-24T17:26:45Z,2v7VVC4maQNVVQNF900021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 77.62.32.100,AS1136,KPN,NL,Almere Stad,eyeball,bastiaanbrink,2026-12-31T09:50:59Z,2tuyh4mOQ6iAM43pX00021mmN,globalping http measurement -> https://checkip.amazonaws.com/
 83.247.94.242,AS12414,Solcon Internetdiensten,NL,Almere Stad,eyeball,,2026-12-30T02:59:37Z,20W2nTcWhQOA3xZa000021mIV,globalping http measurement -> https://checkip.amazonaws.com/
-209.198.140.193,AS14593,Space Exploration Technologies,NL,Almere Stad,eyeball,bastiaanbrink,2026-12-24T17:26:45Z,2v7VVC4maQNVVQNF900021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+209.198.140.193,AS14593,Space Exploration Technologies,NL,Almere Stad,eyeball,bastiaanbrink,2026-12-31T18:10:31Z,2seXmDkj5snWKzwc300021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 103.147.153.162,AS215296,LowPing,NL,Almere Stad,datacenter,reulnl,2026-12-29T13:03:44Z,2gtXeJIhxVNfbNn9Z00021m52,globalping http measurement -> https://checkip.amazonaws.com/
 31.138.78.82,AS33915,Vodafone Libertel,NL,Almere Stad,eyeball,bastiaanbrink,2026-12-17T11:15:25Z,27h1Z7gDZiQaCL5Ou00021hYZ,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-85.144.248.250,AS50266,Odido,NL,Almere Stad,eyeball,bastiaanbrink,2026-12-24T17:26:45Z,2v7VVC4maQNVVQNF900021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-45.83.233.200,AS206238,Freedom Internet,NL,Amersfoort,eyeball,Out-of-Control74-home-1,2026-12-24T17:26:45Z,2v7VVC4maQNVVQNF900021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+85.144.248.250,AS50266,Odido,NL,Almere Stad,eyeball,bastiaanbrink,2026-12-31T18:10:31Z,2seXmDkj5snWKzwc300021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+45.83.233.200,AS206238,Freedom Internet,NL,Amersfoort,eyeball,Out-of-Control74-home-1,2026-12-31T18:10:31Z,2seXmDkj5snWKzwc300021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 178.229.41.234,AS31615,Odido,NL,Amersfoort,eyeball,Ernst2020,2026-12-22T07:01:39Z,22JAyuBG5bkX31ACz00021jMb,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 165.140.203.13,AS1002,Bytefilter,NL,Amsterdam,datacenter,Decicus,2026-12-29T13:03:44Z,2gtXeJIhxVNfbNn9Z00021m52,globalping http measurement -> https://checkip.amazonaws.com/
-77.175.129.186,AS1136,KPN,NL,Amsterdam,eyeball,fmurodov;fmurodov-ams1018,2026-12-31T09:50:59Z,2tuyh4mOQ6iAM43pX00021mmN,globalping http measurement -> https://checkip.amazonaws.com/
-89.99.135.210,AS1136,KPN,NL,Amsterdam,eyeball,PS6,2026-12-31T09:50:59Z,2tuyh4mOQ6iAM43pX00021mmN,globalping http measurement -> https://checkip.amazonaws.com/
+77.168.173.76,AS1136,KPN,NL,Amsterdam,eyeball,,2026-12-31T18:10:31Z,2oy7uncrF2uVsFpSp00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+77.175.129.186,AS1136,KPN,NL,Amsterdam,eyeball,fmurodov;fmurodov-ams1018,2026-12-31T18:10:31Z,2oy7uncrF2uVsFpSp00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+89.99.135.210,AS1136,KPN,NL,Amsterdam,eyeball,PS6,2026-12-31T18:10:31Z,2oy7uncrF2uVsFpSp00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 130.12.195.42,AS11967,Hop179,NL,Amsterdam,datacenter,DisPaisy,2026-12-29T13:03:44Z,2gtXeJIhxVNfbNn9Z00021m52,globalping http measurement -> https://checkip.amazonaws.com/
 51.15.113.211,AS12876,SCALEWAY,NL,Amsterdam,datacenter,altertek,2026-12-30T19:53:47Z,2a7fancOqLf2RFSWg00021mYs,globalping http measurement -> https://checkip.amazonaws.com/
 51.15.116.39,AS12876,SCALEWAY,NL,Amsterdam,datacenter,nanonic,2026-12-30T19:53:47Z,2a7fancOqLf2RFSWg00021mYs,globalping http measurement -> https://checkip.amazonaws.com/
@@ -3230,11 +3244,10 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 167.172.39.217,AS14061,DigitalOcean,NL,Amsterdam,datacenter,,2026-12-24T17:26:45Z,2v7VVC4maQNVVQNF900021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 167.99.33.11,AS14061,DigitalOcean,NL,Amsterdam,datacenter,,2026-12-24T17:26:45Z,2v7VVC4maQNVVQNF900021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 188.166.124.120,AS14061,DigitalOcean,NL,Amsterdam,datacenter,,2026-12-24T17:26:45Z,2v7VVC4maQNVVQNF900021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-209.198.140.54,AS14593,Space Exploration Technologies,NL,Amsterdam,eyeball,,2026-12-24T17:26:45Z,2v7VVC4maQNVVQNF900021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-209.198.140.6,AS14593,Space Exploration Technologies,NL,Amsterdam,eyeball,reulnl,2026-12-24T17:26:45Z,2v7VVC4maQNVVQNF900021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+209.198.140.6,AS14593,Space Exploration Technologies,NL,Amsterdam,eyeball,reulnl,2026-12-31T18:10:31Z,2seXmDkj5snWKzwc300021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 185.232.84.204,AS152900,Onidel,NL,Amsterdam,datacenter,zGato,2026-12-29T21:33:10Z,2Pv4oIJHWcoL0rUOJ00021mDF,globalping http measurement -> https://checkip.amazonaws.com/
 185.232.84.44,AS152900,Onidel,NL,Amsterdam,datacenter,jsdelivr,2026-12-29T21:33:10Z,2Pv4oIJHWcoL0rUOJ00021mDF,globalping http measurement -> https://checkip.amazonaws.com/
-81.172.174.253,AS15435,DELTA Fiber,NL,Amsterdam,eyeball,,2026-12-24T17:26:45Z,2v7VVC4maQNVVQNF900021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+81.172.174.253,AS15435,DELTA Fiber,NL,Amsterdam,eyeball,,2026-12-31T18:10:31Z,2seXmDkj5snWKzwc300021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 141.227.131.115,AS16276,OVH,NL,Amsterdam,datacenter,jsdelivr,2026-12-29T13:03:44Z,2gtXeJIhxVNfbNn9Z00021m52,globalping http measurement -> https://checkip.amazonaws.com/
 109.122.59.20,AS197191,Virtical Operations,NL,Amsterdam,datacenter,,2026-12-29T21:33:10Z,2Pv4oIJHWcoL0rUOJ00021mDF,globalping http measurement -> https://checkip.amazonaws.com/
 185.114.156.186,AS200223,64IP,NL,Amsterdam,datacenter,ugDeDe,2026-12-29T21:33:10Z,2Pv4oIJHWcoL0rUOJ00021mDF,globalping http measurement -> https://checkip.amazonaws.com/
@@ -3254,7 +3267,6 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 140.82.59.131,AS20473,The Constant Company,NL,Amsterdam,datacenter,splitice,2026-12-29T13:03:44Z,2gtXeJIhxVNfbNn9Z00021m52,globalping http measurement -> https://checkip.amazonaws.com/
 95.179.186.196,AS20473,The Constant Company,NL,Amsterdam,datacenter,kennethwolfs,2026-12-29T13:03:44Z,2gtXeJIhxVNfbNn9Z00021m52,globalping http measurement -> https://checkip.amazonaws.com/
 92.48.221.250,AS20495,We Dare,NL,Amsterdam,datacenter,,2026-12-29T13:03:44Z,2gtXeJIhxVNfbNn9Z00021m52,globalping http measurement -> https://checkip.amazonaws.com/
-142.249.174.147,AS205941,Lungu Stefan Gabriel,NL,Amsterdam,datacenter,rejsik99,2026-12-31T01:19:06Z,2PNOFp4UF6UE9wYes00021me7,globalping http measurement -> https://checkip.amazonaws.com/
 193.36.132.124,AS206075,Hollander & Jacobsen,NL,Amsterdam,eyeball,su-haris,2026-12-24T23:14:41Z,2YvR1rWPJKqe2QAVu00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 31.41.249.107,AS206075,Hollander & Jacobsen,NL,Amsterdam,datacenter,Decicus,2026-12-24T23:14:41Z,2YvR1rWPJKqe2QAVu00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 31.41.249.226,AS206075,Hollander & Jacobsen,NL,Amsterdam,datacenter,kukuhpe,2026-12-24T23:14:41Z,2YvR1rWPJKqe2QAVu00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
@@ -3375,13 +3387,13 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 143.179.137.106,AS50266,Odido,NL,Amsterdam,eyeball,,2026-12-26T16:39:14Z,2Kj2kUm2USINldRKD00021l0p,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 5.132.118.43,AS50266,Odido,NL,Amsterdam,eyeball,,2026-12-26T16:39:14Z,2Kj2kUm2USINldRKD00021l0p,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 85.144.230.43,AS50266,Odido,NL,Amsterdam,eyeball,,2026-12-26T16:39:14Z,2Kj2kUm2USINldRKD00021l0p,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-45.152.39.2,AS50917,Diederik Focko de Zee,NL,Amsterdam,eyeball,ddezee,2026-12-24T17:26:45Z,2v7VVC4maQNVVQNF900021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-89.37.98.4,AS50917,Diederik Focko de Zee,NL,Amsterdam,datacenter,typnocom,2026-12-24T17:26:45Z,2v7VVC4maQNVVQNF900021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+45.152.39.2,AS50917,Diederik Focko de Zee,NL,Amsterdam,eyeball,ddezee,2026-12-31T18:10:31Z,2seXmDkj5snWKzwc300021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+45.152.39.6,AS50917,Diederik Focko de Zee,NL,Amsterdam,eyeball,typnocom,2026-12-31T18:10:31Z,2seXmDkj5snWKzwc300021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 185.121.24.121,AS52025,ParadoxNetworks,NL,Amsterdam,datacenter,yoitszigi,2026-12-29T21:33:10Z,27sMd2nZU2CyX17sf00021mDF,globalping http measurement -> https://checkip.amazonaws.com/
-45.59.170.11,AS53724,EXTRAVM,NL,Amsterdam,eyeball,,2026-12-24T17:26:45Z,2v7VVC4maQNVVQNF900021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-45.59.170.115,AS53724,EXTRAVM,NL,Amsterdam,eyeball,,2026-12-24T17:26:45Z,2v7VVC4maQNVVQNF900021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-45.59.170.37,AS53724,EXTRAVM,NL,Amsterdam,eyeball,Decicus,2026-12-24T17:26:45Z,2v7VVC4maQNVVQNF900021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-45.59.170.5,AS53724,EXTRAVM,NL,Amsterdam,eyeball,MikeAEVM,2026-12-24T17:26:45Z,2v7VVC4maQNVVQNF900021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+45.59.170.11,AS53724,EXTRAVM,NL,Amsterdam,eyeball,,2026-12-31T18:10:31Z,2seXmDkj5snWKzwc300021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+45.59.170.115,AS53724,EXTRAVM,NL,Amsterdam,eyeball,,2026-12-31T18:10:31Z,2seXmDkj5snWKzwc300021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+45.59.170.37,AS53724,EXTRAVM,NL,Amsterdam,eyeball,Decicus,2026-12-31T18:10:31Z,2seXmDkj5snWKzwc300021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+45.59.170.5,AS53724,EXTRAVM,NL,Amsterdam,eyeball,MikeAEVM,2026-12-31T18:10:31Z,2seXmDkj5snWKzwc300021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 216.238.43.35,AS54148,Dynamic Quantum Networks,NL,Amsterdam,datacenter,quantum5,2026-12-29T21:33:10Z,27sMd2nZU2CyX17sf00021mDF,globalping http measurement -> https://checkip.amazonaws.com/
 185.246.155.70,AS56630,Melbikomas,NL,Amsterdam,datacenter,gbzret4d,2026-12-29T21:33:10Z,27sMd2nZU2CyX17sf00021mDF,globalping http measurement -> https://checkip.amazonaws.com/
 146.0.74.119,AS57043,HOSTKEY,NL,Amsterdam,datacenter,gbzret4d,2026-12-29T21:33:10Z,27sMd2nZU2CyX17sf00021mDF,globalping http measurement -> https://checkip.amazonaws.com/
@@ -3518,6 +3530,7 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 109.110.170.62,AS214677,DELUXHOST,NL,Maastricht,datacenter,forest479,2026-12-30T12:16:02Z,2hvS6sYs6hyNRtSon00021mRU,globalping http measurement -> https://checkip.amazonaws.com/
 96.62.250.168,AS214677,DELUXHOST,NL,Maastricht,datacenter,forest479,2026-12-30T12:16:02Z,2hvS6sYs6hyNRtSon00021mRU,globalping http measurement -> https://checkip.amazonaws.com/
 216.86.70.177,AS214716,WEYRO,NL,Maastricht,datacenter,,2026-12-30T12:16:02Z,2hvS6sYs6hyNRtSon00021mRU,globalping http measurement -> https://checkip.amazonaws.com/
+77.90.15.120,AS215365,Tom Gewiese,NL,Maastricht,datacenter,joeg2023,2026-12-31T18:10:31Z,2XpvVUiqd6EMwbDHz00021muR,globalping http measurement -> https://checkip.amazonaws.com/
 128.254.206.3,AS216382,LAYER MARKETING SERVICES,NL,Maastricht,datacenter,myrsk,2026-12-30T12:16:02Z,2hvS6sYs6hyNRtSon00021mRU,globalping http measurement -> https://checkip.amazonaws.com/
 31.56.185.29,AS219064,Akenai Products,NL,Maastricht,datacenter,,2026-12-30T12:16:02Z,2hvS6sYs6hyNRtSon00021mRU,globalping http measurement -> https://checkip.amazonaws.com/
 192.88.181.99,AS49592,Pipe Networks,NL,Maastricht,datacenter,MattBGP,2026-12-29T21:33:10Z,2cQhvUg6dd6DgG94C00021mDF,globalping http measurement -> https://checkip.amazonaws.com/
@@ -3577,7 +3590,7 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 31.20.238.29,AS50266,Odido,NL,Utrecht,eyeball,Range013,2026-12-24T23:14:41Z,2UOAzIqrAbNvOlAIR00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 81.172.186.66,AS15435,DELTA Fiber,NL,Velserbroek,eyeball,,2026-12-29T13:03:44Z,2jjfSrZ8zE1vzeTgl00021m51,globalping http measurement -> https://checkip.amazonaws.com/
 188.90.60.248,AS50266,Odido,NL,Venlo,eyeball,VoorzitterBosma,2026-12-24T23:14:41Z,2UOAzIqrAbNvOlAIR00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-178.224.181.60,AS50266,Odido,NL,Venray,eyeball,Jonwel2,2026-12-24T17:26:45Z,20vQ2HE0AouvvZshs00021kH9,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+178.224.181.60,AS50266,Odido,NL,Venray,eyeball,Jonwel2,2026-12-31T18:10:31Z,2seXmDkj5snWKzwc300021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 94.157.208.9,AS50266,Odido,NL,Vriezenveen,eyeball,,2026-12-24T23:14:41Z,2UOAzIqrAbNvOlAIR00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 80.61.127.124,AS1136,KPN,NL,Zandvoort,eyeball,,2026-12-24T23:14:41Z,2UOAzIqrAbNvOlAIR00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 87.195.94.227,AS12414,Solcon Internetdiensten,NL,Zelhem,eyeball,Staticznld-FTTH;Staticznld-Fiber;Staticznld-Solcon,2026-12-24T23:14:41Z,2UOAzIqrAbNvOlAIR00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
@@ -3633,6 +3646,7 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 81.27.104.60,AS202053,UpCloud,NO,Stavanger,datacenter,Decicus,2026-12-30T12:16:02Z,2hvS6sYs6hyNRtSon00021mRU,globalping http measurement -> https://checkip.amazonaws.com/
 92.221.146.24,AS29695,Lyse Tele,NO,Stavanger,eyeball,skevert,2026-12-24T23:14:41Z,2eAxob6mM8zvoWwqU00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 148.252.114.30,AS34087,NTE TELEKOM,NO,Stjordal,eyeball,,2026-12-24T23:14:41Z,2eAxob6mM8zvoWwqU00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+38.54.71.188,AS154177,LIGHT NODE,NP,Kathmandu,datacenter,jsdelivr,2026-12-31T18:10:31Z,2XpvVUiqd6EMwbDHz00021muR,globalping http measurement -> https://checkip.amazonaws.com/
 103.213.125.200,AS45424,Himalayan Online Services,NP,Kathmandu,eyeball,,2026-12-24T23:14:41Z,2eAxob6mM8zvoWwqU00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 194.5.147.23,AS152586,Kuroit,NZ,Auckland,datacenter,JohnFilch123,2026-12-31T01:19:06Z,2PNOFp4UF6UE9wYes00021me7,globalping http measurement -> https://checkip.amazonaws.com/
 194.5.147.8,AS152586,Kuroit,NZ,Auckland,datacenter,kukuhpe,2026-12-31T01:19:06Z,2PNOFp4UF6UE9wYes00021me7,globalping http measurement -> https://checkip.amazonaws.com/
@@ -3651,6 +3665,8 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 163.47.129.186,AS64073,Vetta Group,NZ,Auckland,datacenter,michaelmurfy,2026-12-31T01:19:06Z,2PNOFp4UF6UE9wYes00021me7,globalping http measurement -> https://checkip.amazonaws.com/
 121.99.174.223,AS9790,Two Degrees Networks,NZ,Auckland,eyeball,,2026-12-24T23:14:41Z,2eAxob6mM8zvoWwqU00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 60.234.111.5,AS140220,Sky Network Television,NZ,Christchurch,eyeball,,2026-12-24T23:14:41Z,2eAxob6mM8zvoWwqU00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+203.211.77.242,AS45177,Devoli,NZ,Christchurch,datacenter,,2026-12-31T18:10:31Z,2XpvVUiqd6EMwbDHz00021muR,globalping http measurement -> https://checkip.amazonaws.com/
+203.109.146.80,AS4763,One New Zealand Group,NZ,Christchurch,datacenter,IAdoreSZA,2026-12-31T18:10:31Z,2XpvVUiqd6EMwbDHz00021muR,globalping http measurement -> https://checkip.amazonaws.com/
 114.23.89.97,AS56030,Voyager Internet,NZ,Dunedin,eyeball,,2026-12-24T23:14:41Z,2eAxob6mM8zvoWwqU00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 103.193.138.144,AS64073,Vetta Group,NZ,Dunedin,eyeball,,2026-12-24T23:14:41Z,2eAxob6mM8zvoWwqU00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 139.180.115.184,AS55850,Mercury NZ,NZ,Hamilton,eyeball,deegon01,2026-12-24T23:14:41Z,2eAxob6mM8zvoWwqU00021kMl,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
@@ -3699,7 +3715,7 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 31.182.88.255,AS16342,Toya,PL,Lodz,eyeball,jbaldlodz,2026-12-25T06:57:11Z,2QX52kAhymEeTakWx00021kUD,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 213.172.177.189,AS20804,Exatel,PL,Lodz,eyeball,jakubbald,2026-12-25T06:57:11Z,2QX52kAhymEeTakWx00021kUD,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 213.172.177.191,AS20804,Exatel,PL,Lodz,eyeball,jbaldlodz,2026-12-25T06:57:11Z,2QX52kAhymEeTakWx00021kUD,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-88.220.88.211,AS215652,Jakub Artur Bald,PL,Lodz,eyeball,jakubbald,2026-12-31T09:50:59Z,2tuyh4mOQ6iAM43pX00021mmN,globalping http measurement -> https://checkip.amazonaws.com/
+88.220.88.211,AS215652,Jakub Artur Bald,PL,Lodz,eyeball,jakubbald,2026-12-31T18:10:31Z,2oy7uncrF2uVsFpSp00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 83.2.57.3,AS29535,Orange,PL,Lodz,eyeball,jakubbald,2026-12-25T06:57:11Z,2QX52kAhymEeTakWx00021kUD,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 83.2.57.5,AS29535,Orange,PL,Lodz,eyeball,jbaldlodz,2026-12-25T06:57:11Z,2QX52kAhymEeTakWx00021kUD,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 213.77.0.134,AS5617,Orange,PL,Lodz,eyeball,jbaldlodz,2026-12-25T06:57:11Z,2QX52kAhymEeTakWx00021kUD,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
@@ -3737,7 +3753,7 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 83.168.108.31,AS35179,Korbank,PL,Wroclaw,eyeball,zGato,2026-12-30T19:53:47Z,2l02X0ioP2Bt1Lc7S00021mYs,globalping http measurement -> https://checkip.amazonaws.com/
 83.168.109.19,AS35179,Korbank,PL,Wroclaw,eyeball,,2026-12-30T19:53:47Z,2l02X0ioP2Bt1Lc7S00021mYs,globalping http measurement -> https://checkip.amazonaws.com/
 192.254.96.254,AS21559,OSNET,PR,Carolina,eyeball,,2026-12-25T06:57:11Z,20gDoS0hMpICI8pr000021kUD,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-46.102.21.220,AS20879,Digi,PT,Castelo Branco,eyeball,MrClooudPT,2026-12-31T09:50:59Z,2tuyh4mOQ6iAM43pX00021mmN,globalping http measurement -> https://checkip.amazonaws.com/
+46.102.21.220,AS20879,Digi,PT,Castelo Branco,eyeball,MrClooudPT,2026-12-31T18:10:31Z,2oy7uncrF2uVsFpSp00021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 109.51.232.167,AS2860,NOS COMUNICACOES,PT,Castelo Branco,eyeball,MrClooudPT,2026-12-25T06:57:11Z,20gDoS0hMpICI8pr000021kUD,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 169.155.237.73,AS14593,Space Exploration Technologies,PT,Gondomar,eyeball,brunoxing2004,2026-12-25T15:58:14Z,23wR9GWfexIhVu1DE00021kcw,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 46.102.24.54,AS20879,Digi,PT,Gondomar,eyeball,brunoxing2004,2026-12-25T06:57:11Z,20gDoS0hMpICI8pr000021kUD,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
@@ -3797,14 +3813,14 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 5.14.163.122,AS8708,Digi,RO,Iasi,eyeball,eusfelix,2026-12-25T06:57:11Z,2tPzQ9BkAVHhiWbO900021kUD,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 5.2.252.203,AS8708,Digi,RO,Iasi,eyeball,nicolae-critu-devhub,2026-12-25T06:57:11Z,2tPzQ9BkAVHhiWbO900021kUD,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 82.77.225.134,AS8708,Digi,RO,Iasi,eyeball,nicolae-critu-devhub,2026-12-25T06:57:11Z,2tPzQ9BkAVHhiWbO900021kUD,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-185.150.18.116,AS211462,Andrei Tiberiu Holt,RO,Oradea,eyeball,Decicus,2026-12-31T09:50:59Z,2tuyh4mOQ6iAM43pX00021mmN,globalping http measurement -> https://checkip.amazonaws.com/
-188.119.191.118,AS211462,Andrei Tiberiu Holt,RO,Oradea,datacenter,Decicus,2026-12-31T09:50:59Z,2tuyh4mOQ6iAM43pX00021mmN,globalping http measurement -> https://checkip.amazonaws.com/
-188.119.191.128,AS211462,Andrei Tiberiu Holt,RO,Oradea,datacenter,PierpaoloPernici,2026-12-31T09:50:59Z,2tuyh4mOQ6iAM43pX00021mmN,globalping http measurement -> https://checkip.amazonaws.com/
-188.119.191.172,AS211462,Andrei Tiberiu Holt,RO,Oradea,datacenter,zGato,2026-12-31T09:50:59Z,2tuyh4mOQ6iAM43pX00021mmN,globalping http measurement -> https://checkip.amazonaws.com/
-188.119.191.230,AS211462,Andrei Tiberiu Holt,RO,Oradea,datacenter,kukuhpe,2026-12-31T09:50:59Z,2tuyh4mOQ6iAM43pX00021mmN,globalping http measurement -> https://checkip.amazonaws.com/
-188.119.191.51,AS211462,Andrei Tiberiu Holt,RO,Oradea,datacenter,nghialele,2026-12-31T09:50:59Z,2tuyh4mOQ6iAM43pX00021mmN,globalping http measurement -> https://checkip.amazonaws.com/
-193.32.87.196,AS211462,Andrei Tiberiu Holt,RO,Oradea,datacenter,,2026-12-31T09:50:59Z,2tuyh4mOQ6iAM43pX00021mmN,globalping http measurement -> https://checkip.amazonaws.com/
-193.32.87.249,AS211462,Andrei Tiberiu Holt,RO,Oradea,datacenter,su-haris,2026-12-31T09:50:59Z,2tuyh4mOQ6iAM43pX00021mmN,globalping http measurement -> https://checkip.amazonaws.com/
+185.150.18.116,AS211462,Andrei Tiberiu Holt,RO,Oradea,eyeball,Decicus,2026-12-31T18:10:31Z,2XpvVUiqd6EMwbDHz00021muR,globalping http measurement -> https://checkip.amazonaws.com/
+188.119.191.118,AS211462,Andrei Tiberiu Holt,RO,Oradea,datacenter,Decicus,2026-12-31T18:10:31Z,2XpvVUiqd6EMwbDHz00021muR,globalping http measurement -> https://checkip.amazonaws.com/
+188.119.191.128,AS211462,Andrei Tiberiu Holt,RO,Oradea,datacenter,PierpaoloPernici,2026-12-31T18:10:31Z,2XpvVUiqd6EMwbDHz00021muR,globalping http measurement -> https://checkip.amazonaws.com/
+188.119.191.172,AS211462,Andrei Tiberiu Holt,RO,Oradea,datacenter,zGato,2026-12-31T18:10:31Z,2XpvVUiqd6EMwbDHz00021muR,globalping http measurement -> https://checkip.amazonaws.com/
+188.119.191.230,AS211462,Andrei Tiberiu Holt,RO,Oradea,datacenter,kukuhpe,2026-12-31T18:10:31Z,2XpvVUiqd6EMwbDHz00021muR,globalping http measurement -> https://checkip.amazonaws.com/
+188.119.191.51,AS211462,Andrei Tiberiu Holt,RO,Oradea,datacenter,nghialele,2026-12-31T18:10:31Z,2XpvVUiqd6EMwbDHz00021muR,globalping http measurement -> https://checkip.amazonaws.com/
+193.32.87.196,AS211462,Andrei Tiberiu Holt,RO,Oradea,datacenter,,2026-12-31T18:10:31Z,2XpvVUiqd6EMwbDHz00021muR,globalping http measurement -> https://checkip.amazonaws.com/
+193.32.87.249,AS211462,Andrei Tiberiu Holt,RO,Oradea,datacenter,su-haris,2026-12-31T18:10:31Z,2XpvVUiqd6EMwbDHz00021muR,globalping http measurement -> https://checkip.amazonaws.com/
 188.24.168.18,AS8708,Digi,RO,Ploiesti,eyeball,skevert,2026-12-25T06:57:11Z,2tPzQ9BkAVHhiWbO900021kUD,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 89.137.73.249,AS12302,Vodafone,RO,Timisoara,eyeball,ciprivat,2026-12-25T06:57:11Z,2tPzQ9BkAVHhiWbO900021kUD,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 45.13.38.5,AS47890,UNMANAGED,RO,Timisoara,datacenter,su-haris,2026-12-17T22:28:37Z,2RCjQbGeI39KohdlB00021hjR,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
@@ -3930,6 +3946,7 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 87.197.144.93,AS6855,Slovak Telekom,SK,Zvolen,eyeball,morvy,2026-12-25T15:58:14Z,23wR9GWfexIhVu1DE00021kcw,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 185.216.133.144,AS29256,STE PDN Internal,SY,Aleppo,eyeball,illevante,2026-12-26T23:26:35Z,2via3NssD7nFPHPES00021l7O,globalping http measurement -> https://checkip.amazonaws.com/
 58.136.183.102,AS133481,AIS Fibre,TH,Amnat Charoen,eyeball,,2026-12-18T01:46:04Z,2gDikiyQWXX8TAFav00021hmc,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+27.130.102.70,AS133481,AIS Fibre,TH,Aranyaprathet,eyeball,bbcnwdev,2026-12-31T18:10:31Z,2AEAttRyjh0gdPWm900021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 183.88.56.171,AS138524,ADVANCED WIRELESS NETWORK COMPANY,TH,Ban I Chang,eyeball,bbcnwdev,2026-12-25T15:58:14Z,23wR9GWfexIhVu1DE00021kcw,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 183.88.64.121,AS138524,ADVANCED WIRELESS NETWORK COMPANY,TH,Bang Khae,eyeball,bbcnwdev,2026-12-28T19:25:45Z,2no2EG9D5jbtSCYes00021lnx,globalping http measurement -> https://checkip.amazonaws.com/
 183.88.64.124,AS138524,ADVANCED WIRELESS NETWORK COMPANY,TH,Bang Khae,eyeball,bbcnwdev,2026-12-28T19:25:45Z,2no2EG9D5jbtSCYes00021lnx,globalping http measurement -> https://checkip.amazonaws.com/
@@ -3966,7 +3983,6 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 183.89.78.101,AS138524,ADVANCED WIRELESS NETWORK COMPANY,TH,Chiang Mai,eyeball,bbcnwdev,2026-12-29T03:12:45Z,2Wa1SYAB2fkZmiFvW00021lvU,globalping http measurement -> https://checkip.amazonaws.com/
 183.89.87.155,AS138524,ADVANCED WIRELESS NETWORK COMPANY,TH,Chiang Mai,eyeball,bbcnwdev,2026-12-29T03:12:45Z,2Wa1SYAB2fkZmiFvW00021lvU,globalping http measurement -> https://checkip.amazonaws.com/
 183.89.80.23,AS138524,Triple T Broadband,TH,Chiang Rai,eyeball,bbcnwdev,2026-12-18T01:46:04Z,2gDikiyQWXX8TAFav00021hmc,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-27.130.102.70,AS133481,AIS Fibre,TH,Chon Buri,eyeball,bbcnwdev,2026-12-25T15:58:14Z,2KCrsMxiLdeYPkCv400021kcw,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 27.130.105.12,AS133481,AIS Fibre,TH,Chon Buri,eyeball,bbcnwdev,2026-12-25T15:58:14Z,2KCrsMxiLdeYPkCv400021kcw,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 151.243.55.158,AS23969,TOT,TH,Chumphon,eyeball,PayungsakCNR,2026-12-23T11:50:02Z,28hsail48hdTTUSNe00021joU,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 27.130.234.244,AS133481,AIS Fibre,TH,Hat Yai,eyeball,bbcnwdev,2026-12-25T15:58:14Z,2KCrsMxiLdeYPkCv400021kcw,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
@@ -4016,7 +4032,7 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 183.89.108.121,AS138524,ADVANCED WIRELESS NETWORK COMPANY,TH,Udon Thani,eyeball,bbcnwdev,2026-12-31T01:19:06Z,2CXtgfYzwmozJi8ol00021me7,globalping http measurement -> https://checkip.amazonaws.com/
 183.88.48.183,AS138524,ADVANCED WIRELESS NETWORK COMPANY,TH,Yala,eyeball,bbcnwdev,2026-12-26T16:39:14Z,2gix7q0uWfWj1oqTg00021l0p,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 183.88.53.222,AS138524,ADVANCED WIRELESS NETWORK COMPANY,TH,Yala,eyeball,bbcnwdev,2026-12-26T16:39:14Z,2gix7q0uWfWj1oqTg00021l0p,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-46.20.203.15,AS204106,Babilon Mobile,TJ,Dushanbe,eyeball,Rashid506,2026-12-31T09:50:59Z,2tuyh4mOQ6iAM43pX00021mmN,globalping http measurement -> https://checkip.amazonaws.com/
+46.20.203.15,AS204106,Babilon Mobile,TJ,Dushanbe,eyeball,Rashid506,2026-12-31T18:10:31Z,2XpvVUiqd6EMwbDHz00021muR,globalping http measurement -> https://checkip.amazonaws.com/
 46.20.200.153,AS24722,Babilon,TJ,Dushanbe,eyeball,fmurodov,2026-12-25T15:58:14Z,2KCrsMxiLdeYPkCv400021kcw,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 77.95.1.244,AS43030,Tajik Academician Research and Educational Network,TJ,Dushanbe,eyeball,gbzret4d,2026-12-18T01:46:04Z,2GXeafSHudz9mb85F00021hmc,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 91.218.163.22,AS51346,Opened Joint Stock Company Tojiktelecom,TJ,Dushanbe,eyeball,,2026-12-30T12:16:02Z,279EKtB3b7ZPuZJ1E00021mRU,globalping http measurement -> https://checkip.amazonaws.com/
@@ -4036,6 +4052,7 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 212.253.131.221,AS34984,Superonline Iletisim Hizmetleri,TR,Trabzon,eyeball,,2026-12-25T15:58:14Z,2KCrsMxiLdeYPkCv400021kcw,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 218.32.247.107,AS4780,Digital United,TW,Hsinchu,eyeball,asdf3601a,2026-12-25T15:58:14Z,2KCrsMxiLdeYPkCv400021kcw,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 120.126.60.68,AS9916,National Yang Ming Chiao Tung University,TW,Hsinchu,eyeball,,2026-12-25T15:58:14Z,2KCrsMxiLdeYPkCv400021kcw,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+61.64.18.113,AS24165,UNION BROADBAND NETWORK,TW,Kaohsiung,eyeball,kink0410,2026-12-31T18:10:31Z,2AEAttRyjh0gdPWm900021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 61.30.129.222,AS9924,"Taiwan Fixed Network, Telco and Network Service Provider.",TW,New Taipei City,eyeball,,2026-12-26T23:26:35Z,2via3NssD7nFPHPES00021l7O,globalping http measurement -> https://checkip.amazonaws.com/
 180.176.92.31,AS38841,kbro,TW,Pingtung,eyeball,tw-yuan,2026-12-25T15:58:14Z,2KCrsMxiLdeYPkCv400021kcw,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 121.254.104.41,AS17809,VEE TIME,TW,Taichung,eyeball,CowGL,2026-12-26T23:26:35Z,2uJN496JzG7ELVk4U00021l7P,globalping http measurement -> https://checkip.amazonaws.com/
@@ -4136,10 +4153,11 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 38.81.84.119,AS31919,Blue Ridge Mountain Electric Membership Corporation - BRM,US,Blairsville,eyeball,,2026-12-25T15:58:14Z,23sPnFITCo4EO6sqg00021kcw,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 99.103.210.105,AS7018,AT&T Enterprises,US,Bloomfield Hills,eyeball,adamsimp,2026-12-25T15:58:14Z,23sPnFITCo4EO6sqg00021kcw,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 67.158.181.23,AS22647,Fidium,US,Blountstown,eyeball,,2026-12-18T01:46:04Z,2y5tybM5pFx9hYqHz00021hmc,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-18.237.112.180,AS16509,Amazon.com,US,Boardman,datacenter,,2026-12-25T15:58:14Z,23sPnFITCo4EO6sqg00021kcw,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-35.86.132.133,AS16509,Amazon.com,US,Boardman,eyeball,pixia1234,2026-12-25T15:58:14Z,23sPnFITCo4EO6sqg00021kcw,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-44.253.54.238,AS16509,Amazon.com,US,Boardman,eyeball,flxxyz,2026-12-25T15:58:14Z,23sPnFITCo4EO6sqg00021kcw,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-54.245.31.205,AS16509,Amazon.com,US,Boardman,datacenter,flxxyz,2026-12-25T15:58:14Z,23sPnFITCo4EO6sqg00021kcw,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+18.237.112.180,AS16509,Amazon.com,US,Boardman,datacenter,,2026-12-31T18:10:31Z,2seXmDkj5snWKzwc300021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+184.32.190.192,AS16509,Amazon.com,US,Boardman,datacenter,jsdelivr,2026-12-31T18:10:31Z,2seXmDkj5snWKzwc300021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+35.86.132.133,AS16509,Amazon.com,US,Boardman,eyeball,pixia1234,2026-12-31T18:10:31Z,2seXmDkj5snWKzwc300021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+44.253.54.238,AS16509,Amazon.com,US,Boardman,datacenter,flxxyz,2026-12-31T18:10:31Z,2seXmDkj5snWKzwc300021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+54.245.31.205,AS16509,Amazon.com,US,Boardman,datacenter,flxxyz,2026-12-31T18:10:31Z,2seXmDkj5snWKzwc300021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 108.7.62.235,AS701,Verizon,US,Boston,eyeball,,2026-12-25T15:58:14Z,23sPnFITCo4EO6sqg00021kcw,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 24.147.88.106,AS7922,Comcast Cable Communications,US,Boston,eyeball,,2026-12-29T13:03:44Z,2sbQ6AzRQ1GFmZI1700021m51,globalping http measurement -> https://checkip.amazonaws.com/
 73.149.85.53,AS7922,Comcast Cable Communications,US,Boston,eyeball,jsdelivr,2026-12-29T13:03:44Z,2sbQ6AzRQ1GFmZI1700021m51,globalping http measurement -> https://checkip.amazonaws.com/
@@ -4209,7 +4227,7 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 35.185.111.108,AS396982,Google,US,Charleston,datacenter,jimaek,2026-12-25T21:36:19Z,2Jn8TG1xjjvympL1100021kiO,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 35.243.146.2,AS396982,Google,US,Charleston,datacenter,fundacel,2026-12-25T21:36:19Z,2Jn8TG1xjjvympL1100021kiO,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 153.66.99.135,AS14593,Space Exploration Technologies,US,Charlotte,eyeball,NullTheInternet,2026-12-25T21:36:19Z,2Jn8TG1xjjvympL1100021kiO,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-172.58.255.178,AS21928,T-Mobile,US,Charlotte,eyeball,,2026-12-18T16:29:28Z,2reS9ypmGrqBxKktX00021i0s,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+172.59.218.254,AS21928,T-Mobile,US,Charlotte,eyeball,,2026-12-31T18:10:31Z,2AEAttRyjh0gdPWm900021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 73.152.167.231,AS7922,Comcast Cable Communications,US,Charlottesville,eyeball,xiazeyu,2026-12-25T21:36:19Z,2Jn8TG1xjjvympL1100021kiO,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 216.116.128.61,AS12183,Talkie Communications,US,Chestertown,eyeball,,2026-12-25T21:36:19Z,2Jn8TG1xjjvympL1100021kiO,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 173.249.214.112,AS11878,tzulo,US,Chicago,datacenter,NetPIMP,2026-12-18T16:29:28Z,2reS9ypmGrqBxKktX00021i0s,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
@@ -4645,8 +4663,8 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 192.9.227.88,AS31898,Oracle,US,San Jose,datacenter,,2026-12-19T01:41:11Z,2iR25LAGLwTzNTZfw00021i9l,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 103.144.176.76,AS53356,Free Range Cloud Hosting,US,San Jose,eyeball,gbzret4d,2026-12-29T21:33:10Z,2AS0ifkUGqGi98eDh00021mDF,globalping http measurement -> https://checkip.amazonaws.com/
 172.2.151.82,AS7018,AT&T Enterprises,US,San Jose,eyeball,,2026-12-28T00:15:39Z,2xFt5BLYUVB8syV7y00021lVP,globalping http measurement -> https://checkip.amazonaws.com/
-24.6.141.221,AS7922,Comcast Cable Communications,US,San Jose,eyeball,,2026-12-31T01:19:06Z,2PNOFp4UF6UE9wYes00021me7,globalping http measurement -> https://checkip.amazonaws.com/
-73.189.150.58,AS7922,Comcast Cable Communications,US,San Jose,eyeball,jsdelivr,2026-12-31T01:19:06Z,2PNOFp4UF6UE9wYes00021me7,globalping http measurement -> https://checkip.amazonaws.com/
+24.6.141.221,AS7922,Comcast Cable Communications,US,San Jose,eyeball,,2026-12-31T18:10:31Z,2seXmDkj5snWKzwc300021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+73.189.150.58,AS7922,Comcast Cable Communications,US,San Jose,eyeball,jsdelivr,2026-12-31T18:10:31Z,2seXmDkj5snWKzwc300021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 99.113.165.183,AS7018,AT&T Enterprises,US,Sandy Springs,eyeball,,2026-12-26T02:38:10Z,2BlFWT64HdnfHnKFq00021knG,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 75.76.0.8,AS12083,WideOpenWest Finance,US,Sanford,eyeball,,2026-12-26T09:05:25Z,2EXQs4aOJbkezKoZx00021ktW,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 107.172.219.22,AS36352,HostPapa,US,Santa Clara,eyeball,,2026-12-19T01:41:11Z,2iR25LAGLwTzNTZfw00021i9l,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
@@ -4680,7 +4698,7 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 174.31.52.82,AS209,CenturyLink Communications,US,Spokane,eyeball,,2026-12-25T15:58:14Z,23sPnFITCo4EO6sqg00021kcw,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 174.31.91.174,AS209,CenturyLink Communications,US,Spokane,eyeball,,2026-12-25T15:58:14Z,23sPnFITCo4EO6sqg00021kcw,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 67.168.50.42,AS7922,Comcast Cable Communications,US,Spokane,eyeball,,2026-12-31T01:19:06Z,2vouaJ5vhDk7aHeJe00021me7,globalping http measurement -> https://checkip.amazonaws.com/
-47.198.82.9,AS5650,Verizon,US,Spring Hill,eyeball,jimaek,2026-12-19T08:33:56Z,2qaHSr0YnNnTq8C1J00021iGQ,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+47.198.82.9,AS5650,Verizon,US,Spring Hill,eyeball,jsdelivr,2026-12-31T18:10:31Z,2AEAttRyjh0gdPWm900021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 24.249.17.251,AS22773,Cox Communications,US,Springfield,eyeball,jtradel-docker-ext,2026-12-26T09:05:25Z,2EXQs4aOJbkezKoZx00021ktW,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 99.88.23.74,AS7018,AT&T Enterprises,US,St. Louis,eyeball,,2026-12-26T09:05:25Z,2EXQs4aOJbkezKoZx00021ktW,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 98.238.151.15,AS7922,Comcast Cable Communications,US,Stockton,eyeball,jsdelivr,2026-12-31T09:50:59Z,2N9QfJRUQ52Jdt2sB00021mmM,globalping http measurement -> https://checkip.amazonaws.com/
@@ -4695,7 +4713,7 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 64.235.94.186,AS25769,Garden Valley Telephone,US,Thief River Falls,eyeball,jimaek,2026-12-26T09:05:25Z,2EXQs4aOJbkezKoZx00021ktW,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 173.31.230.195,AS30036,Mediacom Communications,US,Thomasville,eyeball,,2026-12-26T09:05:25Z,2EXQs4aOJbkezKoZx00021ktW,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 65.43.149.108,AS7018,AT&T Enterprises,US,Thomasville,eyeball,,2026-12-26T09:05:25Z,2EXQs4aOJbkezKoZx00021ktW,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-199.201.237.19,AS202294,Netlojik Bilgi Teknolojileri,US,Tucson,eyeball,erwinkah,2026-12-31T09:50:59Z,2N9QfJRUQ52Jdt2sB00021mmM,globalping http measurement -> https://checkip.amazonaws.com/
+199.201.237.19,AS218444,Muhammet Eren Karaman,US,Tucson,eyeball,erwinkah,2026-12-31T18:10:31Z,2AEAttRyjh0gdPWm900021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 162.254.225.146,AS19684,Latigo,US,Tuscaloosa,eyeball,skimanwhite,2026-12-26T09:05:25Z,2EXQs4aOJbkezKoZx00021ktW,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 104.28.220.105,AS7018,AT&T Enterprises,US,Vero Beach,eyeball,fragtion,2026-12-26T09:05:25Z,2EXQs4aOJbkezKoZx00021ktW,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 71.176.39.223,AS701,Verizon,US,Virginia Beach,eyeball,,2026-12-26T09:05:25Z,2EXQs4aOJbkezKoZx00021ktW,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
@@ -4726,8 +4744,8 @@ ip,asn,network,country,city,network_type,adopted_by,observed_at,measurement_id,s
 160.22.74.116,AS151942,PHAN HUU BAO DIGITAL TECHNOLOGY SOLUTIONS COMPANY,VN,Hanoi,eyeball,zGato,2026-12-26T09:05:25Z,2EXQs4aOJbkezKoZx00021ktW,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 160.22.74.161,AS151942,PHAN HUU BAO DIGITAL TECHNOLOGY SOLUTIONS COMPANY,VN,Hanoi,eyeball,wii747,2026-12-26T09:05:25Z,2EXQs4aOJbkezKoZx00021ktW,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
 103.6.234.172,AS152992,ONLINE DATA COMPANY,VN,Hanoi,eyeball,forest479,2026-12-26T09:05:25Z,2EXQs4aOJbkezKoZx00021ktW,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-103.188.82.113,AS135918,VIET DIGITAL TECHNOLOGY,VN,Ho Chi Minh City,eyeball,,2026-12-26T09:05:25Z,28I9YBUv2cZ2fkuZ200021ktW,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
-157.66.100.108,AS135918,VIET DIGITAL TECHNOLOGY,VN,Ho Chi Minh City,datacenter,,2026-12-26T09:05:25Z,28I9YBUv2cZ2fkuZ200021ktW,globalping http measurement -> https://1.1.1.1/cdn-cgi/trace
+103.188.82.59,AS135918,VIET DIGITAL TECHNOLOGY,VN,Ho Chi Minh City,eyeball,jsdelivr,2026-12-31T18:10:31Z,2seXmDkj5snWKzwc300021muQ,globalping http measurement -> https://checkip.amazonaws.com/
+157.66.100.108,AS135918,VIET DIGITAL TECHNOLOGY,VN,Ho Chi Minh City,datacenter,,2026-12-31T18:10:31Z,2seXmDkj5snWKzwc300021muQ,globalping http measurement -> https://checkip.amazonaws.com/
 103.153.214.242,AS140745,VINTEK VIET NAM TECHNOLOGY TELECOM COMPANY,VN,Ho Chi Minh City,eyeball,,2026-12-27T06:33:25Z,2DzEQhHgyFGS98sKQ00021lEH,globalping http measurement -> https://checkip.amazonaws.com/
 111.249.64.109,AS18403,FPT Telecom,VN,Ho Chi Minh City,eyeball,,2026-12-28T00:15:39Z,2xFt5BLYUVB8syV7y00021lVP,globalping http measurement -> https://checkip.amazonaws.com/
 113.22.216.27,AS18403,FPT Telecom,VN,Ho Chi Minh City,eyeball,,2026-12-28T00:15:39Z,2xFt5BLYUVB8syV7y00021lVP,globalping http measurement -> https://checkip.amazonaws.com/
