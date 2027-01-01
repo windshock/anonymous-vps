@@ -1,23 +1,23 @@
 {
  "schema_version": 1,
- "dataset_version": "2b4e7d8bd305a152d01290bd25772badd0d1d521f030ddf4f70c96d6d2f725b7",
- "generated_at_utc": "2026-12-31T12:44:30Z",
+ "dataset_version": "17a87b6c7364bab7beb7714f381197c8f7e55fda7df9274fd6d15ac503209062",
+ "generated_at_utc": "2027-01-01T13:13:36Z",
  "sources": [
   {
    "source": "cf_geofeed",
-   "fetched_at_utc": "2026-12-31T12:44:13Z",
-   "record_count": 153068,
-   "ipv4_count": 66198,
-   "ipv6_count": 86870,
+   "fetched_at_utc": "2027-01-01T13:13:17Z",
+   "record_count": 153063,
+   "ipv4_count": 66189,
+   "ipv6_count": 86874,
    "success": true,
    "url": "https://api.cloudflare.com/local-ip-ranges.csv",
-   "last_modified": "Thu, 31 Dec 2026 11:26:10 GMT",
-   "etag": "\"e49e367cbce3e9a854705e8e9271f23e\"",
-   "sha256": "538b1b950a623eecc54dec40ed1ebe27a4b2eac7d8b1f5b2a9b8497b25e0bea4"
+   "last_modified": "Fri, 01 Jan 2027 11:26:09 GMT",
+   "etag": "\"c350946e5c3191792e7f96fdef9b7ca0\"",
+   "sha256": "d73b95141ea34f26abfacfae3e5a2f14d40de1820f4b4a212838e8e865d515eb"
   },
   {
    "source": "apple_relay",
-   "fetched_at_utc": "2026-12-31T12:44:14Z",
+   "fetched_at_utc": "2027-01-01T13:13:17Z",
    "record_count": 285229,
    "ipv4_count": 41864,
    "ipv6_count": 243365,
@@ -29,7 +29,7 @@
   },
   {
    "source": "cf_proxy",
-   "fetched_at_utc": "2026-12-31T12:44:14Z",
+   "fetched_at_utc": "2027-01-01T13:13:17Z",
    "record_count": 22,
    "ipv4_count": 15,
    "ipv6_count": 7,
@@ -38,14 +38,14 @@
     {
      "url": "https://www.cloudflare.com/ips-v4",
      "sha256": "f02c6d83bc01ab0ae8577160e036d700c7455359bce054df884e5d7d9e4e9e7b",
-     "last_modified": "Thu, 31 Dec 2026 12:08:29 GMT",
+     "last_modified": "Fri, 01 Jan 2027 09:50:13 GMT",
      "etag": null,
      "record_count": 15
     },
     {
      "url": "https://www.cloudflare.com/ips-v6",
      "sha256": "9e9d39e3e83bad00c4decafd53c63fa62029f3d95db68de937d2be28234ca0a9",
-     "last_modified": "Thu, 31 Dec 2026 04:09:34 GMT",
+     "last_modified": "Fri, 01 Jan 2027 09:53:42 GMT",
      "etag": null,
      "record_count": 7
     }
@@ -53,23 +53,23 @@
   },
   {
    "source": "as13335",
-   "fetched_at_utc": "2026-12-31T12:44:16Z",
-   "record_count": 5916,
-   "ipv4_count": 2720,
-   "ipv6_count": 3196,
+   "fetched_at_utc": "2027-01-01T13:13:19Z",
+   "record_count": 5904,
+   "ipv4_count": 2715,
+   "ipv6_count": 3189,
    "success": true,
    "url": "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS13335",
    "last_modified": null,
    "etag": null,
-   "sha256": "b5bb7c7986b47d705fcc1a2c930a5af46154a9581224927298bd3a51cc07ffca"
+   "sha256": "78b2bc67207d397727264c8b2e5ef8f4a622fc2728461f63e4964bf6bf1d83ba"
   }
  ],
  "artifacts": [
   {
    "path": "generated/context/privacy-egress.csv",
-   "sha256": "68a5d5e26088be9fcf0f9cac9e1201c23dc4eae2fd4ca82248f98794cbe247b8",
-   "size_bytes": 5668076,
-   "row_count": 93830,
+   "sha256": "47a9b733a8ff77c5d16503b2cc4dece9030340602164f8f1dae0600bd0d9eaf1",
+   "size_bytes": 5668766,
+   "row_count": 93842,
    "compression": "none"
   },
   {
@@ -81,9 +81,9 @@
   },
   {
    "path": "generated/context/privacy-membership-v1.csv.gz",
-   "sha256": "ae3a87f71303b932bdc008f1b69a2738038643684e51f5bc3ad547122f50f2c7",
-   "size_bytes": 389686,
-   "row_count": 109228,
+   "sha256": "af331a884c36f4f8812c58cb1d505816d3a27b60c9c4250bf50862e5136c2f1d",
+   "size_bytes": 389708,
+   "row_count": 109238,
    "compression": "gzip"
   }
  ],
