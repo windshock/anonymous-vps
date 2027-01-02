@@ -1,27 +1,27 @@
 {
  "schema_version": 1,
- "checked_at_utc": "2027-01-01T13:13:36Z",
- "dataset_version": "17a87b6c7364bab7beb7714f381197c8f7e55fda7df9274fd6d15ac503209062",
- "manifest_sha256": "196edd9f21e149c56d04475726f0bf2d599e24f5cfddc27c26ace11178fa8913",
+ "checked_at_utc": "2027-01-02T11:46:40Z",
+ "dataset_version": "fe62089c9802884e9d7e09025e94b7192cd9570e573112028e1366b0cd399ef1",
+ "manifest_sha256": "d6f95f09ce96de7dfe616eecef48bb99a221461591e74615438829c32a87dbce",
  "sources": [
   {
    "source": "cf_geofeed",
-   "last_attempt_at_utc": "2027-01-01T13:13:36Z",
-   "last_success_at_utc": "2027-01-01T13:13:36Z",
+   "last_attempt_at_utc": "2027-01-02T11:46:40Z",
+   "last_success_at_utc": "2027-01-02T11:46:40Z",
    "success": true,
-   "sha256": "d73b95141ea34f26abfacfae3e5a2f14d40de1820f4b4a212838e8e865d515eb"
+   "sha256": "24ec0da25d2315b40b08f7bd590253b5d0293e41d228fe5340c47f583a82921b"
   },
   {
    "source": "apple_relay",
-   "last_attempt_at_utc": "2027-01-01T13:13:36Z",
-   "last_success_at_utc": "2027-01-01T13:13:36Z",
+   "last_attempt_at_utc": "2027-01-02T11:46:40Z",
+   "last_success_at_utc": "2027-01-02T11:46:40Z",
    "success": true,
    "sha256": "19a3bdc1605756e86c479d989b41649be0d65419d45ed3f4d9a7488af676afe7"
   },
   {
    "source": "cf_proxy",
-   "last_attempt_at_utc": "2027-01-01T13:13:36Z",
-   "last_success_at_utc": "2027-01-01T13:13:36Z",
+   "last_attempt_at_utc": "2027-01-02T11:46:40Z",
+   "last_success_at_utc": "2027-01-02T11:46:40Z",
    "success": true,
    "sha256": [
     "f02c6d83bc01ab0ae8577160e036d700c7455359bce054df884e5d7d9e4e9e7b",
@@ -30,10 +30,10 @@
   },
   {
    "source": "as13335",
-   "last_attempt_at_utc": "2027-01-01T13:13:36Z",
-   "last_success_at_utc": "2027-01-01T13:13:36Z",
+   "last_attempt_at_utc": "2027-01-02T11:46:40Z",
+   "last_success_at_utc": "2027-01-02T11:46:40Z",
    "success": true,
-   "sha256": "78b2bc67207d397727264c8b2e5ef8f4a622fc2728461f63e4964bf6bf1d83ba"
+   "sha256": "7957979f7f5ebda8f34d15a58ae2ee34d6f128a7b52d1ae6e92793f450a9a89e"
   }
  ]
 }
